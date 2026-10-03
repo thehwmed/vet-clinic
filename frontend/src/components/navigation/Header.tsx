@@ -207,9 +207,9 @@ export const Header: React.FC<HeaderProps> = ({ onToggleMobileMenu, onOpenComman
           <span className="sm:hidden text-[11px]">CDSS</span>
         </button>
 
-        <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/90 border border-slate-200/50 dark:border-slate-700/50 px-2.5 sm:px-3 py-1.5 rounded-full shadow-xs">
+        <div className="hidden md:flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/90 border border-slate-200/50 dark:border-slate-700/50 px-2.5 sm:px-3 py-1.5 rounded-full shadow-xs">
           <Clock className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-          <span className="hidden md:inline">امروز: </span>
+          <span>امروز: </span>
           <span className="text-[11px] sm:text-xs">{todayShamsi}</span>
         </div>
       </div>

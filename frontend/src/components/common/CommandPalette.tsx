@@ -147,28 +147,28 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-start justify-center p-3 sm:p-6 pt-16 sm:pt-24 animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-xs flex items-start justify-center p-3 sm:p-6 pt-16 sm:pt-24 animate-in fade-in duration-150"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl bg-white rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-200/80 overflow-hidden text-right flex flex-col max-h-[80vh] animate-in zoom-in-95 duration-150"
+        className="w-full max-w-xl bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden text-right flex flex-col max-h-[80vh] animate-in zoom-in-95 duration-150 transition-colors"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Input Bar */}
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-100 bg-slate-50/50">
-          <Search className="w-5 h-5 text-emerald-600 shrink-0" />
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40">
+          <Search className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="جستجوی سریع بیماران، دامپزشکان، بخش‌ها یا دستورات..."
-            className="flex-1 bg-transparent text-sm sm:text-base font-medium text-slate-800 focus:outline-none placeholder:text-slate-400 text-right"
+            className="flex-1 bg-transparent text-sm sm:text-base font-medium text-slate-800 dark:text-slate-100 focus:outline-none placeholder:text-slate-400 dark:placeholder:text-slate-500 text-right"
           />
           {isSearching && (
-            <div className="w-4 h-4 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin shrink-0" />
+            <div className="w-4 h-4 border-2 border-emerald-600 dark:border-emerald-400 border-t-transparent rounded-full animate-spin shrink-0" />
           )}
-          <div className="flex items-center gap-1 text-[11px] font-semibold text-slate-400 bg-white px-2 py-1 rounded-lg border border-slate-200 shadow-2xs shrink-0">
+          <div className="flex items-center gap-1 text-[11px] font-semibold text-slate-400 dark:text-slate-500 bg-white dark:bg-slate-800 px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 shadow-2xs shrink-0">
             <span>ESC</span>
           </div>
         </div>
@@ -290,18 +290,18 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                   <div
                     key={item.id}
                     onClick={item.action}
-                    className="flex items-center justify-between p-2.5 hover:bg-slate-100/80 rounded-xl cursor-pointer transition-colors group"
+                    className="flex items-center justify-between p-2.5 hover:bg-slate-100/80 dark:hover:bg-slate-800/80 rounded-xl cursor-pointer transition-colors group"
                   >
                     <div className="flex items-center gap-3">
                       <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${item.iconColor}`}>
                         <IconComponent className="w-4 h-4" />
                       </div>
                       <div>
-                        <h4 className="text-xs sm:text-sm font-bold text-slate-800">{item.title}</h4>
-                        <p className="text-[11px] text-slate-400 leading-tight">{item.desc}</p>
+                        <h4 className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">{item.title}</h4>
+                        <p className="text-[11px] text-slate-400 dark:text-slate-500 leading-tight">{item.desc}</p>
                       </div>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-emerald-600 transition-transform group-hover:-translate-x-1 shrink-0" />
+                    <ArrowRight className="w-4 h-4 text-slate-300 dark:text-slate-600 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-transform group-hover:-translate-x-1 shrink-0" />
                   </div>
                 );
               })}
@@ -310,12 +310,12 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         </div>
 
         {/* Footer Hint */}
-        <div className="px-4 py-2.5 border-t border-slate-100 bg-slate-50 text-[11px] text-slate-400 flex items-center justify-between">
+        <div className="px-4 py-2.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 text-[11px] text-slate-400 dark:text-slate-500 flex items-center justify-between">
           <div className="flex items-center gap-1.5">
-            <Command className="w-3.5 h-3.5" />
-            <span>کلید میانبر سراسری: Ctrl + K</span>
+            <Command className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+            <span>پالت هوشمند دستورات و جستجوی بالینی</span>
           </div>
-          <span>برای خروج ESC را بزنید</span>
+          <span>برای بستن ESC را بزنید</span>
         </div>
       </div>
     </div>
