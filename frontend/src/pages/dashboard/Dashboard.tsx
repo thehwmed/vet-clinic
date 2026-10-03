@@ -16,6 +16,7 @@ import {
 import { Link } from 'react-router-dom';
 import { formatShamsi, toPersianDigits } from '../../utils/date';
 import { AIAssistantModal } from '../../components/ai/AIAssistantModal';
+import { StatBoxSkeleton } from '../../components/common/SkeletonLoader';
 
 export const Dashboard: React.FC = () => {
   const { role } = useAuth();
@@ -55,9 +56,13 @@ export const Dashboard: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[50vh] gap-3">
-        <div className="w-8 h-8 border-3 border-emerald-600 border-t-transparent rounded-full animate-spin" />
-        <span className="text-xs text-slate-400">در حال دریافت داده‌های داشبورد...</span>
+      <div className="space-y-6 animate-in fade-in duration-200">
+        <div className="h-8 w-44 bg-slate-200/80 rounded-xl animate-pulse" />
+        <StatBoxSkeleton count={5} />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs h-64 animate-pulse" />
+          <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs h-64 animate-pulse" />
+        </div>
       </div>
     );
   }

@@ -16,6 +16,7 @@ import {
   FileText,
 } from 'lucide-react';
 import { formatShamsi, toPersianDigits } from '../../utils/date';
+import { CardSkeleton } from '../../components/common/SkeletonLoader';
 
 export const AppointmentList: React.FC = () => {
   const { role } = useAuth();
@@ -172,37 +173,64 @@ export const AppointmentList: React.FC = () => {
       </div>
 
       {/* Filter / Search Bar */}
-      <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3">
-        <div className="relative flex-1">
-          <Search className="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input
-            type="text"
-            placeholder="جستجو بر اساس علت ویزیت، نام بیمار یا دامپزشک..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && loadAppointments()}
-            className="w-full bg-slate-50 border border-slate-200 pr-10 pl-4 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-right"
-          />
+      <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+        <div className="flex flex-col sm:flex-row gap-3">
+          <div className="relative flex-1">
+            <Search className="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              placeholder="جستجو بر اساس علت ویزیت، نام بیمار یا دامپزشک..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && loadAppointments()}
+              className="w-full bg-slate-50 border border-slate-200 pr-10 pl-4 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-right"
+            />
+          </div>
+
+          <select
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+            className="sm:hidden bg-slate-50 border border-slate-200 px-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-right"
+          >
+            <option value="">همه وضعیت‌ها</option>
+            <option value="pending">در انتظار بررسی</option>
+            <option value="confirmed">تأیید شده</option>
+            <option value="completed">انجام شده</option>
+            <option value="cancelled">لغو شده</option>
+          </select>
         </div>
 
-        <select
-          value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value)}
-          className="bg-slate-50 border border-slate-200 px-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-right"
-        >
-          <option value="">همه وضعیت‌ها</option>
-          <option value="pending">در انتظار بررسی</option>
-          <option value="confirmed">تأیید شده</option>
-          <option value="completed">انجام شده</option>
-          <option value="cancelled">لغو شده</option>
-        </select>
+        {/* Quick Filter Pills */}
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs">
+          {[
+            { label: 'همه نوبت‌ها', value: '' },
+            { label: 'در انتظار', value: 'pending' },
+            { label: 'تأیید شده', value: 'confirmed' },
+            { label: 'انجام شده', value: 'completed' },
+            { label: 'لغو شده', value: 'cancelled' },
+          ].map((tab) => {
+            const isActive = statusFilter === tab.value;
+            return (
+              <button
+                key={tab.value}
+                type="button"
+                onClick={() => setStatusFilter(tab.value)}
+                className={`px-3 py-1.5 rounded-xl font-medium transition-all shrink-0 cursor-pointer ${
+                  isActive
+                    ? 'bg-slate-900 text-white shadow-xs font-bold'
+                    : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Appointments List */}
       {loading ? (
-        <div className="flex items-center justify-center p-12">
-          <div className="w-8 h-8 border-3 border-emerald-600 border-t-transparent rounded-full animate-spin" />
-        </div>
+        <CardSkeleton count={4} />
       ) : appointments.length === 0 ? (
         <div className="bg-white p-12 rounded-3xl border border-slate-200 text-center">
           <div className="w-16 h-16 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mx-auto mb-4">

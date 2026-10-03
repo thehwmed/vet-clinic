@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#0d9488" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="128" fill="url(#bgGrad)" />
+  <g fill="#ffffff" transform="translate(106, 106) scale(0.58)">
+    <!-- Stethoscope / Cross / Paw combo -->
+    <path d="M256 160c22 0 40-18 40-40s-18-40-40-40-40 18-40 40 18 40 40 40zm-96 40c22 0 40-18 40-40s-18-40-40-40-40 18-40 40 18 40 40 40zm192 0c22 0 40-18 40-40s-18-40-40-40-40 18-40 40 18 40 40 40zm-240 80c22 0 40-18 40-40s-18-40-40-40-40 18-40 40 18 40 40 40zm288 0c22 0 40-18 40-40s-18-40-40-40-40 18-40 40 18 40 40 40zM256 220c-70 0-128 58-128 128 0 50 36 92 84 104v48c0 24 20 44 44 44s44-20 44-44v-48c48-12 84-54 84-104 0-70-58-128-128-128z"/>
+  </g>
+</svg>

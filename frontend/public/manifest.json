@@ -1,0 +1,19 @@
+{
+  "name": "سامانه جامع مدیریت کلینیک دامپزشکی",
+  "short_name": "کلینیک دامپزشکی",
+  "description": "سامانه یکپارچه مدیریت پرونده الکترونیک سلامت حیوانات و سیستم تصمیم‌یار بالینی",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#059669",
+  "dir": "rtl",
+  "lang": "fa",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

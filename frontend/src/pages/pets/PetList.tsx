@@ -1,17 +1,24 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { clinicService } from '../../services/clinic.service';
 import { Pet, PetOwnerProfile } from '../../types';
 import { useAuth } from '../../hooks/useAuth';
-import { PawPrint, Plus, Trash2, Edit3, Search, Calendar, Weight, X, AlertCircle } from 'lucide-react';
+import { PawPrint, Plus, Trash2, Edit3, Search, Calendar, Weight, X, AlertCircle, Clock, ShieldCheck } from 'lucide-react';
 import { formatShamsi, toPersianDigits } from '../../utils/date';
+import { PetTimelineModal } from '../../components/pets/PetTimelineModal';
+import { PetPassportModal } from '../../components/pets/PetPassportModal';
+import { CardSkeleton } from '../../components/common/SkeletonLoader';
 
 export const PetList: React.FC = () => {
   const { role } = useAuth();
+  const navigate = useNavigate();
   const [pets, setPets] = useState<Pet[]>([]);
   const [owners, setOwners] = useState<PetOwnerProfile[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [speciesFilter, setSpeciesFilter] = useState('');
+  const [selectedTimelinePet, setSelectedTimelinePet] = useState<Pet | null>(null);
+  const [selectedPassportPet, setSelectedPassportPet] = useState<Pet | null>(null);
 
   // وضعیت باز بودن مودال و متغیرهای فرم
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -183,9 +190,7 @@ export const PetList: React.FC = () => {
 
       {/* Pets Grid */}
       {loading ? (
-        <div className="flex items-center justify-center p-12">
-          <div className="w-8 h-8 border-3 border-emerald-600 border-t-transparent rounded-full animate-spin" />
-        </div>
+        <CardSkeleton count={6} />
       ) : pets.length === 0 ? (
         <div className="bg-white p-12 rounded-3xl border border-slate-200 text-center">
           <div className="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-4">
@@ -268,6 +273,39 @@ export const PetList: React.FC = () => {
                   <span className="dir-ltr text-right">{toPersianDigits(pet.owner.phone)}</span>
                 </div>
               )}
+
+              {/* Pet Quick Actions */}
+              <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setSelectedTimelinePet(pet)}
+                  className="flex-1 inline-flex items-center justify-center gap-1 py-1.5 px-2 bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 rounded-xl text-xs font-semibold border border-slate-200/80 transition-colors cursor-pointer"
+                  title="مشاهده خط زمانی پرونده و سوابق سلامت"
+                >
+                  <Clock className="w-3.5 h-3.5 text-emerald-600" />
+                  <span>تایم‌لاین</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedPassportPet(pet)}
+                  className="flex-1 inline-flex items-center justify-center gap-1 py-1.5 px-2 bg-slate-50 hover:bg-sky-50 text-slate-700 hover:text-sky-700 rounded-xl text-xs font-semibold border border-slate-200/80 transition-colors cursor-pointer"
+                  title="صدور و چاپ شناسنامه سلامت رسمی"
+                >
+                  <ShieldCheck className="w-3.5 h-3.5 text-sky-600" />
+                  <span>شناسنامه</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => navigate(`/appointments?new=true&pet_id=${pet.id}`)}
+                  className="inline-flex items-center justify-center gap-1 py-1.5 px-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold transition-colors cursor-pointer"
+                  title="رزرو نوبت ویزیت برای این بیمار"
+                >
+                  <Calendar className="w-3.5 h-3.5" />
+                  <span>نوبت</span>
+                </button>
+              </div>
             </div>
           ))}
         </div>
@@ -432,6 +470,20 @@ export const PetList: React.FC = () => {
           </div>
         </div>
       )}
+
+      {/* Pet Timeline Modal */}
+      <PetTimelineModal
+        pet={selectedTimelinePet}
+        isOpen={!!selectedTimelinePet}
+        onClose={() => setSelectedTimelinePet(null)}
+      />
+
+      {/* Pet Health Passport Modal */}
+      <PetPassportModal
+        pet={selectedPassportPet}
+        isOpen={!!selectedPassportPet}
+        onClose={() => setSelectedPassportPet(null)}
+      />
     </div>
   );
 };

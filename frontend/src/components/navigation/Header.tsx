@@ -7,9 +7,10 @@ import { AIAssistantModal } from '../ai/AIAssistantModal';
 
 interface HeaderProps {
   onToggleMobileMenu?: () => void;
+  onOpenCommandPalette?: () => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onToggleMobileMenu }) => {
+export const Header: React.FC<HeaderProps> = ({ onToggleMobileMenu, onOpenCommandPalette }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [searchResults, setSearchResults] = useState<{ pets: any[]; owners: any[]; veterinarians: any[] } | null>(null);
   const [isSearching, setIsSearching] = useState(false);
@@ -74,6 +75,17 @@ export const Header: React.FC<HeaderProps> = ({ onToggleMobileMenu }) => {
               onChange={(e) => handleSearch(e.target.value)}
               className="w-full bg-slate-50 border border-slate-200 pr-9 pl-8 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all text-right"
             />
+            {!searchTerm && onOpenCommandPalette && (
+              <button
+                type="button"
+                onClick={onOpenCommandPalette}
+                className="hidden md:inline-flex items-center gap-0.5 text-[10px] font-mono text-slate-400 bg-white border border-slate-200 px-1.5 py-0.5 rounded-md absolute left-2.5 top-1/2 -translate-y-1/2 shadow-2xs hover:bg-slate-50 cursor-pointer"
+                title="جستجوی سریع و پالت دستورات (Ctrl+K)"
+              >
+                <span>Ctrl</span>
+                <span>K</span>
+              </button>
+            )}
             {searchTerm && (
               <button
                 onClick={() => {
