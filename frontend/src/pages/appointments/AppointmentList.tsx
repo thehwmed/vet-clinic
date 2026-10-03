@@ -313,11 +313,11 @@ export const AppointmentList: React.FC = () => {
 
       {/* Booking Modal */}
       {isBookModalOpen && (
-        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 animate-in fade-in zoom-in-95 duration-150 text-right">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
-              <h2 className="text-lg font-bold text-slate-800">رزرو نوبت ویزیت بالینی</h2>
-              <button onClick={() => setIsBookModalOpen(false)} className="text-slate-400 hover:text-slate-600 cursor-pointer">
+        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 z-50">
+          <div className="bg-white rounded-2xl sm:rounded-3xl max-w-lg w-full p-4 sm:p-6 max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-100 animate-in fade-in zoom-in-95 duration-150 text-right">
+            <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-slate-100 mb-4">
+              <h2 className="text-base sm:text-lg font-bold text-slate-800">رزرو نوبت ویزیت بالینی</h2>
+              <button onClick={() => setIsBookModalOpen(false)} className="text-slate-400 hover:text-slate-600 cursor-pointer p-1">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -329,7 +329,7 @@ export const AppointmentList: React.FC = () => {
               </div>
             )}
 
-            <form onSubmit={handleBookSubmit} className="space-y-4">
+            <form onSubmit={handleBookSubmit} className="space-y-3.5 sm:space-y-4">
               <div>
                 <label className="block text-xs font-semibold text-slate-600 mb-1">انتخاب بیمار (حیوان) *</label>
                 <select
@@ -363,7 +363,7 @@ export const AppointmentList: React.FC = () => {
                 </select>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-slate-600 mb-1">
                     تاریخ نوبت * {apptDate && <span className="text-emerald-600 font-normal">({formatShamsi(apptDate, 'short')})</span>}

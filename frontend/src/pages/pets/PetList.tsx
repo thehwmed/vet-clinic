@@ -275,13 +275,13 @@ export const PetList: React.FC = () => {
 
       {/* Modal: Add / Edit Pet */}
       {isModalOpen && (
-        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 animate-in fade-in zoom-in-95 duration-150 text-right">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
-              <h2 className="text-lg font-bold text-slate-800">
+        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 z-50">
+          <div className="bg-white rounded-2xl sm:rounded-3xl max-w-lg w-full p-4 sm:p-6 max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-100 animate-in fade-in zoom-in-95 duration-150 text-right">
+            <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-slate-100 mb-4">
+              <h2 className="text-base sm:text-lg font-bold text-slate-800">
                 {editingPet ? 'ویرایش مشخصات بیمار' : 'ثبت پرونده حیوان جدید'}
               </h2>
-              <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-slate-600 cursor-pointer">
+              <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-slate-600 cursor-pointer p-1">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -293,8 +293,8 @@ export const PetList: React.FC = () => {
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
+            <form onSubmit={handleSubmit} className="space-y-3.5 sm:space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-slate-600 mb-1">نام حیوان *</label>
                   <input
@@ -323,7 +323,7 @@ export const PetList: React.FC = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-slate-600 mb-1">نژاد</label>
                   <input
@@ -348,7 +348,7 @@ export const PetList: React.FC = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-slate-600 mb-1">
                     تاریخ تولد {birthDate && <span className="text-emerald-600 font-normal">({formatShamsi(birthDate, 'short')})</span>}
