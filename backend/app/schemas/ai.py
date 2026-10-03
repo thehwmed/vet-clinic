@@ -1,0 +1,48 @@
+from datetime import datetime, timezone
+from typing import Optional, List, Dict, Any
+from pydantic import BaseModel, Field
+
+
+class VitalSigns(BaseModel):
+    temperature_celsius: Optional[float] = Field(None, description="دمای بدن به سانتی‌گراد")
+    heart_rate_bpm: Optional[int] = Field(None, description="ضربان قلب در دقیقه")
+    respiratory_rate: Optional[int] = Field(None, description="تعداد تنفس در دقیقه")
+
+
+class SymptomAnalysisRequest(BaseModel):
+    pet_id: Optional[int] = Field(None, description="شناسه پرونده حیوان در صورت انتخاب از دیتابیس")
+    species: str = Field(..., min_length=2, description="گونه حیوان (مانند: سگ، گربه، پرنده، خرگوش)")
+    breed: Optional[str] = Field(None, description="نژاد حیوان")
+    age_months: Optional[int] = Field(None, ge=0, description="سن حیوان به ماه")
+    weight_kg: Optional[float] = Field(None, gt=0, description="وزن حیوان به کیلوگرم")
+    gender: Optional[str] = Field(None, description="جنسیت (نر / ماده)")
+    symptoms: List[str] = Field(..., min_length=1, description="فهرست علائم بالینی مشاهده شده")
+    additional_notes: Optional[str] = Field(None, description="شرح حال تکمیلی یا روند پیشرفت علائم")
+    duration_days: Optional[int] = Field(None, ge=0, description="تعداد روزهای سپری شده از شروع علائم")
+    vital_signs: Optional[VitalSigns] = None
+
+
+class DifferentialDiagnosisItem(BaseModel):
+    condition_fa: str = Field(..., description="نام بیماری به فارسی")
+    condition_en: str = Field(..., description="نام علمی یا انگلیسی بیماری")
+    likelihood: str = Field(..., description="سطح احتمال: بالا، متوسط، پایین")
+    confidence_score: float = Field(..., ge=0.0, le=1.0, description="ضریب اطمینان بین ۰ تا ۱")
+    description: str = Field(..., description="شرح بالینی و علل انطباق با علائم")
+
+
+class SymptomAnalysisResponse(BaseModel):
+    triage_level: str = Field(..., description="سطح فوریت: اورژانسی، فوری، عادی")
+    triage_color: str = Field(..., description="رنگ هشدار تریاژ: red, amber, green")
+    triage_reason: str = Field(..., description="علت اختصاص این سطح تریاژ")
+    differential_diagnoses: List[DifferentialDiagnosisItem] = Field(..., description="تشخیص‌های افتراقی بالینی")
+    recommended_diagnostic_tests: List[str] = Field(..., description="آزمایش‌ها و تصویربرداری‌های پیشنهادی")
+    red_flags: List[str] = Field(default_factory=list, description="علائم خط قرمز و تهدیدکننده حیات")
+    immediate_actions: List[str] = Field(default_factory=list, description="اقدامات اولیه و مراقبت‌های بالینی فوری")
+    disclaimer: str = Field(..., description="متن سلب مسئولیت پزشکی قانونی")
+    engine_used: str = Field(..., description="موتور استنتاج مورد استفاده")
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+
+class CommonSymptomsResponse(BaseModel):
+    general: List[str]
+    by_species: Dict[str, List[str]]
