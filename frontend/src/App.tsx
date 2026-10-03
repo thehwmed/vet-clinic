@@ -15,11 +15,13 @@ import { PrescriptionList } from './pages/prescriptions/PrescriptionList';
 import { VetList } from './pages/veterinarians/VetList';
 import { OwnerList } from './pages/pet-owners/OwnerList';
 import { UserManagement } from './pages/users/UserManagement';
+import { ThemeProvider } from './context/ThemeContext';
 
 export const App: React.FC = () => {
   return (
-    <BrowserRouter>
-      <Routes>
+    <ThemeProvider>
+      <BrowserRouter>
+        <Routes>
         {/* روت‌های عمومی بدون نیاز به لاگین */}
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
@@ -67,6 +69,7 @@ export const App: React.FC = () => {
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Routes>
     </BrowserRouter>
+  </ThemeProvider>
   );
 };
 

@@ -118,6 +118,19 @@ export const clinicService = {
     return res.data;
   },
 
+  async updateVaccination(
+    id: number,
+    data: {
+      vaccine_name?: string;
+      vaccination_date?: string;
+      next_due_date?: string | null;
+      notes?: string | null;
+    }
+  ): Promise<Vaccination> {
+    const res = await api.put<Vaccination>(`/vaccinations/${id}`, data);
+    return res.data;
+  },
+
   async deleteVaccination(id: number): Promise<{ message: string }> {
     const res = await api.delete(`/vaccinations/${id}`);
     return res.data;

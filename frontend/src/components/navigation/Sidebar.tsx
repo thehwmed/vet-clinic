@@ -27,11 +27,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
   const getRoleBadge = () => {
     switch (role) {
       case 'admin':
-        return <span className="px-2.5 py-0.5 text-xs font-semibold bg-purple-100 text-purple-700 rounded-full">مدیر سیستم</span>;
+        return <span className="px-2.5 py-0.5 text-xs font-semibold bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 rounded-full">مدیر سیستم</span>;
       case 'veterinarian':
-        return <span className="px-2.5 py-0.5 text-xs font-semibold bg-emerald-100 text-emerald-700 rounded-full">دامپزشک</span>;
+        return <span className="px-2.5 py-0.5 text-xs font-semibold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 rounded-full">دامپزشک</span>;
       case 'pet_owner':
-        return <span className="px-2.5 py-0.5 text-xs font-semibold bg-blue-100 text-blue-700 rounded-full">صاحب حیوان</span>;
+        return <span className="px-2.5 py-0.5 text-xs font-semibold bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 rounded-full">صاحب حیوان</span>;
       default:
         return null;
     }
@@ -40,8 +40,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     `flex items-center gap-3 px-4 py-2.5 rounded-xl font-medium text-sm transition-all duration-150 ${
       isActive
-        ? 'bg-emerald-600 text-white shadow-md shadow-emerald-500/20'
-        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+        ? 'bg-emerald-600 dark:bg-emerald-500 text-white shadow-md shadow-emerald-500/20 font-semibold'
+        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
     }`;
 
   const handleLinkClick = () => {
@@ -51,16 +51,16 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
   };
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-white">
+    <div className="flex flex-col h-full bg-white dark:bg-slate-900 transition-colors duration-200">
       {/* Clinic Logo & Mobile Close Button */}
-      <div className="p-5 border-b border-slate-100 flex items-center justify-between">
+      <div className="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-md shadow-emerald-600/30 shrink-0">
             <Stethoscope className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="font-bold text-slate-800 text-base leading-tight">کلینیک دامپزشکی</h1>
-            <p className="text-xs text-slate-400">سامانه جامع سلامت حیوانات</p>
+            <h1 className="font-bold text-slate-800 dark:text-slate-100 text-base leading-tight">کلینیک دامپزشکی</h1>
+            <p className="text-xs text-slate-400 dark:text-slate-500">سامانه جامع سلامت حیوانات</p>
           </div>
         </div>
 
@@ -129,17 +129,17 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
       </nav>
 
       {/* User info & logout */}
-      <div className="p-4 border-t border-slate-100 bg-slate-50/70">
+      <div className="p-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90">
         <div className="flex items-center justify-between mb-3">
           <div className="flex flex-col truncate pl-2">
-            <span className="text-sm font-semibold text-slate-800 truncate">
+            <span className="text-sm font-semibold text-slate-800 dark:text-slate-100 truncate">
               {user?.pet_owner
                 ? `${user.pet_owner.first_name} ${user.pet_owner.last_name}`
                 : user?.veterinarian
                 ? `دکتر ${user.veterinarian.first_name} ${user.veterinarian.last_name}`
                 : user?.email}
             </span>
-            <span className="text-xs text-slate-400 truncate dir-ltr text-right">{user?.email}</span>
+            <span className="text-xs text-slate-400 dark:text-slate-500 truncate dir-ltr text-right">{user?.email}</span>
           </div>
           {getRoleBadge()}
         </div>
@@ -149,7 +149,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
             if (onClose) onClose();
             logout();
           }}
-          className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-lg transition-colors cursor-pointer"
+          className="w-full flex items-center justify-center gap-2 px-3 py-2 text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 rounded-lg transition-colors cursor-pointer"
         >
           <LogOut className="w-4 h-4" />
           <span>خروج از حساب</span>
@@ -161,7 +161,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
   return (
     <>
       {/* 1. Desktop Fixed Sidebar (visible only on lg and up) */}
-      <aside className="hidden lg:flex w-64 bg-white border-l border-slate-200 flex-col h-screen sticky top-0 select-none shrink-0 z-20">
+      <aside className="hidden lg:flex w-64 bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 flex-col h-screen sticky top-0 select-none shrink-0 z-20 transition-colors duration-200">
         {sidebarContent}
       </aside>
 
@@ -169,14 +169,14 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
       {isOpen && (
         <div
           onClick={onClose}
-          className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 lg:hidden transition-opacity duration-200 animate-in fade-in"
+          className="fixed inset-0 bg-slate-900/50 dark:bg-slate-950/70 backdrop-blur-xs z-40 lg:hidden transition-opacity duration-200 animate-in fade-in"
           aria-hidden="true"
         />
       )}
 
       {/* 3. Mobile Slide-Over Drawer */}
       <aside
-        className={`fixed inset-y-0 right-0 z-50 w-72 max-w-[85vw] bg-white border-l border-slate-200 flex flex-col h-full shadow-2xl select-none transform transition-transform duration-250 ease-out lg:hidden ${
+        className={`fixed inset-y-0 right-0 z-50 w-72 max-w-[85vw] bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 flex flex-col h-full shadow-2xl select-none transform transition-transform duration-250 ease-out lg:hidden ${
           isOpen ? 'translate-x-0' : 'translate-x-full pointer-events-none'
         }`}
       >
