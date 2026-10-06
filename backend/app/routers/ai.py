@@ -11,10 +11,21 @@ from app.schemas.ai import (
     SymptomAnalysisRequest,
     SymptomAnalysisResponse,
     CommonSymptomsResponse,
+    TestConnectionRequest,
+    TestConnectionResponse,
 )
 from app.services.ai_service import VeterinaryAIService
 
 router = APIRouter(prefix="/ai", tags=["AI Clinical Assistant"])
+
+
+@router.post("/test-connection", response_model=TestConnectionResponse)
+def test_connection(
+    request: TestConnectionRequest,
+    current_user: User = Depends(get_current_active_user),
+):
+    # تست زنده اتصال به ارائه‌دهنده هوش مصنوعی ابری
+    return VeterinaryAIService.test_api_connection(request)
 
 
 @router.get("/common-symptoms", response_model=CommonSymptomsResponse)

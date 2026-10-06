@@ -233,3 +233,119 @@ def test_ai_owner_cannot_analyze_other_owner_pet(setup_ai_test_data):
     }
     res = client.post("/api/v1/ai/analyze-symptoms", headers={"Authorization": f"Bearer {other_tok}"}, json=payload)
     assert res.status_code == 403
+
+
+def test_ai_contraindications_and_vitals_evaluation(setup_ai_test_data):
+    tok = setup_ai_test_data["vet_tok"]
+    # Test for Cat: should include paracetamol warning
+    cat_res = client.post(
+        "/api/v1/ai/analyze-symptoms",
+        headers={"Authorization": f"Bearer {tok}"},
+        json={
+            "species": "گربه",
+            "symptoms": ["تب", "بی‌حالی"],
+            "vital_signs": {"temperature_celsius": 39.8, "heart_rate_bpm": 180, "respiratory_rate": 28}
+        }
+    )
+    assert cat_res.status_code == 200
+    cat_data = cat_res.json()
+    assert "contraindications_warnings" in cat_data
+    assert any("استامینوفن" in w or "پرمترین" in w for w in cat_data["contraindications_warnings"])
+    assert cat_data["vital_signs_evaluation"] is not None
+
+    # Test for Rabbit: should include oral penicillin/amoxicillin warning
+    rabbit_res = client.post(
+        "/api/v1/ai/analyze-symptoms",
+        headers={"Authorization": f"Bearer {tok}"},
+        json={
+            "species": "خرگوش",
+            "symptoms": ["بی‌اشتهایی", "قطع مدفوع"],
+        }
+    )
+    assert rabbit_res.status_code == 200
+    rabbit_data = rabbit_res.json()
+    assert any("پنی‌سیلین" in w or "آموکسی‌سیلین" in w or "انتروتوکسمی" in w for w in rabbit_data["contraindications_warnings"])
+
+
+def test_ai_pancreatitis_and_pyometra_diagnosis(setup_ai_test_data):
+    tok = setup_ai_test_data["vet_tok"]
+    # Pancreatitis in dog
+    panc_res = client.post(
+        "/api/v1/ai/analyze-symptoms",
+        headers={"Authorization": f"Bearer {tok}"},
+        json={
+            "species": "سگ",
+            "symptoms": ["درد شدید شکم", "وضعیت دعا کردن", "استفراغ زرداب", "خوردن غذای چرب"],
+        }
+    )
+    assert panc_res.status_code == 200
+    panc_data = panc_res.json()
+    assert any("پانکراتیت" in d["condition_fa"] for d in panc_data["differential_diagnoses"])
+
+    # Pyometra in intact female dog
+    pyo_res = client.post(
+        "/api/v1/ai/analyze-symptoms",
+        headers={"Authorization": f"Bearer {tok}"},
+        json={
+            "species": "سگ",
+            "gender": "female",
+            "symptoms": ["ترشح چرکی خونی", "پرنوشی", "پرادراری", "بی‌حالی ماده", "فحلی اخیر"],
+        }
+    )
+    assert pyo_res.status_code == 200
+    pyo_data = pyo_res.json()
+    assert any("پایومتر" in d["condition_fa"] or "رحم" in d["condition_fa"] for d in pyo_data["differential_diagnoses"])
+
+
+def test_ai_feline_hepatic_lipidosis(setup_ai_test_data):
+    tok = setup_ai_test_data["vet_tok"]
+    res = client.post(
+        "/api/v1/ai/analyze-symptoms",
+        headers={"Authorization": f"Bearer {tok}"},
+        json={
+            "species": "گربه",
+            "symptoms": ["غذا نخوردن گربه چاق", "زردی چشم", "یرقان", "استفراغ"],
+            "additional_notes": "گربه دارای اضافه وزن بیش از ۴ روز است غذا نخورده است."
+        }
+    )
+    assert res.status_code == 200
+    data = res.json()
+    assert any("کبد چرب" in d["condition_fa"] or "لیپیدوز" in d["condition_fa"] for d in data["differential_diagnoses"])
+
+
+def test_ai_test_connection_endpoint(setup_ai_test_data):
+    tok = setup_ai_test_data["vet_tok"]
+    # Invalid key test - should cleanly return success=False and not raise 500 error
+    res = client.post(
+        "/api/v1/ai/test-connection",
+        headers={"Authorization": f"Bearer {tok}"},
+        json={
+            "provider": "gemini",
+            "api_key": "invalid_test_api_key_12345678",
+            "model_name": "gemini-1.5-flash",
+        }
+    )
+    assert res.status_code == 200
+    data = res.json()
+    assert "success" in data
+    assert data["provider"] == "gemini"
+
+
+def test_ai_cloud_fallback_to_local_engine(setup_ai_test_data):
+    tok = setup_ai_test_data["vet_tok"]
+    # Pass an invalid external API key to trigger fallback to local engine
+    res = client.post(
+        "/api/v1/ai/analyze-symptoms",
+        headers={"Authorization": f"Bearer {tok}"},
+        json={
+            "species": "سگ",
+            "symptoms": ["اسهال خونی", "استفراغ"],
+            "provider": "gemini",
+            "api_key": "dummy_key_to_test_fallback_456789",
+        }
+    )
+    assert res.status_code == 200
+    data = res.json()
+    # Must successfully return analysis from local fallback
+    assert len(data["differential_diagnoses"]) > 0
+    assert "Fallback" in data["engine_used"] or "موتور" in data["engine_used"]

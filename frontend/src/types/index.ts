@@ -192,6 +192,10 @@ export interface SymptomAnalysisRequest {
   additional_notes?: string;
   duration_days?: number;
   vital_signs?: VitalSigns;
+  api_key?: string;
+  provider?: 'local' | 'gemini' | 'openai_compatible';
+  model_name?: string;
+  custom_api_url?: string;
 }
 
 export interface DifferentialDiagnosisItem {
@@ -210,13 +214,32 @@ export interface SymptomAnalysisResponse {
   recommended_diagnostic_tests: string[];
   red_flags: string[];
   immediate_actions: string[];
+  contraindications_warnings: string[];
+  vital_signs_evaluation?: string | null;
+  deep_clinical_analysis?: string | null;
   disclaimer: string;
   engine_used: string;
+  engine_badge: 'local_cdss' | 'gemini_cloud' | 'openai_cloud' | string;
   timestamp: string;
 }
 
 export interface CommonSymptomsResponse {
   general: string[];
   by_species: Record<string, string[]>;
+}
+
+export interface TestConnectionRequest {
+  provider: string;
+  api_key: string;
+  model_name?: string;
+  custom_api_url?: string;
+}
+
+export interface TestConnectionResponse {
+  success: boolean;
+  provider: string;
+  model: string;
+  message: string;
+  latency_ms?: number;
 }
 

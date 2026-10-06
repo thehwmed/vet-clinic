@@ -12,6 +12,8 @@ import {
   SymptomAnalysisRequest,
   SymptomAnalysisResponse,
   CommonSymptomsResponse,
+  TestConnectionRequest,
+  TestConnectionResponse,
 } from '../types';
 
 export const clinicService = {
@@ -205,6 +207,11 @@ export const clinicService = {
 
   async analyzeSymptoms(data: SymptomAnalysisRequest): Promise<SymptomAnalysisResponse> {
     const res = await api.post<SymptomAnalysisResponse>('/ai/analyze-symptoms', data);
+    return res.data;
+  },
+
+  async testAIConnection(data: TestConnectionRequest): Promise<TestConnectionResponse> {
+    const res = await api.post<TestConnectionResponse>('/ai/test-connection', data);
     return res.data;
   }
 };

@@ -20,6 +20,11 @@ class SymptomAnalysisRequest(BaseModel):
     additional_notes: Optional[str] = Field(None, description="شرح حال تکمیلی یا روند پیشرفت علائم")
     duration_days: Optional[int] = Field(None, ge=0, description="تعداد روزهای سپری شده از شروع علائم")
     vital_signs: Optional[VitalSigns] = None
+    # تنظیمات اختیاری مدل ابری (Cloud LLM)
+    api_key: Optional[str] = Field(None, description="کلید API اختصاصی کاربر جهت تحلیل عمیق ابری")
+    provider: Optional[str] = Field("local", description="ارائه‌دهنده: local, gemini, openai_compatible")
+    model_name: Optional[str] = Field(None, description="نام مدل هوش مصنوعی (مانند gemini-1.5-flash یا deepseek-chat)")
+    custom_api_url: Optional[str] = Field(None, description="آدرس اختصاصی سرور سازگار با OpenAI")
 
 
 class DifferentialDiagnosisItem(BaseModel):
@@ -38,11 +43,30 @@ class SymptomAnalysisResponse(BaseModel):
     recommended_diagnostic_tests: List[str] = Field(..., description="آزمایش‌ها و تصویربرداری‌های پیشنهادی")
     red_flags: List[str] = Field(default_factory=list, description="علائم خط قرمز و تهدیدکننده حیات")
     immediate_actions: List[str] = Field(default_factory=list, description="اقدامات اولیه و مراقبت‌های بالینی فوری")
-    disclaimer: str = Field(..., description="متن سلب مسئولیت پزشکی قانونی")
+    contraindications_warnings: List[str] = Field(default_factory=list, description="هشدارهای منع مصرف دارویی و مسمومیت‌ها")
+    vital_signs_evaluation: Optional[str] = Field(None, description="ارزیابی فیزیولوژیک علائم حیاتی با توجه به گونه")
+    deep_clinical_analysis: Optional[str] = Field(None, description="تحلیل تفصیلی پاتوفیزیولوژی توسط مدل LLM")
     engine_used: str = Field(..., description="موتور استنتاج مورد استفاده")
+    engine_badge: str = Field("local_cdss", description="کد نوع موتور: local_cdss, gemini_cloud, openai_cloud")
+    disclaimer: str = Field(..., description="متن سلب مسئولیت پزشکی قانونی")
     timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 
 class CommonSymptomsResponse(BaseModel):
     general: List[str]
     by_species: Dict[str, List[str]]
+
+
+class TestConnectionRequest(BaseModel):
+    provider: str = Field(..., description="ارائه‌دهنده: gemini یا openai_compatible")
+    api_key: str = Field(..., min_length=5, description="کلید API جهت تست")
+    model_name: Optional[str] = Field(None, description="نام مدل جهت آزمون")
+    custom_api_url: Optional[str] = Field(None, description="آدرس اختصاصی در صورت استفاده از ارائه‌دهنده سفارشی")
+
+
+class TestConnectionResponse(BaseModel):
+    success: bool
+    provider: str
+    model: str
+    message: str
+    latency_ms: Optional[int] = None
