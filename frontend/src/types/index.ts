@@ -193,7 +193,7 @@ export interface SymptomAnalysisRequest {
   duration_days?: number;
   vital_signs?: VitalSigns;
   api_key?: string;
-  provider?: 'local' | 'gemini' | 'openai_compatible';
+  provider?: 'local' | 'cloud' | 'gemini' | 'openai_compatible';
   model_name?: string;
   custom_api_url?: string;
 }
@@ -241,5 +241,31 @@ export interface TestConnectionResponse {
   model: string;
   message: string;
   latency_ms?: number;
+}
+
+export interface ClinicAISettingResponse {
+  id: number;
+  provider: 'gemini' | 'openai_compatible' | string;
+  has_api_key: boolean;
+  masked_api_key?: string | null;
+  model_name: string;
+  custom_api_url?: string | null;
+  is_enabled: boolean;
+  updated_at?: string | null;
+}
+
+export interface ClinicAISettingUpdate {
+  provider?: string;
+  api_key?: string;
+  model_name?: string;
+  custom_api_url?: string;
+  is_enabled?: boolean;
+}
+
+export interface PublicAIStatusResponse {
+  is_configured: boolean;
+  provider: string;
+  model_name: string;
+  is_enabled: boolean;
 }
 

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Sparkles,
   AlertTriangle,
@@ -14,19 +15,17 @@ import {
   ShieldCheck,
   Key,
   Cpu,
-  Eye,
-  EyeOff,
-  AlertCircle,
   ShieldAlert,
   Zap,
-  Info,
 } from 'lucide-react';
+import { useAuth } from '../../hooks/useAuth';
 import { clinicService } from '../../services/clinic.service';
 import {
   Pet,
   SymptomAnalysisRequest,
   SymptomAnalysisResponse,
   CommonSymptomsResponse,
+  PublicAIStatusResponse,
 } from '../../types';
 
 interface AIAssistantModalProps {
@@ -44,6 +43,9 @@ export const AIAssistantModal: React.FC<AIAssistantModalProps> = ({
   selectedPetId,
   onApplyToEMR,
 }) => {
+  const { role } = useAuth();
+  const navigate = useNavigate();
+
   const [selectedPet, setSelectedPet] = useState<number | ''>(selectedPetId || '');
   const [species, setSpecies] = useState('سگ');
   const [breed, setBreed] = useState('');
@@ -62,27 +64,9 @@ export const AIAssistantModal: React.FC<AIAssistantModalProps> = ({
   const [heartRate, setHeartRate] = useState<string>('');
   const [respRate, setRespRate] = useState<string>('');
 
-  // هوش مصنوعی و کلید API
-  const [engineMode, setEngineMode] = useState<'local' | 'cloud'>(() => {
-    return (localStorage.getItem('vet_ai_engine_mode') as 'local' | 'cloud') || 'local';
-  });
-  const [provider, setProvider] = useState<'gemini' | 'openai_compatible'>(() => {
-    return (localStorage.getItem('vet_ai_provider') as 'gemini' | 'openai_compatible') || 'gemini';
-  });
-  const [apiKey, setApiKey] = useState<string>(() => {
-    return localStorage.getItem('vet_ai_api_key') || '';
-  });
-  const [modelName, setModelName] = useState<string>(() => {
-    return localStorage.getItem('vet_ai_model_name') || '';
-  });
-  const [customApiUrl, setCustomApiUrl] = useState<string>(() => {
-    return localStorage.getItem('vet_ai_custom_url') || '';
-  });
-
-  const [showApiSettings, setShowApiSettings] = useState<boolean>(false);
-  const [showApiKeyText, setShowApiKeyText] = useState<boolean>(false);
-  const [testingConnection, setTestingConnection] = useState<boolean>(false);
-  const [testResult, setTestResult] = useState<{ success: boolean; message: string; model_used?: string } | null>(null);
+  // حالت موتور و وضعیت هوش ابری کلینیک
+  const [engineMode, setEngineMode] = useState<'local' | 'cloud'>('local');
+  const [aiStatus, setAiStatus] = useState<PublicAIStatusResponse | null>(null);
 
   const [commonSymptoms, setCommonSymptoms] = useState<CommonSymptomsResponse | null>(null);
   const [loading, setLoading] = useState(false);
@@ -90,34 +74,12 @@ export const AIAssistantModal: React.FC<AIAssistantModalProps> = ({
   const [result, setResult] = useState<SymptomAnalysisResponse | null>(null);
   const [copied, setCopied] = useState(false);
 
-  // ذخیره تنظیمات هوش مصنوعی در حافظه مرورگر
-  useEffect(() => {
-    localStorage.setItem('vet_ai_engine_mode', engineMode);
-  }, [engineMode]);
-
-  useEffect(() => {
-    localStorage.setItem('vet_ai_provider', provider);
-  }, [provider]);
-
-  useEffect(() => {
-    localStorage.setItem('vet_ai_api_key', apiKey);
-  }, [apiKey]);
-
-  useEffect(() => {
-    localStorage.setItem('vet_ai_model_name', modelName);
-  }, [modelName]);
-
-  useEffect(() => {
-    localStorage.setItem('vet_ai_custom_url', customApiUrl);
-  }, [customApiUrl]);
-
-  // گرفتن لیست علائم شایع
+  // گرفتن لیست علائم شایع و وضعیت هوش مصنوعی کلینیک
   useEffect(() => {
     if (isOpen) {
       clinicService.getCommonSymptoms()
         .then((data) => setCommonSymptoms(data))
         .catch(() => {
-          // در صورت بروز خطا از علائم پیش‌فرض استفاده می‌شود
           setCommonSymptoms({
             general: ['استفراغ', 'اسهال', 'بی‌حالی', 'بی‌اشتهایی', 'تب', 'کاهش وزن'],
             by_species: {
@@ -126,6 +88,15 @@ export const AIAssistantModal: React.FC<AIAssistantModalProps> = ({
             }
           });
         });
+
+      clinicService.getPublicAIStatus()
+        .then((status) => {
+          setAiStatus(status);
+          if (status.is_configured && status.is_enabled) {
+            setEngineMode('cloud');
+          }
+        })
+        .catch(() => {});
     }
   }, [isOpen]);
 
@@ -168,44 +139,9 @@ export const AIAssistantModal: React.FC<AIAssistantModalProps> = ({
     }
   };
 
-  const handleTestConnection = async () => {
-    if (!apiKey.trim()) {
-      setTestResult({ success: false, message: 'لطفاً ابتدا کلید API را وارد فرمایید.' });
-      return;
-    }
-    setTestingConnection(true);
-    setTestResult(null);
-    try {
-      const res = await clinicService.testAIConnection({
-        provider,
-        api_key: apiKey.trim(),
-        model_name: modelName.trim() || undefined,
-        custom_api_url: customApiUrl.trim() || undefined,
-      });
-      setTestResult({
-        success: res.success,
-        message: res.message,
-        model_used: res.model,
-      });
-    } catch (err: any) {
-      setTestResult({
-        success: false,
-        message: err?.response?.data?.detail || err.message || 'خطا در ارتباط با سرویس ابری',
-      });
-    } finally {
-      setTestingConnection(false);
-    }
-  };
-
   const handleAnalyze = async () => {
     if (selectedSymptoms.length === 0 && !additionalNotes.trim()) {
       setError('لطفاً حداقل یک علامت بالینی را انتخاب یا شرح حال را وارد نمایید.');
-      return;
-    }
-
-    if (engineMode === 'cloud' && !apiKey.trim()) {
-      setError('شما حالت مدل هوش ابری را انتخاب کرده‌اید، اما کلید API وارد نشده است. لطفاً کلید API را در بخش تنظیمات وارد کنید یا به حالت موتور بومی برگردید.');
-      setShowApiSettings(true);
       return;
     }
 
@@ -227,10 +163,7 @@ export const AIAssistantModal: React.FC<AIAssistantModalProps> = ({
         heart_rate_bpm: heartRate ? Number(heartRate) : undefined,
         respiratory_rate: respRate ? Number(respRate) : undefined,
       } : undefined,
-      provider: engineMode === 'cloud' ? provider : 'local',
-      api_key: engineMode === 'cloud' && apiKey.trim() ? apiKey.trim() : undefined,
-      model_name: engineMode === 'cloud' && modelName.trim() ? modelName.trim() : undefined,
-      custom_api_url: engineMode === 'cloud' && customApiUrl.trim() ? customApiUrl.trim() : undefined,
+      provider: engineMode === 'cloud' ? 'cloud' : 'local',
     };
 
     try {
@@ -326,14 +259,14 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                   دستیار هوشمند بالینی دامپزشکی
                 </h3>
                 <span className={`hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${
-                  engineMode === 'cloud'
+                  engineMode === 'cloud' && aiStatus?.is_configured
                     ? 'bg-amber-100/80 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-800/60'
                     : 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60'
                 }`}>
-                  {engineMode === 'cloud' ? (
+                  {engineMode === 'cloud' && aiStatus?.is_configured ? (
                     <>
                       <Zap className="w-3 h-3 text-amber-600 dark:text-amber-400" />
-                      مدل ابری ({provider === 'gemini' ? 'Google Gemini' : 'OpenAI-Compatible'})
+                      هوش ابری کلینیک ({aiStatus.provider === 'gemini' ? 'Google Gemini' : 'OpenAI-Compatible'})
                     </>
                   ) : (
                     <>
@@ -377,8 +310,10 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                   </span>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                     {engineMode === 'local'
-                      ? 'موتور قوانین و پروتکل‌های بالینی داخلی (۳۳+ بیماری، بدون نیاز به اینترنت یا API)'
-                      : 'مدل هوش مصنوعی ابری پیشرفته با استدلال تحلیلی عمیق و بررسی تداخلات'}
+                      ? 'موتور قوانین و پروتکل‌های بالینی داخلی (۳۳+ بیماری، بدون نیاز به اینترنت)'
+                      : aiStatus?.is_configured
+                      ? `هوش ابری متمرکز کلینیک فعال است (${aiStatus.provider === 'gemini' ? 'Google Gemini' : 'OpenAI Compatible'} - مدل: ${aiStatus.model_name})`
+                      : 'سرویس ابری توسط مدیریت هنوز پیکربندی نشده است (سیستم خودکار از موتور بومی استفاده خواهد کرد).'}
                   </p>
                 </div>
 
@@ -399,10 +334,7 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
 
                     <button
                       type="button"
-                      onClick={() => {
-                        setEngineMode('cloud');
-                        if (!apiKey) setShowApiSettings(true);
-                      }}
+                      onClick={() => setEngineMode('cloud')}
                       className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
                         engineMode === 'cloud'
                           ? 'bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 shadow-sm font-bold'
@@ -410,162 +342,29 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                       }`}
                     >
                       <Zap className="w-3.5 h-3.5 text-amber-500" />
-                      مدل ابری (Cloud API)
+                      هوش ابری کلینیک
+                      {aiStatus?.is_configured && (
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block" />
+                      )}
                     </button>
                   </div>
 
-                  {engineMode === 'cloud' && (
+                  {role === 'admin' && (
                     <button
                       type="button"
-                      onClick={() => setShowApiSettings(!showApiSettings)}
-                      title="تنظیمات کلید و اتصال API"
-                      className={`p-2 rounded-xl border transition-colors cursor-pointer text-xs flex items-center gap-1.5 ${
-                        showApiSettings
-                          ? 'bg-indigo-50 dark:bg-indigo-950/60 border-indigo-300 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300'
-                          : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
-                      }`}
+                      onClick={() => {
+                        onClose();
+                        navigate('/settings/ai');
+                      }}
+                      title="تنظیمات متمرکز هوش مصنوعی کلینیک (ویژه مدیر سیستم)"
+                      className="p-2 rounded-xl border border-purple-200 dark:border-purple-800 bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 hover:bg-purple-100 dark:hover:bg-purple-900/50 transition-colors cursor-pointer text-xs flex items-center gap-1.5 font-medium"
                     >
-                      <Key className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                      <span className="hidden sm:inline font-medium">تنظیمات API</span>
-                      {showApiSettings ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                      <Key className="w-3.5 h-3.5" />
+                      <span className="hidden sm:inline">تنظیمات کلینیک</span>
                     </button>
                   )}
                 </div>
               </div>
-
-              {/* Collapsible Cloud API Settings */}
-              {engineMode === 'cloud' && showApiSettings && (
-                <div className="p-4 rounded-xl bg-gradient-to-br from-indigo-50/70 via-white to-blue-50/50 dark:from-indigo-950/40 dark:via-slate-900 dark:to-slate-900 border border-indigo-200 dark:border-indigo-900/60 space-y-4">
-                  <div className="flex items-center justify-between border-b border-indigo-100 dark:border-indigo-900/40 pb-2.5">
-                    <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center">
-                        <Key className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100">تنظیمات اتصال به سرویس هوش ابری</h4>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400">کلید API در مرورگر شما ذخیره و برای پردازش عمیق استفاده می‌شود.</p>
-                      </div>
-                    </div>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-semibold border border-emerald-200 dark:border-emerald-800">
-                      ذخیره محلی امن
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                    <div>
-                      <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
-                        سرویس‌دهنده هوش مصنوعی (Provider)
-                      </label>
-                      <select
-                        value={provider}
-                        onChange={(e) => setProvider(e.target.value as 'gemini' | 'openai_compatible')}
-                        className="w-full text-xs rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
-                      >
-                        <option value="gemini">Google Gemini (پیش‌فرض: gemini-1.5-flash / gemini-2.0-flash)</option>
-                        <option value="openai_compatible">OpenAI-Compatible (DeepSeek, Groq, OpenRouter, OpenAI)</option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
-                        نام مدل (اختیاری)
-                      </label>
-                      <input
-                        type="text"
-                        value={modelName}
-                        onChange={(e) => setModelName(e.target.value)}
-                        placeholder={provider === 'gemini' ? 'gemini-1.5-flash (پیش‌فرض)' : 'deepseek-chat یا gpt-4o-mini'}
-                        className="w-full text-xs rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-indigo-500 focus:outline-none font-mono"
-                      />
-                    </div>
-
-                    <div className={provider === 'openai_compatible' ? 'md:col-span-1' : 'md:col-span-2'}>
-                      <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
-                        کلید API اختصاصی <span className="text-rose-500">*</span>
-                      </label>
-                      <div className="relative">
-                        <input
-                          type={showApiKeyText ? 'text' : 'password'}
-                          value={apiKey}
-                          onChange={(e) => setApiKey(e.target.value)}
-                          placeholder={provider === 'gemini' ? 'AIzaSy...' : 'sk-...'}
-                          className="w-full text-xs rounded-lg border border-slate-300 dark:border-slate-700 pl-9 pr-3 py-2 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-indigo-500 focus:outline-none font-mono"
-                        />
-                        <button
-                          type="button"
-                          onClick={() => setShowApiKeyText(!showApiKeyText)}
-                          className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
-                        >
-                          {showApiKeyText ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                        </button>
-                      </div>
-                    </div>
-
-                    {provider === 'openai_compatible' && (
-                      <div>
-                        <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 mb-1">
-                          آدرس پایه API (Base URL)
-                        </label>
-                        <input
-                          type="text"
-                          value={customApiUrl}
-                          onChange={(e) => setCustomApiUrl(e.target.value)}
-                          placeholder="https://api.deepseek.com/v1 یا https://api.openai.com/v1"
-                          className="w-full text-xs rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-indigo-500 focus:outline-none font-mono"
-                        />
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-indigo-100/70 dark:border-indigo-900/40">
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                      <Info className="w-3.5 h-3.5 text-indigo-500" />
-                      <span>در صورت قطعی اینترنت یا خطای سرویس ابری، سیستم فوراً به موتور بومی سوئیچ می‌کند.</span>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={handleTestConnection}
-                      disabled={testingConnection || !apiKey.trim()}
-                      className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 disabled:opacity-50 transition-colors cursor-pointer"
-                    >
-                      {testingConnection ? (
-                        <>
-                          <div className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                          <span>در حال تست اتصال...</span>
-                        </>
-                      ) : (
-                        <>
-                          <Zap className="w-3.5 h-3.5 text-amber-300" />
-                          <span>تست اتصال زنده</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-
-                  {testResult && (
-                    <div
-                      className={`p-2.5 rounded-lg text-xs flex items-center gap-2 ${
-                        testResult.success
-                          ? 'bg-emerald-100/70 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
-                          : 'bg-rose-100/70 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800'
-                      }`}
-                    >
-                      {testResult.success ? (
-                        <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
-                      ) : (
-                        <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
-                      )}
-                      <span className="font-semibold">{testResult.message}</span>
-                      {testResult.model_used && (
-                        <span className="font-mono text-[10px] bg-emerald-200/50 dark:bg-emerald-900/50 px-1.5 py-0.5 rounded">
-                          مدل: {testResult.model_used}
-                        </span>
-                      )}
-                    </div>
-                  )}
-                </div>
-              )}
 
               {/* Pet Selection & Species */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-xl bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60">

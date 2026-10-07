@@ -13,19 +13,74 @@ from app.schemas.ai import (
     CommonSymptomsResponse,
     TestConnectionRequest,
     TestConnectionResponse,
+    ClinicAISettingResponse,
+    ClinicAISettingUpdate,
+    PublicAIStatusResponse,
 )
 from app.services.ai_service import VeterinaryAIService
 
 router = APIRouter(prefix="/ai", tags=["AI Clinical Assistant"])
 
 
+@router.get("/status", response_model=PublicAIStatusResponse)
+def get_ai_status(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_active_user),
+):
+    """
+    استعلام وضعیت فعال بودن هوش مصنوعی ابری کلینیک برای پزشکان و کاربران
+    """
+    return VeterinaryAIService.get_public_ai_status(db)
+
+
+@router.get("/settings", response_model=ClinicAISettingResponse)
+def get_clinic_ai_settings(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_active_user),
+):
+    """
+    دریافت تنظیمات هوش مصنوعی کلینیک (منحصراً مدیر سیستم)
+    """
+    if current_user.role != UserRole.ADMIN:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="دسترسی غیرمجاز: تنها مدیر سیستم مجاز به مشاهده تنظیمات هوش مصنوعی است.",
+        )
+    return VeterinaryAIService.get_clinic_ai_settings_admin(db)
+
+
+@router.put("/settings", response_model=ClinicAISettingResponse)
+def update_clinic_ai_settings(
+    update_data: ClinicAISettingUpdate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_active_user),
+):
+    """
+    به‌روزرسانی کلید و تنظیمات هوش مصنوعی کلینیک (منحصراً مدیر سیستم)
+    """
+    if current_user.role != UserRole.ADMIN:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="دسترسی غیرمجاز: تنها مدیر سیستم مجاز به تغییر تنظیمات هوش مصنوعی است.",
+        )
+    return VeterinaryAIService.update_clinic_ai_settings(db, update_data)
+
+
 @router.post("/test-connection", response_model=TestConnectionResponse)
 def test_connection(
     request: TestConnectionRequest,
+    db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
-    # تست زنده اتصال به ارائه‌دهنده هوش مصنوعی ابری
-    return VeterinaryAIService.test_api_connection(request)
+    """
+    تست زنده اتصال به ارائه‌دهنده هوش مصنوعی ابری (منحصراً مدیر سیستم)
+    """
+    if current_user.role != UserRole.ADMIN:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="دسترسی غیرمجاز: تنها مدیر سیستم مجاز به تست اتصال کلید API است.",
+        )
+    return VeterinaryAIService.test_api_connection(request, db=db)
 
 
 @router.get("/common-symptoms", response_model=CommonSymptomsResponse)
@@ -74,9 +129,9 @@ def analyze_symptoms(
             months = (today.year - pet.birth_date.year) * 12 + (today.month - pet.birth_date.month)
             request.age_months = max(0, months)
 
-    # اجرای تحلیل بالینی با موتور استنتاج
+    # اجرای تحلیل بالینی با موتور استنتاج (با استفاده از تنظیمات متمرکز کلینیک)
     try:
-        response = VeterinaryAIService.analyze_symptoms(request)
+        response = VeterinaryAIService.analyze_symptoms(request, db=db)
         return response
     except Exception as e:
         raise HTTPException(

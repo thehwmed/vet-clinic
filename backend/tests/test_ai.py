@@ -58,7 +58,22 @@ def setup_ai_test_data():
     )
     other_tok = client.post("/api/v1/auth/login", json={"email": OTHER_OWNER_EMAIL, "password": PASSWORD}).json()["access_token"]
 
-    # 4. Create pet for Owner 1 (Cat)
+    # 4. Register Admin
+    admin_email = f"admin_ai_{RND}@vetclinic.com"
+    client.post(
+        "/api/v1/auth/register",
+        json={
+            "email": admin_email,
+            "password": PASSWORD,
+            "role": "admin",
+            "first_name": "AI",
+            "last_name": "Admin",
+            "phone": "09129990004"
+        }
+    )
+    admin_tok = client.post("/api/v1/auth/login", json={"email": admin_email, "password": PASSWORD}).json()["access_token"]
+
+    # 5. Create pet for Owner 1 (Cat)
     pet_res = client.post(
         "/api/v1/pets",
         headers={"Authorization": f"Bearer {owner_tok}"},
@@ -77,6 +92,7 @@ def setup_ai_test_data():
         "vet_tok": vet_tok,
         "owner_tok": owner_tok,
         "other_tok": other_tok,
+        "admin_tok": admin_tok,
         "cat_id": cat_id,
     }
 
@@ -313,35 +329,113 @@ def test_ai_feline_hepatic_lipidosis(setup_ai_test_data):
     assert any("کبد چرب" in d["condition_fa"] or "لیپیدوز" in d["condition_fa"] for d in data["differential_diagnoses"])
 
 
+def test_ai_admin_only_settings_permissions(setup_ai_test_data):
+    vet_tok = setup_ai_test_data["vet_tok"]
+    owner_tok = setup_ai_test_data["owner_tok"]
+    admin_tok = setup_ai_test_data["admin_tok"]
+
+    # 1. Non-admin users cannot access GET /ai/settings
+    res1 = client.get("/api/v1/ai/settings", headers={"Authorization": f"Bearer {owner_tok}"})
+    assert res1.status_code == 403
+
+    res2 = client.get("/api/v1/ai/settings", headers={"Authorization": f"Bearer {vet_tok}"})
+    assert res2.status_code == 403
+
+    # 2. Admin can access GET /ai/settings
+    res3 = client.get("/api/v1/ai/settings", headers={"Authorization": f"Bearer {admin_tok}"})
+    assert res3.status_code == 200
+    data3 = res3.json()
+    assert "provider" in data3
+    assert "is_enabled" in data3
+
+    # 3. Non-admin cannot access PUT /ai/settings
+    res4 = client.put(
+        "/api/v1/ai/settings",
+        headers={"Authorization": f"Bearer {vet_tok}"},
+        json={"provider": "gemini", "model_name": "gemini-1.5-flash"}
+    )
+    assert res4.status_code == 403
+
+    # 4. Admin can update PUT /ai/settings
+    res5 = client.put(
+        "/api/v1/ai/settings",
+        headers={"Authorization": f"Bearer {admin_tok}"},
+        json={
+            "provider": "gemini",
+            "model_name": "gemini-1.5-flash",
+            "api_key": "AIzaSy_dummy_clinic_key_for_test",
+            "is_enabled": True
+        }
+    )
+    assert res5.status_code == 200
+    data5 = res5.json()
+    assert data5["has_api_key"] is True
+    assert data5["masked_api_key"] is not None
+
+
+def test_ai_public_status_endpoint(setup_ai_test_data):
+    vet_tok = setup_ai_test_data["vet_tok"]
+    owner_tok = setup_ai_test_data["owner_tok"]
+
+    res_vet = client.get("/api/v1/ai/status", headers={"Authorization": f"Bearer {vet_tok}"})
+    assert res_vet.status_code == 200
+    assert "is_configured" in res_vet.json()
+
+    res_owner = client.get("/api/v1/ai/status", headers={"Authorization": f"Bearer {owner_tok}"})
+    assert res_owner.status_code == 200
+
+
 def test_ai_test_connection_endpoint(setup_ai_test_data):
-    tok = setup_ai_test_data["vet_tok"]
-    # Invalid key test - should cleanly return success=False and not raise 500 error
-    res = client.post(
+    vet_tok = setup_ai_test_data["vet_tok"]
+    admin_tok = setup_ai_test_data["admin_tok"]
+
+    # 1. Non-admin forbidden
+    vet_res = client.post(
         "/api/v1/ai/test-connection",
-        headers={"Authorization": f"Bearer {tok}"},
+        headers={"Authorization": f"Bearer {vet_tok}"},
+        json={"provider": "gemini", "api_key": "any_key"}
+    )
+    assert vet_res.status_code == 403
+
+    # 2. Admin test with invalid key -> success=False, no 500 error
+    admin_res = client.post(
+        "/api/v1/ai/test-connection",
+        headers={"Authorization": f"Bearer {admin_tok}"},
         json={
             "provider": "gemini",
             "api_key": "invalid_test_api_key_12345678",
             "model_name": "gemini-1.5-flash",
         }
     )
-    assert res.status_code == 200
-    data = res.json()
+    assert admin_res.status_code == 200
+    data = admin_res.json()
     assert "success" in data
     assert data["provider"] == "gemini"
 
 
 def test_ai_cloud_fallback_to_local_engine(setup_ai_test_data):
     tok = setup_ai_test_data["vet_tok"]
-    # Pass an invalid external API key to trigger fallback to local engine
+    admin_tok = setup_ai_test_data["admin_tok"]
+
+    # Admin configures an invalid key to test automatic fallback
+    client.put(
+        "/api/v1/ai/settings",
+        headers={"Authorization": f"Bearer {admin_tok}"},
+        json={
+            "provider": "gemini",
+            "api_key": "invalid_key_to_trigger_fallback_1234",
+            "is_enabled": True
+        }
+    )
+
+    # Vet runs analysis using clinic cloud AI
     res = client.post(
         "/api/v1/ai/analyze-symptoms",
         headers={"Authorization": f"Bearer {tok}"},
         json={
             "species": "سگ",
             "symptoms": ["اسهال خونی", "استفراغ"],
-            "provider": "gemini",
-            "api_key": "dummy_key_to_test_fallback_456789",
+            "provider": "cloud",
         }
     )
     assert res.status_code == 200

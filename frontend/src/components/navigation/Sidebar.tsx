@@ -12,6 +12,7 @@ import {
   Stethoscope,
   LogOut,
   ShieldCheck,
+  Sparkles,
   X,
 } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
@@ -121,10 +122,16 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
         )}
 
         {role === 'admin' && (
-          <NavLink to="/users" className={navLinkClass} onClick={handleLinkClick}>
-            <ShieldCheck className="w-5 h-5 shrink-0" />
-            <span>مدیریت کاربران</span>
-          </NavLink>
+          <>
+            <NavLink to="/users" className={navLinkClass} onClick={handleLinkClick}>
+              <ShieldCheck className="w-5 h-5 shrink-0" />
+              <span>مدیریت کاربران</span>
+            </NavLink>
+            <NavLink to="/settings/ai" className={navLinkClass} onClick={handleLinkClick}>
+              <Sparkles className="w-5 h-5 shrink-0 text-amber-500" />
+              <span>تنظیمات هوش مصنوعی</span>
+            </NavLink>
+          </>
         )}
       </nav>
 

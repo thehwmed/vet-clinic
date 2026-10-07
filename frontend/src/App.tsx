@@ -15,6 +15,7 @@ import { PrescriptionList } from './pages/prescriptions/PrescriptionList';
 import { VetList } from './pages/veterinarians/VetList';
 import { OwnerList } from './pages/pet-owners/OwnerList';
 import { UserManagement } from './pages/users/UserManagement';
+import { AISettings } from './pages/settings/AISettings';
 import { ThemeProvider } from './context/ThemeContext';
 
 export const App: React.FC = () => {
@@ -53,12 +54,20 @@ export const App: React.FC = () => {
             }
           />
 
-          {/* روت مخصوص ادمین */}
+          {/* روت‌های مخصوص ادمین */}
           <Route
             path="/users"
             element={
               <ProtectedRoute allowedRoles={['admin']}>
                 <UserManagement />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/settings/ai"
+            element={
+              <ProtectedRoute allowedRoles={['admin']}>
+                <AISettings />
               </ProtectedRoute>
             }
           />

@@ -6,8 +6,10 @@ import time
 import httpx
 from typing import List, Dict, Any, Optional, Tuple
 from datetime import datetime, timezone
+from sqlalchemy.orm import Session
 
 from app.core.config import settings
+from app.models.clinic_setting import ClinicAISetting
 from app.schemas.ai import (
     SymptomAnalysisRequest,
     SymptomAnalysisResponse,
@@ -16,6 +18,9 @@ from app.schemas.ai import (
     TestConnectionRequest,
     TestConnectionResponse,
     VitalSigns,
+    ClinicAISettingResponse,
+    ClinicAISettingUpdate,
+    PublicAIStatusResponse,
 )
 
 
@@ -1190,45 +1195,159 @@ class VeterinaryAIService:
         )
 
     # -------------------------------------------------------------
-    # ۸. متد اصلی پردازش علائم (Hybrid Router & Auto-Fallback)
+    # ۸. مدیریت متمرکز تنظیمات هوش مصنوعی کلینیک در دیتابیس (ویژه Admin - مدل ۱)
     # -------------------------------------------------------------
     @classmethod
-    def analyze_symptoms(cls, request: SymptomAnalysisRequest) -> SymptomAnalysisResponse:
-        # کلید API اولویت‌بندی شده: کلید ارسالی از فرانت‌اند > کلید موجود در تنظیمات سرور (.env)
-        active_key = (request.api_key or "").strip() or settings.AI_API_KEY.strip()
-        provider = (request.provider or "local").lower()
+    def get_or_create_clinic_settings(cls, db: Session) -> ClinicAISetting:
+        setting = db.query(ClinicAISetting).order_by(ClinicAISetting.id.asc()).first()
+        if not setting:
+            setting = ClinicAISetting(
+                provider="gemini",
+                api_key=settings.AI_API_KEY.strip() or None,
+                model_name=settings.AI_MODEL_NAME or "gemini-1.5-flash",
+                custom_api_url=None,
+                is_enabled=True,
+            )
+            db.add(setting)
+            db.commit()
+            db.refresh(setting)
+        return setting
 
-        # اگر کاربر موتور محلی را خواسته یا کلیدی وجود ندارد -> موتور محلی ارتقایافته
-        if provider == "local" or not active_key:
+    @classmethod
+    def get_clinic_ai_settings_admin(cls, db: Session) -> ClinicAISettingResponse:
+        setting = cls.get_or_create_clinic_settings(db)
+        raw_key = (setting.api_key or settings.AI_API_KEY or "").strip()
+        has_key = bool(raw_key)
+        masked_key = None
+        if raw_key:
+            if len(raw_key) > 8:
+                masked_key = f"{raw_key[:4]}...{raw_key[-4:]}"
+            else:
+                masked_key = "****"
+
+        return ClinicAISettingResponse(
+            id=setting.id,
+            provider=setting.provider,
+            has_api_key=has_key,
+            masked_api_key=masked_key,
+            model_name=setting.model_name,
+            custom_api_url=setting.custom_api_url,
+            is_enabled=setting.is_enabled,
+            updated_at=setting.updated_at,
+        )
+
+    @classmethod
+    def update_clinic_ai_settings(cls, db: Session, update_data: ClinicAISettingUpdate) -> ClinicAISettingResponse:
+        setting = cls.get_or_create_clinic_settings(db)
+        if update_data.provider is not None:
+            setting.provider = update_data.provider.strip().lower()
+        if update_data.model_name is not None:
+            setting.model_name = update_data.model_name.strip()
+        if update_data.custom_api_url is not None:
+            setting.custom_api_url = update_data.custom_api_url.strip() or None
+        if update_data.is_enabled is not None:
+            setting.is_enabled = update_data.is_enabled
+
+        # کلید جدید در صورت ارسال ذخیره می‌شود
+        if update_data.api_key is not None:
+            new_key = update_data.api_key.strip()
+            if new_key:
+                setting.api_key = new_key
+
+        db.commit()
+        db.refresh(setting)
+        return cls.get_clinic_ai_settings_admin(db)
+
+    @classmethod
+    def get_public_ai_status(cls, db: Session) -> PublicAIStatusResponse:
+        setting = cls.get_or_create_clinic_settings(db)
+        has_key = bool((setting.api_key or settings.AI_API_KEY or "").strip())
+        return PublicAIStatusResponse(
+            is_configured=has_key and setting.is_enabled,
+            provider=setting.provider,
+            model_name=setting.model_name,
+            is_enabled=setting.is_enabled,
+        )
+
+    # -------------------------------------------------------------
+    # ۹. متد اصلی پردازش علائم (Hybrid Router & Auto-Fallback متمرکز)
+    # -------------------------------------------------------------
+    @classmethod
+    def analyze_symptoms(
+        cls,
+        request: SymptomAnalysisRequest,
+        db: Optional[Session] = None,
+    ) -> SymptomAnalysisResponse:
+        # در معماری مدل ۱، تنظیمات هوش مصنوعی از تنظیمات متمرکز سرور خوانده می‌شود
+        if db is not None:
+            clinic_setting = cls.get_or_create_clinic_settings(db)
+            active_key = (clinic_setting.api_key or settings.AI_API_KEY or "").strip()
+            provider = (clinic_setting.provider or "gemini").lower()
+            model_name = clinic_setting.model_name or settings.AI_MODEL_NAME
+            custom_api_url = clinic_setting.custom_api_url
+            is_enabled = clinic_setting.is_enabled
+        else:
+            active_key = settings.AI_API_KEY.strip()
+            provider = "local"
+            model_name = settings.AI_MODEL_NAME
+            custom_api_url = None
+            is_enabled = True
+
+        # در صورتی که کاربر صراحتاً موتور بومی آفلاین را خواسته باشد
+        user_wants_local = (request.provider or "").lower() == "local"
+
+        # اگر کاربر موتور محلی خواسته یا سرویس کلینیک غیرفعال است یا کلیدی ست نشده -> موتور محلی
+        if user_wants_local or not is_enabled or not active_key:
             return cls.analyze_symptoms_local(request)
 
-        # تلاش برای فراخوانی مدل ابری با Fallback خودکار به موتور بومی
+        # تلاش برای فراخوانی مدل ابری کلینیک با Fallback خودکار به موتور بومی
         try:
             return cls._call_cloud_llm(
                 request=request,
                 api_key=active_key,
                 provider=provider,
-                model_name=request.model_name or settings.AI_MODEL_NAME,
-                custom_api_url=request.custom_api_url,
+                model_name=model_name,
+                custom_api_url=custom_api_url,
             )
         except Exception as e:
-            # در صورت بروز هرگونه خطای شبکه، محدودیت سهمیه، یا کلید نامعتبر
-            # سیستم بدون کرش به موتور خبره محلی سوییچ می‌کند
             fallback_response = cls.analyze_symptoms_local(request)
             fallback_response.engine_used = (
-                f"موتور خبره بالینی داخلی (Fallback خودکار به دلیل اختلال در API ابری: {str(e)[:100]})"
+                f"موتور خبره بالینی داخلی (Fallback خودکار به دلیل اختلال در API ابری کلینیک: {str(e)[:100]})"
             )
             fallback_response.engine_badge = "local_cdss"
             return fallback_response
 
     # -------------------------------------------------------------
-    # ۹. تست زنده اتصال کلید API
+    # ۱۰. تست زنده اتصال کلید API
     # -------------------------------------------------------------
     @classmethod
-    def test_api_connection(cls, req: TestConnectionRequest) -> TestConnectionResponse:
+    def test_api_connection(
+        cls,
+        req: TestConnectionRequest,
+        db: Optional[Session] = None,
+    ) -> TestConnectionResponse:
         start_time = time.time()
         provider = req.provider.lower()
         api_key = req.api_key.strip()
+        custom_api_url = req.custom_api_url
+
+        # در صورتی که ادمین بخواهد کلید ذخیره شده در دیتابیس را تست کند
+        if (api_key == "USE_STORED_KEY" or not api_key) and db is not None:
+            clinic_setting = cls.get_or_create_clinic_settings(db)
+            api_key = (clinic_setting.api_key or settings.AI_API_KEY or "").strip()
+            provider = clinic_setting.provider.lower()
+            custom_api_url = clinic_setting.custom_api_url
+            if not req.model_name:
+                req.model_name = clinic_setting.model_name
+
+        if not api_key:
+            return TestConnectionResponse(
+                success=False,
+                provider=provider,
+                model=req.model_name or "unknown",
+                message="هیچ کلید API در تنظیمات کلینیک یافت نشد.",
+            )
+
         model = req.model_name or ("gemini-1.5-flash" if provider == "gemini" else "deepseek-chat")
 
         try:
@@ -1241,7 +1360,7 @@ class VeterinaryAIService:
                     res = client.post(url, json=payload)
                     res.raise_for_status()
                 else:  # openai_compatible
-                    base_url = (req.custom_api_url or "https://api.openai.com/v1").rstrip("/")
+                    base_url = (custom_api_url or "https://api.openai.com/v1").rstrip("/")
                     url = f"{base_url}/chat/completions"
                     headers = {
                         "Authorization": f"Bearer {api_key}",

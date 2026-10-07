@@ -14,6 +14,9 @@ import {
   CommonSymptomsResponse,
   TestConnectionRequest,
   TestConnectionResponse,
+  ClinicAISettingResponse,
+  ClinicAISettingUpdate,
+  PublicAIStatusResponse,
 } from '../types';
 
 export const clinicService = {
@@ -212,6 +215,21 @@ export const clinicService = {
 
   async testAIConnection(data: TestConnectionRequest): Promise<TestConnectionResponse> {
     const res = await api.post<TestConnectionResponse>('/ai/test-connection', data);
+    return res.data;
+  },
+
+  async getClinicAISettings(): Promise<ClinicAISettingResponse> {
+    const res = await api.get<ClinicAISettingResponse>('/ai/settings');
+    return res.data;
+  },
+
+  async updateClinicAISettings(data: ClinicAISettingUpdate): Promise<ClinicAISettingResponse> {
+    const res = await api.put<ClinicAISettingResponse>('/ai/settings', data);
+    return res.data;
+  },
+
+  async getPublicAIStatus(): Promise<PublicAIStatusResponse> {
+    const res = await api.get<PublicAIStatusResponse>('/ai/status');
     return res.data;
   }
 };

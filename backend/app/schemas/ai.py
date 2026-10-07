@@ -70,3 +70,29 @@ class TestConnectionResponse(BaseModel):
     model: str
     message: str
     latency_ms: Optional[int] = None
+
+
+class ClinicAISettingResponse(BaseModel):
+    id: int
+    provider: str
+    has_api_key: bool
+    masked_api_key: Optional[str] = None
+    model_name: str
+    custom_api_url: Optional[str] = None
+    is_enabled: bool
+    updated_at: Optional[datetime] = None
+
+
+class ClinicAISettingUpdate(BaseModel):
+    provider: Optional[str] = Field("gemini", description="ارائه‌دهنده: gemini یا openai_compatible")
+    api_key: Optional[str] = Field(None, description="کلید جدید API. در صورت خالی بودن کلید قبلی حفظ می‌شود")
+    model_name: Optional[str] = Field("gemini-1.5-flash", description="نام مدل")
+    custom_api_url: Optional[str] = Field(None, description="آدرس اختصاصی سرور سازگار با OpenAI")
+    is_enabled: Optional[bool] = Field(True, description="فعال یا غیرفعال بودن سرویس ابری کلینیک")
+
+
+class PublicAIStatusResponse(BaseModel):
+    is_configured: bool
+    provider: str
+    model_name: str
+    is_enabled: bool

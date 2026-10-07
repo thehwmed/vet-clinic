@@ -6,6 +6,7 @@ from app.models.appointment import Appointment, AppointmentStatus
 from app.models.medical_record import MedicalRecord
 from app.models.vaccination import Vaccination
 from app.models.prescription import Prescription
+from app.models.clinic_setting import ClinicAISetting
 
 __all__ = [
     "Base",
@@ -20,4 +21,5 @@ __all__ = [
     "MedicalRecord",
     "Vaccination",
     "Prescription",
+    "ClinicAISetting",
 ]
