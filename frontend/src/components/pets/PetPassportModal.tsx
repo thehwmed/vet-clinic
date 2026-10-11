@@ -44,42 +44,42 @@ export const PetPassportModal: React.FC<PetPassportModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 animate-in fade-in">
-      <div className="bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl max-w-xl w-full p-4 sm:p-6 max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200/80 dark:border-slate-800 text-right flex flex-col transition-colors">
+      <div className="neu-flat rounded-3xl max-w-xl w-full p-4 sm:p-6 max-h-[92vh] overflow-y-auto text-right flex flex-col transition-colors border border-white/80 dark:border-white/5">
         {/* Action Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 print:hidden">
+        <div className="flex items-center justify-between pb-3.5 border-b border-slate-200/60 dark:border-slate-800/80 print:hidden">
           <div className="flex items-center gap-2">
             <h2 className="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">شناسنامه دیجیتال سلامت حیوان</h2>
-            <span className="text-[11px] px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-semibold border border-emerald-200 dark:border-emerald-800/60">رسمی</span>
+            <span className="text-[11px] px-2.5 py-0.5 rounded-full neu-inset text-emerald-700 dark:text-emerald-400 font-bold border border-emerald-500/20">رسمی</span>
           </div>
           <div className="flex items-center gap-2">
             <button
               onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm transition-all cursor-pointer active:scale-[0.98]"
+              className="neu-btn-primary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>چاپ شناسنامه</span>
             </button>
             <button
               onClick={onClose}
-              className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl cursor-pointer transition-colors"
+              className="neu-btn p-2 rounded-xl text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
         </div>
 
         {/* Passport Printable Area */}
-        <div className="mt-4 p-4 sm:p-6 rounded-2xl border-2 border-emerald-600/30 bg-gradient-to-b from-emerald-50/30 via-white to-slate-50 dark:from-emerald-950/20 dark:via-slate-900 dark:to-slate-950 print:bg-white print:text-black relative overflow-hidden shadow-xs transition-colors">
+        <div className="mt-4 p-4 sm:p-6 rounded-3xl neu-flat-sm border-2 border-emerald-600/30 print:bg-white print:text-black print:shadow-none print:border-emerald-600 relative overflow-hidden transition-colors">
           {/* Watermark / Seal */}
           <div className="absolute -left-12 -bottom-12 opacity-5 pointer-events-none">
             <PawPrint className="w-64 h-64 text-emerald-900 dark:text-emerald-400" />
           </div>
 
           {/* Header of Passport */}
-          <div className="flex items-center justify-between pb-4 border-b border-emerald-100 dark:border-emerald-800/40">
+          <div className="flex items-center justify-between pb-4 border-b border-emerald-500/20">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-md shadow-emerald-500/20 shrink-0">
-                <Stethoscope className="w-7 h-7" />
+              <div className="w-12 h-12 rounded-2xl neu-icon-box text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                <Stethoscope className="w-6 h-6" />
               </div>
               <div>
                 <h3 className="text-base font-extrabold text-slate-800 dark:text-slate-100">کلینیک تخصصی دامپزشکی</h3>
@@ -93,18 +93,18 @@ export const PetPassportModal: React.FC<PetPassportModalProps> = ({
           </div>
 
           {/* Pet Profile Details */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 my-5 p-3.5 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-200/80 dark:border-slate-700 shadow-2xs text-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 my-5 p-4 neu-inset rounded-2xl text-xs">
             <div>
               <span className="text-[11px] text-slate-400 dark:text-slate-500 block mb-0.5">نام حیوان:</span>
               <span className="font-bold text-slate-800 dark:text-slate-100 text-sm">{pet.name}</span>
             </div>
             <div>
-              <span className="text-[11px] text-slate-400 dark:text-slate-500 block mb-0.5">گونه / نژاد:</span>
-              <span className="font-semibold text-slate-700 dark:text-slate-200">{pet.species} {pet.breed ? `(${pet.breed})` : ''}</span>
+              <span className="text-[11px] text-slate-400 dark:text-slate-500 block mb-0.5">گونه و نژاد:</span>
+              <span className="font-semibold text-slate-700 dark:text-slate-200">{pet.species} {pet.breed ? `- ${pet.breed}` : ''}</span>
             </div>
             <div>
               <span className="text-[11px] text-slate-400 dark:text-slate-500 block mb-0.5">جنسیت:</span>
-              <span className="font-semibold text-slate-700 dark:text-slate-200">{pet.gender === 'male' ? 'نر (Male)' : 'ماده (Female)'}</span>
+              <span className="font-semibold text-slate-700 dark:text-slate-200">{pet.gender === 'male' ? 'نر' : 'ماده'}</span>
             </div>
             <div>
               <span className="text-[11px] text-slate-400 dark:text-slate-500 block mb-0.5">تاریخ تولد:</span>
@@ -128,7 +128,7 @@ export const PetPassportModal: React.FC<PetPassportModalProps> = ({
 
           {/* Vaccines Section */}
           <div>
-            <div className="flex items-center gap-2 mb-2">
+            <div className="flex items-center gap-2 mb-2.5">
               <Syringe className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               <h4 className="text-xs font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wider">
                 سوابق رسمی واکسیناسیون
@@ -136,17 +136,17 @@ export const PetPassportModal: React.FC<PetPassportModalProps> = ({
             </div>
 
             {loading ? (
-              <p className="text-xs text-slate-400 dark:text-slate-500 py-3 text-center">در حال استعلام واکسن‌ها...</p>
+              <p className="text-xs text-slate-400 dark:text-slate-500 py-4 text-center neu-inset rounded-xl">در حال استعلام واکسن‌ها...</p>
             ) : vaccines.length === 0 ? (
-              <p className="text-xs text-slate-400 dark:text-slate-500 p-3 bg-white dark:bg-slate-800/80 rounded-lg border border-slate-100 dark:border-slate-700 text-center">
+              <p className="text-xs text-slate-400 dark:text-slate-500 p-3.5 neu-inset rounded-xl text-center">
                 هنوز واکسیناسیونی برای این حیوان در سامانه ثبت نشده است.
               </p>
             ) : (
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 {vaccines.map((v) => (
                   <div
                     key={v.id}
-                    className="flex items-center justify-between p-2.5 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-100 dark:border-slate-700 text-xs shadow-2xs"
+                    className="flex items-center justify-between p-3 neu-flat-sm rounded-xl text-xs border border-white/60 dark:border-white/5"
                   >
                     <div>
                       <span className="font-bold text-slate-800 dark:text-slate-100">{v.vaccine_name}</span>
@@ -156,11 +156,11 @@ export const PetPassportModal: React.FC<PetPassportModalProps> = ({
                     </div>
                     <div>
                       {v.status === 'overdue' ? (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full neu-inset text-rose-700 dark:text-rose-400 border border-rose-500/20">
                           سررسید گذشته
                         </span>
                       ) : (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full neu-inset text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
                           معتبر
                         </span>
                       )}
@@ -172,7 +172,7 @@ export const PetPassportModal: React.FC<PetPassportModalProps> = ({
           </div>
 
           {/* Clinic Seal & Validation Footer */}
-          <div className="mt-6 pt-4 border-t border-emerald-100 dark:border-emerald-800/40 flex items-center justify-between text-[11px] text-slate-400 dark:text-slate-500">
+          <div className="mt-6 pt-4 border-t border-emerald-500/20 flex items-center justify-between text-[11px] text-slate-400 dark:text-slate-500">
             <div className="flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               <span>تاییدیه سامانه پرونده الکترونیک سلامت دامپزشکی</span>

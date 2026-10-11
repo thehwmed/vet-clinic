@@ -53,16 +53,16 @@ export const Header: React.FC<HeaderProps> = ({ onToggleMobileMenu, onOpenComman
   const todayShamsi = getTodayShamsiString();
 
   return (
-    <header className="h-16 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 px-3 sm:px-6 lg:px-8 flex items-center justify-between sticky top-0 z-30 gap-2 sm:gap-4 transition-colors duration-200">
+    <header className="h-16 bg-[#edf2f7]/90 dark:bg-[#0f172a]/90 backdrop-blur-md px-3 sm:px-6 lg:px-8 flex items-center justify-between sticky top-0 z-30 gap-2 sm:gap-4 transition-colors duration-200 border-b border-white/60 dark:border-white/5">
       {/* Left side: Hamburger button (mobile) + Search bar */}
       <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
         {onToggleMobileMenu && (
           <button
             onClick={onToggleMobileMenu}
-            className="lg:hidden p-2 -mr-1 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer shrink-0"
+            className="lg:hidden p-2 text-slate-600 dark:text-slate-300 rounded-xl neu-btn shrink-0 cursor-pointer"
             aria-label="باز کردن منو"
           >
-            <Menu className="w-5 h-5" />
+            <Menu className="w-4 h-4" />
           </button>
         )}
 
@@ -72,17 +72,17 @@ export const Header: React.FC<HeaderProps> = ({ onToggleMobileMenu, onOpenComman
             <button
               type="button"
               onClick={onOpenCommandPalette}
-              className="p-1 text-slate-400 dark:text-slate-500 hover:text-emerald-600 dark:hover:text-emerald-400 absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer transition-colors"
+              className="p-1 text-slate-400 dark:text-slate-500 hover:text-emerald-600 dark:hover:text-emerald-400 absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer transition-colors"
               title="جستجوی پیشرفته و دستورات"
             >
-              <Search className="w-4 h-4 pointer-events-none" />
+              <Search className="w-3.5 h-3.5 pointer-events-none" />
             </button>
             <input
               type="text"
               placeholder="جستجوی سریع در سامانه..."
               value={searchTerm}
               onChange={(e) => handleSearch(e.target.value)}
-              className="w-full bg-slate-100/70 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 pr-9 pl-8 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 dark:focus:border-emerald-400 transition-all text-right"
+              className="w-full neu-input pr-9 pl-8 py-2 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 text-right"
             />
             {searchTerm && (
               <button
@@ -100,7 +100,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleMobileMenu, onOpenComman
 
           {/* Search Results Dropdown */}
           {isOpen && searchResults && (
-            <div className="absolute top-11 sm:top-12 left-0 right-0 sm:right-auto sm:w-80 md:w-96 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl p-3 z-50 max-h-80 sm:max-h-96 overflow-y-auto text-right">
+            <div className="absolute top-12 left-0 right-0 sm:right-auto sm:w-80 md:w-96 neu-flat rounded-2xl p-3.5 z-50 max-h-80 sm:max-h-96 overflow-y-auto text-right">
               {isSearching ? (
                 <p className="text-xs text-slate-400 dark:text-slate-500 p-2">در حال جستجو...</p>
               ) : (
@@ -181,12 +181,12 @@ export const Header: React.FC<HeaderProps> = ({ onToggleMobileMenu, onOpenComman
       </div>
 
       {/* Right side: Dark Mode Toggle, AI Assistant & Date Indicator */}
-      <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
         {/* Theme Switcher Button */}
         <button
           type="button"
           onClick={toggleTheme}
-          className="p-2 text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-amber-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-all duration-200 cursor-pointer shadow-2xs"
+          className="neu-btn p-2 rounded-xl text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-amber-400 cursor-pointer"
           title={theme === 'dark' ? 'تغییر به حالت روز (روشن)' : 'تغییر به حالت شب (تاریک)'}
           aria-label="تغییر تم شب و روز"
         >
@@ -199,18 +199,18 @@ export const Header: React.FC<HeaderProps> = ({ onToggleMobileMenu, onOpenComman
 
         <button
           onClick={() => setIsAIModalOpen(true)}
-          className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-gradient-to-r from-indigo-50 to-blue-50 dark:from-indigo-950/70 dark:to-blue-950/70 border border-indigo-200 dark:border-indigo-800/60 text-indigo-700 dark:text-indigo-300 hover:from-indigo-100 hover:to-blue-100 dark:hover:from-indigo-900/80 dark:hover:to-blue-900/80 text-xs font-bold transition-all shadow-xs cursor-pointer"
+          className="neu-btn px-2.5 sm:px-3.5 py-1.5 rounded-xl text-indigo-600 dark:text-indigo-400 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
           title="دستیار هوشمند بالینی و تریاژ"
         >
           <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 animate-pulse shrink-0" />
-          <span className="hidden sm:inline">دستیار هوشمند بالینی</span>
+          <span className="hidden sm:inline">دستیار بالینی</span>
           <span className="sm:hidden text-[11px]">CDSS</span>
         </button>
 
-        <div className="hidden md:flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/90 border border-slate-200/50 dark:border-slate-700/50 px-2.5 sm:px-3 py-1.5 rounded-full shadow-xs">
+        <div className="hidden md:flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 neu-flat-sm px-3 py-1.5 rounded-xl">
           <Clock className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
           <span>امروز: </span>
-          <span className="text-[11px] sm:text-xs">{todayShamsi}</span>
+          <span className="text-[11px] sm:text-xs font-bold">{todayShamsi}</span>
         </div>
       </div>
 

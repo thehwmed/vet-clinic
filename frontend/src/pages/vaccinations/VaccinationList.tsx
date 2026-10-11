@@ -232,19 +232,19 @@ export const VaccinationList: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="space-y-6 sm:space-y-8 animate-in fade-in duration-200">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-800 dark:text-slate-100">دفترچه و سوابق واکسیناسیون</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-800 dark:text-slate-100">دفترچه و سوابق واکسیناسیون</h1>
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
             ردگیری ایمن‌سازی دوره‌ای، یادآورهای سررسید و ثبت فرآیند تزریق دوزها
           </p>
         </div>
         {(role === 'veterinarian' || role === 'admin') && (
           <button
             onClick={() => openCreateModal()}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-md shadow-emerald-600/20 active:scale-[0.98] transition-all cursor-pointer"
+            className="neu-btn-primary px-4 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 cursor-pointer self-start sm:self-auto"
           >
             <Plus className="w-4 h-4" />
             <span>ثبت واکسیناسیون جدید</span>
@@ -253,9 +253,9 @@ export const VaccinationList: React.FC = () => {
       </div>
 
       {/* KPI Summary Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
         {/* Total Card */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 p-4 rounded-2xl shadow-xs flex items-center justify-between transition-colors">
+        <div className="neu-flat p-5 rounded-3xl flex items-center justify-between transition-colors">
           <div>
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">کل سوابق واکسن</span>
             <div className="text-2xl font-black text-slate-800 dark:text-slate-100 mt-1">{totalCount}</div>
@@ -263,25 +263,25 @@ export const VaccinationList: React.FC = () => {
               {completedCount} دوره کامل‌شده
             </span>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-2xl neu-icon-box text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
             <Syringe className="w-6 h-6" />
           </div>
         </div>
 
         {/* Upcoming Card */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 p-4 rounded-2xl shadow-xs flex items-center justify-between transition-colors">
+        <div className="neu-flat p-5 rounded-3xl flex items-center justify-between transition-colors">
           <div>
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">نوبت‌های نزدیک یادآور</span>
             <div className="text-2xl font-black text-sky-600 dark:text-sky-400 mt-1">{upcomingCount}</div>
             <span className="text-[11px] text-slate-400 dark:text-slate-500">نیازمند اطلاع‌رسانی</span>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-2xl neu-icon-box text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
             <Clock className="w-6 h-6" />
           </div>
         </div>
 
         {/* Overdue Card */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 p-4 rounded-2xl shadow-xs flex items-center justify-between transition-colors">
+        <div className="neu-flat p-5 rounded-3xl flex items-center justify-between transition-colors">
           <div>
             <span className="text-xs font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-1.5">
               <span className="relative flex h-2 w-2">
@@ -293,50 +293,50 @@ export const VaccinationList: React.FC = () => {
             <div className="text-2xl font-black text-rose-600 dark:text-rose-400 mt-1">{overdueCount}</div>
             <span className="text-[11px] text-slate-400 dark:text-slate-500">سررسید منقضی‌شده</span>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-2xl neu-icon-box text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
             <AlertTriangle className="w-6 h-6" />
           </div>
         </div>
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex bg-white dark:bg-slate-900 p-1 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-xs w-fit overflow-x-auto transition-colors">
+      <div className="neu-flat p-2 rounded-2xl flex items-center gap-2 overflow-x-auto w-fit">
         <button
           onClick={() => setStatusFilter('')}
-          className={`px-4 py-1.5 text-xs font-bold rounded-xl transition-all cursor-pointer shrink-0 ${
+          className={`px-3.5 py-1.5 text-xs font-bold rounded-xl transition-all cursor-pointer shrink-0 ${
             statusFilter === ''
-              ? 'bg-emerald-600 text-white shadow-xs'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              ? 'neu-pressed text-emerald-700 dark:text-emerald-400'
+              : 'neu-btn text-slate-600 dark:text-slate-400'
           }`}
         >
           همه واکسن‌ها ({totalCount})
         </button>
         <button
           onClick={() => setStatusFilter('upcoming')}
-          className={`px-4 py-1.5 text-xs font-bold rounded-xl transition-all cursor-pointer shrink-0 ${
+          className={`px-3.5 py-1.5 text-xs font-bold rounded-xl transition-all cursor-pointer shrink-0 ${
             statusFilter === 'upcoming'
-              ? 'bg-sky-600 text-white shadow-xs'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              ? 'neu-pressed text-sky-700 dark:text-sky-400'
+              : 'neu-btn text-slate-600 dark:text-slate-400'
           }`}
         >
           موعد نزدیک ({upcomingCount})
         </button>
         <button
           onClick={() => setStatusFilter('overdue')}
-          className={`px-4 py-1.5 text-xs font-bold rounded-xl transition-all cursor-pointer shrink-0 ${
+          className={`px-3.5 py-1.5 text-xs font-bold rounded-xl transition-all cursor-pointer shrink-0 ${
             statusFilter === 'overdue'
-              ? 'bg-rose-600 text-white shadow-xs'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              ? 'neu-pressed text-rose-700 dark:text-rose-400'
+              : 'neu-btn text-slate-600 dark:text-slate-400'
           }`}
         >
           معوق و منقضی ({overdueCount})
         </button>
         <button
           onClick={() => setStatusFilter('completed')}
-          className={`px-4 py-1.5 text-xs font-bold rounded-xl transition-all cursor-pointer shrink-0 ${
+          className={`px-3.5 py-1.5 text-xs font-bold rounded-xl transition-all cursor-pointer shrink-0 ${
             statusFilter === 'completed'
-              ? 'bg-emerald-600 text-white shadow-xs'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              ? 'neu-pressed text-emerald-700 dark:text-emerald-400'
+              : 'neu-btn text-slate-600 dark:text-slate-400'
           }`}
         >
           تکمیل‌شده ({completedCount})
@@ -347,8 +347,8 @@ export const VaccinationList: React.FC = () => {
       {loading ? (
         <CardSkeleton count={6} />
       ) : vaccinations.length === 0 ? (
-        <div className="bg-white dark:bg-slate-900 p-12 rounded-3xl border border-slate-200/80 dark:border-slate-800/80 text-center transition-colors">
-          <div className="w-16 h-16 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto mb-4">
+        <div className="neu-flat p-12 rounded-3xl text-center transition-colors">
+          <div className="w-16 h-16 rounded-2xl neu-icon-box text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto mb-4">
             <Syringe className="w-8 h-8" />
           </div>
           <h3 className="font-bold text-slate-800 dark:text-slate-100 text-base mb-1">واکسنی در این بخش یافت نشد</h3>
@@ -357,11 +357,11 @@ export const VaccinationList: React.FC = () => {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {vaccinations.map((vac) => (
             <div
               key={vac.id}
-              className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+              className="neu-flat rounded-3xl p-5 sm:p-6 transition-all flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-start justify-between mb-3">
@@ -369,34 +369,34 @@ export const VaccinationList: React.FC = () => {
                     <h3 className="font-bold text-slate-800 dark:text-slate-100 text-base leading-tight">
                       {vac.vaccine_name}
                     </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                       بیمار: <span className="font-semibold text-slate-700 dark:text-slate-200">{vac.pet?.name || 'حیوان'}</span>
                     </p>
                   </div>
                   <div className="flex items-center gap-1.5">
                     {getStatusBadge(vac.status)}
                     {(role === 'admin' || role === 'veterinarian') && (
-                      <div className="flex items-center gap-0.5">
+                      <div className="flex items-center gap-1 mr-1">
                         <button
                           onClick={() => openEditModal(vac)}
-                          className="p-1 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-lg transition-colors cursor-pointer"
+                          className="p-1.5 neu-btn text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-xl transition-colors cursor-pointer"
                           title="ویرایش مشخصات واکسن"
                         >
-                          <Edit3 className="w-4 h-4" />
+                          <Edit3 className="w-3.5 h-3.5" />
                         </button>
                         <button
                           onClick={() => handleDelete(vac.id)}
-                          className="p-1 hover:bg-rose-50 dark:hover:bg-rose-950/50 text-slate-400 hover:text-rose-600 rounded-lg transition-colors cursor-pointer"
+                          className="p-1.5 neu-btn text-rose-500 hover:text-rose-600 rounded-xl transition-colors cursor-pointer"
                           title="حذف سابقه واکسیناسیون"
                         >
-                          <Trash2 className="w-4 h-4" />
+                          <Trash2 className="w-3.5 h-3.5" />
                         </button>
                       </div>
                     )}
                   </div>
                 </div>
 
-                <div className="space-y-2 text-xs py-3 border-y border-slate-100 dark:border-slate-800 my-3">
+                <div className="neu-inset p-3 sm:p-3.5 rounded-2xl space-y-2 text-xs my-3.5">
                   <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
                     <span className="text-slate-400 dark:text-slate-500">تاریخ آخرین تزریق:</span>
                     <span className="font-semibold">{formatShamsi(vac.vaccination_date, 'long')}</span>
@@ -422,7 +422,7 @@ export const VaccinationList: React.FC = () => {
                 </div>
 
                 {vac.notes && (
-                  <p className="text-xs text-slate-500 dark:text-slate-400 italic bg-slate-50 dark:bg-slate-800/60 p-2 rounded-xl mb-3">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 italic neu-inset p-3 rounded-2xl mb-3.5 leading-relaxed">
                     «{vac.notes}»
                   </p>
                 )}
@@ -434,7 +434,7 @@ export const VaccinationList: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => openAdministerModal(vac)}
-                    className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-xs active:scale-[0.98] transition-all cursor-pointer"
+                    className="neu-btn-primary w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold cursor-pointer"
                   >
                     <Check className="w-4 h-4" />
                     <span>ثبت تزریق واکسن / دوز جدید</span>
@@ -448,31 +448,31 @@ export const VaccinationList: React.FC = () => {
 
       {/* ----------------- Modal 1: ثبت تزریق واکسن (Mark Administered) ----------------- */}
       {administerModalVac && (
-        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 z-50 animate-in fade-in">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl max-w-lg w-full p-4 sm:p-6 max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200/80 dark:border-slate-800/80 text-right animate-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-slate-100 dark:border-slate-800 mb-4">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-                  <Syringe className="w-4 h-4" />
+        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 z-50 animate-in fade-in">
+          <div className="neu-flat rounded-3xl max-w-lg w-full p-5 sm:p-6 max-h-[92vh] overflow-y-auto text-right animate-in zoom-in-95 duration-150 transition-colors">
+            <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-slate-200/50 dark:border-slate-800 mb-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-2xl neu-icon-box text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                  <Syringe className="w-5 h-5" />
                 </div>
                 <div>
                   <h2 className="text-base font-bold text-slate-800 dark:text-slate-100">ثبت تزریق واکسن بیمار</h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     واکسن: {administerModalVac.vaccine_name} | بیمار: {administerModalVac.pet?.name}
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setAdministerModalVac(null)}
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 p-1 cursor-pointer"
+                className="neu-btn p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleAdministerSubmit} className="space-y-4">
+            <form onSubmit={handleAdministerSubmit} className="space-y-3.5 sm:space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
                   تاریخ تزریق انجام‌شده * {administerDate && <span className="text-emerald-600 font-normal">({formatShamsi(administerDate, 'short')})</span>}
                 </label>
                 <input
@@ -480,20 +480,20 @@ export const VaccinationList: React.FC = () => {
                   required
                   value={administerDate}
                   onChange={(e) => setAdministerDate(e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 px-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 dir-ltr text-right"
+                  className="neu-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm dir-ltr text-right text-slate-800 dark:text-slate-100"
                 />
               </div>
 
               <div>
-                <div className="flex items-center justify-between mb-1">
+                <div className="flex items-center justify-between mb-1.5">
                   <label className="text-xs font-semibold text-slate-600 dark:text-slate-300">
                     موعد نوبت یادآور بعدی (اختیاری)
                   </label>
-                  <div className="flex gap-1">
+                  <div className="flex gap-1.5">
                     <button
                       type="button"
                       onClick={() => setAdministerNextDue('')}
-                      className="px-2 py-0.5 text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 rounded cursor-pointer"
+                      className="neu-btn px-2.5 py-1 text-[10px] font-bold rounded-lg text-slate-600 dark:text-slate-300 cursor-pointer"
                       title="خاتمه دوره (بدون یادآور)"
                     >
                       بدون یادآور
@@ -501,14 +501,14 @@ export const VaccinationList: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setQuickDueDate(6, 'administer')}
-                      className="px-2 py-0.5 text-[10px] font-semibold bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-100 text-sky-700 dark:text-sky-300 rounded cursor-pointer"
+                      className="neu-btn px-2.5 py-1 text-[10px] font-bold rounded-lg text-sky-700 dark:text-sky-300 cursor-pointer"
                     >
                       +۶ ماه
                     </button>
                     <button
                       type="button"
                       onClick={() => setQuickDueDate(12, 'administer')}
-                      className="px-2 py-0.5 text-[10px] font-semibold bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 text-emerald-700 dark:text-emerald-300 rounded cursor-pointer"
+                      className="neu-btn px-2.5 py-1 text-[10px] font-bold rounded-lg text-emerald-700 dark:text-emerald-300 cursor-pointer"
                     >
                       +۱ سال
                     </button>
@@ -518,7 +518,7 @@ export const VaccinationList: React.FC = () => {
                   type="date"
                   value={administerNextDue}
                   onChange={(e) => setAdministerNextDue(e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 px-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 dir-ltr text-right"
+                  className="neu-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm dir-ltr text-right text-slate-800 dark:text-slate-100"
                 />
                 <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1">
                   در صورتی که یادآور بعدی خالی باشد، سابقه واکسن به عنوان «تکمیل‌شده و معتبر» در پرونده درج می‌گردد.
@@ -526,7 +526,7 @@ export const VaccinationList: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
                   یادداشت و اطلاعات سری ساخت واکسن
                 </label>
                 <input
@@ -534,22 +534,22 @@ export const VaccinationList: React.FC = () => {
                   value={administerNotes}
                   onChange={(e) => setAdministerNotes(e.target.value)}
                   placeholder="شماره بچ، کارخانه سازنده، محل تزریق، واکنش حیوان..."
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 px-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                  className="neu-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100"
                 />
               </div>
 
-              <div className="flex justify-end gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex justify-end gap-3 pt-3 border-t border-slate-200/50 dark:border-slate-800">
                 <button
                   type="button"
                   onClick={() => setAdministerModalVac(null)}
-                  className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl cursor-pointer"
+                  className="neu-btn px-4 py-2.5 text-xs font-semibold rounded-xl text-slate-600 dark:text-slate-400 cursor-pointer"
                 >
                   انصراف
                 </button>
                 <button
                   type="submit"
                   disabled={administerSaving}
-                  className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-md shadow-emerald-600/20 disabled:opacity-50 cursor-pointer"
+                  className="neu-btn-primary px-5 py-2.5 rounded-xl text-xs font-bold disabled:opacity-50 cursor-pointer"
                 >
                   {administerSaving ? 'در حال ثبت...' : 'تأیید و ثبت تزریق واکسن'}
                 </button>
@@ -561,33 +561,33 @@ export const VaccinationList: React.FC = () => {
 
       {/* ----------------- Modal 2: ویرایش مشخصات واکسن (Edit Record) ----------------- */}
       {editModalVac && (
-        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 z-50 animate-in fade-in">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl max-w-lg w-full p-4 sm:p-6 max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200/80 dark:border-slate-800/80 text-right animate-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-slate-100 dark:border-slate-800 mb-4">
+        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 z-50 animate-in fade-in">
+          <div className="neu-flat rounded-3xl max-w-lg w-full p-5 sm:p-6 max-h-[92vh] overflow-y-auto text-right animate-in zoom-in-95 duration-150 transition-colors">
+            <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-slate-200/50 dark:border-slate-800 mb-4">
               <h2 className="text-base font-bold text-slate-800 dark:text-slate-100">ویرایش سابقه واکسیناسیون</h2>
               <button
                 onClick={() => setEditModalVac(null)}
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 p-1 cursor-pointer"
+                className="neu-btn p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleEditSubmit} className="space-y-4">
+            <form onSubmit={handleEditSubmit} className="space-y-3.5 sm:space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">نام واکسن *</label>
+                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">نام واکسن *</label>
                 <input
                   type="text"
                   required
                   value={editName}
                   onChange={(e) => setEditName(e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 px-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                  className="neu-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
                     تاریخ تزریق *
                   </label>
                   <input
@@ -595,45 +595,45 @@ export const VaccinationList: React.FC = () => {
                     required
                     value={editDate}
                     onChange={(e) => setEditDate(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 px-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 dir-ltr text-right"
+                    className="neu-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm dir-ltr text-right text-slate-800 dark:text-slate-100"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
                     موعد یادآور بعدی
                   </label>
                   <input
                     type="date"
                     value={editNextDue}
                     onChange={(e) => setEditNextDue(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 px-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 dir-ltr text-right"
+                    className="neu-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm dir-ltr text-right text-slate-800 dark:text-slate-100"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">یادداشت‌ها</label>
+                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">یادداشت‌ها</label>
                 <input
                   type="text"
                   value={editNotes}
                   onChange={(e) => setEditNotes(e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 px-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                  className="neu-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100"
                 />
               </div>
 
-              <div className="flex justify-end gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex justify-end gap-3 pt-3 border-t border-slate-200/50 dark:border-slate-800">
                 <button
                   type="button"
                   onClick={() => setEditModalVac(null)}
-                  className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl cursor-pointer"
+                  className="neu-btn px-4 py-2.5 text-xs font-semibold rounded-xl text-slate-600 dark:text-slate-400 cursor-pointer"
                 >
                   انصراف
                 </button>
                 <button
                   type="submit"
                   disabled={editSaving}
-                  className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-md shadow-emerald-600/20 disabled:opacity-50 cursor-pointer"
+                  className="neu-btn-primary px-5 py-2.5 rounded-xl text-xs font-bold disabled:opacity-50 cursor-pointer"
                 >
                   {editSaving ? 'در حال ذخیره...' : 'ذخیره تغییرات'}
                 </button>
@@ -645,13 +645,13 @@ export const VaccinationList: React.FC = () => {
 
       {/* ----------------- Modal 3: ثبت واکسیناسیون جدید (Create Modal) ----------------- */}
       {isCreateModalOpen && (
-        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 z-50 animate-in fade-in">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl max-w-lg w-full p-4 sm:p-6 max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200/80 dark:border-slate-800/80 text-right animate-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-slate-100 dark:border-slate-800 mb-4">
+        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 z-50 animate-in fade-in">
+          <div className="neu-flat rounded-3xl max-w-lg w-full p-5 sm:p-6 max-h-[92vh] overflow-y-auto text-right animate-in zoom-in-95 duration-150 transition-colors">
+            <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-slate-200/50 dark:border-slate-800 mb-4">
               <h2 className="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">ثبت سابقه واکسیناسیون جدید</h2>
               <button
                 onClick={() => setIsCreateModalOpen(false)}
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 cursor-pointer p-1"
+                className="neu-btn p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -664,16 +664,16 @@ export const VaccinationList: React.FC = () => {
               </div>
             )}
 
-            <form onSubmit={handleCreateSubmit} className="space-y-4">
+            <form onSubmit={handleCreateSubmit} className="space-y-3.5 sm:space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
                   انتخاب بیمار (حیوان) *
                 </label>
                 <select
                   required
                   value={selectedPetId}
                   onChange={(e) => setSelectedPetId(Number(e.target.value))}
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 px-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-right"
+                  className="neu-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm text-right text-slate-800 dark:text-slate-100 cursor-pointer"
                 >
                   {pets.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -685,20 +685,20 @@ export const VaccinationList: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">نام واکسن *</label>
+                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">نام واکسن *</label>
                 <input
                   type="text"
                   required
                   value={vaccineName}
                   onChange={(e) => setVaccineName(e.target.value)}
                   placeholder="مثال: واکسن هاری سه‌ساله (Rabies)، چندگانه سگ (DHPP)..."
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 px-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                  className="neu-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
                     تاریخ تزریق * {adminDate && <span className="text-emerald-600 font-normal">({formatShamsi(adminDate, 'short')})</span>}
                   </label>
                   <input
@@ -706,20 +706,20 @@ export const VaccinationList: React.FC = () => {
                     required
                     value={adminDate}
                     onChange={(e) => setAdminDate(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 px-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 dir-ltr text-right"
+                    className="neu-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm dir-ltr text-right text-slate-800 dark:text-slate-100"
                   />
                 </div>
 
                 <div>
-                  <div className="flex items-center justify-between mb-1">
+                  <div className="flex items-center justify-between mb-1.5">
                     <label className="text-xs font-semibold text-slate-600 dark:text-slate-300">
                       موعد یادآور بعدی
                     </label>
-                    <div className="flex gap-1">
+                    <div className="flex gap-1.5">
                       <button
                         type="button"
                         onClick={() => setQuickDueDate(1, 'create')}
-                        className="px-1.5 py-0.5 text-[10px] font-semibold bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 hover:bg-sky-100 rounded cursor-pointer"
+                        className="neu-btn px-2 py-1 text-[10px] font-bold text-sky-700 dark:text-sky-300 rounded-lg cursor-pointer"
                         title="افزودن ۱ ماه"
                       >
                         +۱ ماه
@@ -727,7 +727,7 @@ export const VaccinationList: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setQuickDueDate(12, 'create')}
-                        className="px-1.5 py-0.5 text-[10px] font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 rounded cursor-pointer"
+                        className="neu-btn px-2 py-1 text-[10px] font-bold text-emerald-700 dark:text-emerald-300 rounded-lg cursor-pointer"
                         title="افزودن ۱ سال"
                       >
                         +۱ سال
@@ -738,13 +738,13 @@ export const VaccinationList: React.FC = () => {
                     type="date"
                     value={nextDueDate}
                     onChange={(e) => setNextDueDate(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 px-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 dir-ltr text-right"
+                    className="neu-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm dir-ltr text-right text-slate-800 dark:text-slate-100"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
                   یادداشت و اطلاعات بچ واکسن
                 </label>
                 <input
@@ -752,22 +752,22 @@ export const VaccinationList: React.FC = () => {
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="شماره بچ واکسن، شرکت سازنده، محل تزریق..."
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 px-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                  className="neu-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100"
                 />
               </div>
 
-              <div className="flex justify-end gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex justify-end gap-3 pt-3 border-t border-slate-200/50 dark:border-slate-800">
                 <button
                   type="button"
                   onClick={() => setIsCreateModalOpen(false)}
-                  className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl cursor-pointer"
+                  className="neu-btn px-4 py-2.5 text-xs font-semibold rounded-xl text-slate-600 dark:text-slate-400 cursor-pointer"
                 >
                   انصراف
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-md shadow-emerald-600/20 disabled:opacity-50 cursor-pointer"
+                  className="neu-btn-primary px-5 py-2.5 rounded-xl text-xs font-bold disabled:opacity-50 cursor-pointer"
                 >
                   {saving ? 'در حال ثبت...' : 'ثبت واکسیناسیون'}
                 </button>

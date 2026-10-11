@@ -151,11 +151,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden text-right flex flex-col max-h-[80vh] animate-in zoom-in-95 duration-150 transition-colors"
+        className="w-full max-w-xl neu-flat rounded-2xl sm:rounded-3xl overflow-hidden text-right flex flex-col max-h-[80vh] animate-in zoom-in-95 duration-150 transition-colors p-2"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Input Bar */}
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40">
+        <div className="flex items-center gap-3 px-4 py-3 neu-inset rounded-2xl mb-2">
           <Search className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
           <input
             ref={inputRef}
@@ -168,13 +168,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           {isSearching && (
             <div className="w-4 h-4 border-2 border-emerald-600 dark:border-emerald-400 border-t-transparent rounded-full animate-spin shrink-0" />
           )}
-          <div className="flex items-center gap-1 text-[11px] font-semibold text-slate-400 dark:text-slate-500 bg-white dark:bg-slate-800 px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 shadow-2xs shrink-0">
+          <div className="flex items-center gap-1 text-[11px] font-semibold text-slate-400 dark:text-slate-500 neu-btn px-2 py-0.5 rounded-lg shrink-0">
             <span>ESC</span>
           </div>
         </div>
 
         {/* Results / Navigation Body */}
-        <div className="flex-1 overflow-y-auto p-3 space-y-3">
+        <div className="flex-1 overflow-y-auto p-2 space-y-3">
           {/* Dynamic Search Results */}
           {results && (
             <div className="space-y-3 pb-2 border-b border-slate-100">

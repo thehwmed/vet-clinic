@@ -51,34 +51,34 @@ export const Register: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 dark:bg-slate-950 flex items-center justify-center p-4 py-12 transition-colors">
+    <div className="min-h-screen bg-[#edf2f7] dark:bg-[#0b1120] flex items-center justify-center p-4 py-12 transition-colors">
       <div className="max-w-xl w-full">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 items-center justify-center text-white shadow-lg shadow-emerald-600/30 mb-4">
+          <div className="inline-flex w-16 h-16 rounded-2xl neu-icon-box items-center justify-center text-emerald-600 dark:text-emerald-400 mb-4">
             <Stethoscope className="w-8 h-8" />
           </div>
           <h1 className="text-2xl font-bold text-slate-800 dark:text-slate-100">ایجاد حساب کاربری</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">عضویت در سامانه جامع کلینیک دامپزشکی</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">عضویت در سامانه جامع کلینیک دامپزشکی</p>
         </div>
 
         {/* Box */}
-        <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-xl shadow-slate-200/50 dark:shadow-slate-950/50 border border-slate-200/80 dark:border-slate-800 p-8 transition-colors">
+        <div className="neu-flat rounded-3xl p-8 transition-colors">
           {error && (
-            <div className="mb-6 p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 flex items-start gap-3 text-rose-700 dark:text-rose-300 text-sm">
-              <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
+            <div className="mb-6 p-4 rounded-2xl bg-rose-50/80 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 flex items-start gap-3 text-rose-700 dark:text-rose-300 text-xs font-medium">
+              <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
           )}
 
           {/* Role Switcher */}
-          <div className="flex bg-slate-100 dark:bg-slate-800 p-1.5 rounded-2xl mb-6 transition-colors">
+          <div className="neu-inset p-1.5 rounded-2xl mb-6 flex gap-1 transition-colors">
             <button
               type="button"
               onClick={() => setRole('pet_owner')}
-              className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all ${
+              className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer ${
                 role === 'pet_owner'
-                  ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-sm'
+                  ? 'neu-btn text-emerald-700 dark:text-emerald-400'
                   : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
               }`}
             >
@@ -87,9 +87,9 @@ export const Register: React.FC = () => {
             <button
               type="button"
               onClick={() => setRole('veterinarian')}
-              className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all ${
+              className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer ${
                 role === 'veterinarian'
-                  ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-sm'
+                  ? 'neu-btn text-emerald-700 dark:text-emerald-400'
                   : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
               }`}
             >
@@ -100,7 +100,7 @@ export const Register: React.FC = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">
                   نام
                 </label>
                 <div className="relative">
@@ -111,13 +111,13 @@ export const Register: React.FC = () => {
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
                     placeholder="مثال: علی"
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 pr-9 pl-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
+                    className="w-full neu-input pr-9 pl-3 py-2.5 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">
                   نام خانوادگی
                 </label>
                 <div className="relative">
@@ -128,7 +128,7 @@ export const Register: React.FC = () => {
                     value={lastName}
                     onChange={(e) => setLastName(e.target.value)}
                     placeholder="مثال: رضایی"
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 pr-9 pl-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
+                    className="w-full neu-input pr-9 pl-3 py-2.5 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
                   />
                 </div>
               </div>
@@ -136,7 +136,7 @@ export const Register: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">
                   آدرس ایمیل
                 </label>
                 <div className="relative">
@@ -147,13 +147,13 @@ export const Register: React.FC = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="user@example.com"
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 pr-9 pl-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-left dir-ltr text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
+                    className="w-full neu-input pr-9 pl-3 py-2.5 rounded-xl text-xs sm:text-sm text-left dir-ltr text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">
                   شماره تلفن همراه
                 </label>
                 <div className="relative">
@@ -164,14 +164,14 @@ export const Register: React.FC = () => {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="۰۹۱۲۳۴۵۶۷۸۹"
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 pr-9 pl-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-left dir-ltr text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
+                    className="w-full neu-input pr-9 pl-3 py-2.5 rounded-xl text-xs sm:text-sm text-left dir-ltr text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
                   />
                 </div>
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
+              <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">
                 کلمه عبور (حداقل ۶ کاراکتر)
               </label>
               <div className="relative">
@@ -183,14 +183,14 @@ export const Register: React.FC = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 pr-9 pl-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-left dir-ltr text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
+                  className="w-full neu-input pr-9 pl-3 py-2.5 rounded-xl text-xs sm:text-sm text-left dir-ltr text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
                 />
               </div>
             </div>
 
             {role === 'pet_owner' ? (
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">
                   آدرس محل سکونت (اختیاری)
                 </label>
                 <div className="relative">
@@ -200,14 +200,14 @@ export const Register: React.FC = () => {
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
                     placeholder="تهران، خیابان ولیعصر..."
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 pr-9 pl-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
+                    className="w-full neu-input pr-9 pl-3 py-2.5 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
                   />
                 </div>
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">
                     تخصص درمانی
                   </label>
                   <input
@@ -216,11 +216,11 @@ export const Register: React.FC = () => {
                     value={specialty}
                     onChange={(e) => setSpecialty(e.target.value)}
                     placeholder="مثال: جراحی بافت نرم و ارتوپدی"
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-slate-800 dark:text-slate-100"
+                    className="w-full neu-input px-3 py-2.5 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">
                     شماره نظام دامپزشکی
                   </label>
                   <input
@@ -229,7 +229,7 @@ export const Register: React.FC = () => {
                     value={licenseNumber}
                     onChange={(e) => setLicenseNumber(e.target.value)}
                     placeholder="مثال: VET-9821"
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-left dir-ltr text-slate-800 dark:text-slate-100"
+                    className="w-full neu-input px-3 py-2.5 rounded-xl text-xs sm:text-sm text-left dir-ltr text-slate-800 dark:text-slate-100"
                   />
                 </div>
               </div>
@@ -238,10 +238,10 @@ export const Register: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full mt-2 py-3 px-4 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded-xl font-semibold text-sm shadow-md shadow-emerald-600/30 flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-[0.98]"
+              className="w-full mt-2 py-3 px-4 neu-btn-primary disabled:opacity-50 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
             >
               {loading ? (
-                <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
               ) : (
                 <>
                   <span>تکمیل ثبت‌نام و ورود</span>
@@ -253,7 +253,7 @@ export const Register: React.FC = () => {
 
           <p className="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">
             قبلاً حساب کاربری ایجاد کرده‌اید؟{' '}
-            <Link to="/login" className="font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+            <Link to="/login" className="font-bold text-emerald-600 dark:text-emerald-400 hover:underline">
               ورود به سامانه
             </Link>
           </p>

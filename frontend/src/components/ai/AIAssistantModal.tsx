@@ -244,55 +244,55 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
   const generalSuggestions = commonSymptoms?.general || [];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm overflow-y-auto">
-      <div className="relative w-full max-w-4xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-800 flex flex-col max-h-[92vh] overflow-hidden text-right transition-colors">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/60 backdrop-blur-xs overflow-y-auto animate-in fade-in">
+      <div className="relative w-full max-w-4xl neu-flat rounded-3xl border border-white/80 dark:border-white/5 flex flex-col max-h-[92vh] overflow-hidden text-right transition-colors">
         
         {/* Header */}
-        <div className="flex items-center justify-between px-4 py-3 sm:px-6 sm:py-4 border-b border-slate-100 dark:border-slate-800 bg-gradient-to-l from-indigo-50/70 via-white to-blue-50/70 dark:from-indigo-950/40 dark:via-slate-900 dark:to-blue-950/40">
-          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-blue-600 flex items-center justify-center text-white shadow-md shadow-indigo-200 dark:shadow-none shrink-0">
-              <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 animate-pulse" />
+        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200/60 dark:border-slate-800/80">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-2xl neu-icon-box text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+              <Sparkles className="w-5 h-5 animate-pulse" />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h3 className="text-sm sm:text-lg font-bold text-slate-800 dark:text-slate-100 truncate">
+                <h3 className="text-sm sm:text-base font-extrabold text-slate-800 dark:text-slate-100 truncate">
                   دستیار هوشمند بالینی دامپزشکی
                 </h3>
-                <span className={`hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${
+                <span className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold neu-inset ${
                   engineMode === 'cloud' && aiStatus?.is_configured
-                    ? 'bg-amber-100/80 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-800/60'
-                    : 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60'
+                    ? 'text-amber-700 dark:text-amber-400 border border-amber-500/20'
+                    : 'text-emerald-700 dark:text-emerald-400 border border-emerald-500/20'
                 }`}>
                   {engineMode === 'cloud' && aiStatus?.is_configured ? (
                     <>
-                      <Zap className="w-3 h-3 text-amber-600 dark:text-amber-400" />
-                      هوش ابری کلینیک ({aiStatus.provider === 'gemini' ? 'Google Gemini' : 'OpenAI-Compatible'})
+                      <Zap className="w-3.5 h-3.5 text-amber-500" />
+                      هوش ابری کلینیک
                     </>
                   ) : (
                     <>
-                      <ShieldCheck className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
+                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                       موتور بومی آفلاین
                     </>
                   )}
                 </span>
               </div>
               <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate sm:text-wrap">
-                سیستم پشتیبان تصمیم‌گیری بالینی (CDSS) جهت تریاژ، تشخیص‌های افتراقی و تجویز پاراکلینیکی
+                سامانه پشتیبان تصمیم‌گیری بالینی جهت تریاژ، تشخیص‌های افتراقی و اقدامات تشخیصی
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 sm:p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer shrink-0"
+            className="neu-btn p-2 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 rounded-xl cursor-pointer shrink-0"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Content Body */}
-        <div className="flex-1 overflow-y-auto p-3.5 sm:p-6 space-y-4 sm:space-y-6">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
           {error && (
-            <div className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 text-rose-700 dark:text-rose-300 text-sm flex items-center gap-2">
+            <div className="p-4 rounded-2xl neu-inset border border-rose-500/30 text-rose-700 dark:text-rose-400 text-xs sm:text-sm flex items-center gap-2.5">
               <AlertTriangle className="w-5 h-5 flex-shrink-0" />
               <span>{error}</span>
             </div>
@@ -302,34 +302,34 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
             /* STEP 1: INPUT FORM */
             <div className="space-y-5">
               {/* Engine Mode Switcher Bar */}
-              <div className="bg-slate-50 dark:bg-slate-850 dark:bg-slate-800/50 p-3 sm:p-4 rounded-xl border border-slate-200/80 dark:border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+              <div className="neu-flat-sm p-4 rounded-2xl border border-white/60 dark:border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <span className="text-xs font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
                     <Cpu className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                     موتور استنتاج و تحلیل بالینی:
                   </span>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
                     {engineMode === 'local'
-                      ? 'موتور قوانین و پروتکل‌های بالینی داخلی (۳۳+ بیماری، بدون نیاز به اینترنت)'
+                      ? 'موتور قوانین و پروتکل‌های بالینی داخلی با بیش از ۳۳ بیماری شایع و عملکرد کاملاً آفلاین'
                       : aiStatus?.is_configured
-                      ? `هوش ابری متمرکز کلینیک فعال است (${aiStatus.provider === 'gemini' ? 'Google Gemini' : 'OpenAI Compatible'} - مدل: ${aiStatus.model_name})`
-                      : 'سرویس ابری توسط مدیریت هنوز پیکربندی نشده است (سیستم خودکار از موتور بومی استفاده خواهد کرد).'}
+                      ? `هوش ابری متمرکز کلینیک فعال است - مدل ${aiStatus.model_name}`
+                      : 'سرویس ابری توسط مدیریت هنوز فعال نشده است و سیستم از موتور بومی استفاده خواهد کرد.'}
                   </p>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <div className="inline-flex p-1 bg-slate-200/80 dark:bg-slate-900 rounded-xl border border-slate-300/60 dark:border-slate-700/60 text-xs font-semibold">
+                  <div className="inline-flex p-1 neu-inset rounded-xl text-xs font-semibold">
                     <button
                       type="button"
                       onClick={() => setEngineMode('local')}
                       className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
                         engineMode === 'local'
-                          ? 'bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-300 shadow-sm font-bold'
+                          ? 'neu-flat-sm text-emerald-700 dark:text-emerald-300 font-bold'
                           : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                       }`}
                     >
                       <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                      موتور بومی (آفلاین)
+                      موتور بومی آفلاین
                     </button>
 
                     <button
@@ -337,7 +337,7 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                       onClick={() => setEngineMode('cloud')}
                       className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
                         engineMode === 'cloud'
-                          ? 'bg-white dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 shadow-sm font-bold'
+                          ? 'neu-flat-sm text-indigo-700 dark:text-indigo-300 font-bold'
                           : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                       }`}
                     >
@@ -356,8 +356,8 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                         onClose();
                         navigate('/settings/ai');
                       }}
-                      title="تنظیمات متمرکز هوش مصنوعی کلینیک (ویژه مدیر سیستم)"
-                      className="p-2 rounded-xl border border-purple-200 dark:border-purple-800 bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 hover:bg-purple-100 dark:hover:bg-purple-900/50 transition-colors cursor-pointer text-xs flex items-center gap-1.5 font-medium"
+                      title="تنظیمات متمرکز هوش مصنوعی کلینیک"
+                      className="neu-btn px-3 py-2 rounded-xl text-purple-700 dark:text-purple-300 cursor-pointer text-xs flex items-center gap-1.5 font-bold"
                     >
                       <Key className="w-3.5 h-3.5" />
                       <span className="hidden sm:inline">تنظیمات کلینیک</span>
@@ -367,21 +367,21 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
               </div>
 
               {/* Pet Selection & Species */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-xl bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 sm:p-5 rounded-2xl neu-flat-sm border border-white/60 dark:border-white/5">
                 {pets.length > 0 && (
                   <div>
-                    <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                       انتخاب از بیماران سامانه
                     </label>
                     <select
                       value={selectedPet}
                       onChange={(e) => setSelectedPet(e.target.value ? Number(e.target.value) : '')}
-                      className="w-full text-sm rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                      className="neu-input w-full text-xs sm:text-sm rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-100"
                     >
                       <option value="">-- انتخاب دستی بیمار --</option>
                       {pets.map((p) => (
                         <option key={p.id} value={p.id}>
-                          {p.name} ({p.species} {p.breed ? `- ${p.breed}` : ''})
+                          {p.name} - {p.species} {p.breed ? `- ${p.breed}` : ''}
                         </option>
                       ))}
                     </select>
@@ -389,47 +389,47 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                 )}
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     گونه حیوان <span className="text-rose-500">*</span>
                   </label>
                   <select
                     value={species}
                     onChange={(e) => setSpecies(e.target.value)}
-                    className="w-full text-sm rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="neu-input w-full text-xs sm:text-sm rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-100"
                   >
-                    <option value="سگ">سگ (Canine)</option>
-                    <option value="گربه">گربه (Feline)</option>
-                    <option value="پرنده">پرنده (Avian)</option>
-                    <option value="خرگوش">خرگوش / جونده (Rabbit/Rodent)</option>
+                    <option value="سگ">سگ</option>
+                    <option value="گربه">گربه</option>
+                    <option value="پرنده">پرنده</option>
+                    <option value="خرگوش">خرگوش و جوندگان</option>
                     <option value="سایر">سایر گونه‌ها</option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">نژاد</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">نژاد</label>
                   <input
                     type="text"
                     value={breed}
                     onChange={(e) => setBreed(e.target.value)}
                     placeholder="مثال: ژرمن شپرد، پرشین..."
-                    className="w-full text-sm rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="neu-input w-full text-xs sm:text-sm rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">سن (به ماه)</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">سن به ماه</label>
                   <input
                     type="number"
                     min="0"
                     value={ageMonths}
                     onChange={(e) => setAgeMonths(e.target.value)}
-                    placeholder="مثال: ۴ (برای توله ۴ ماهه)"
-                    className="w-full text-sm rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    placeholder="مثال: ۴ برای توله چهار ماهه"
+                    className="neu-input w-full text-xs sm:text-sm rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">وزن (کیلوگرم)</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">وزن به کیلوگرم</label>
                   <input
                     type="number"
                     step="0.1"
@@ -437,31 +437,31 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                     value={weightKg}
                     onChange={(e) => setWeightKg(e.target.value)}
                     placeholder="مثال: ۵.۲"
-                    className="w-full text-sm rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="neu-input w-full text-xs sm:text-sm rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">مدت بروز علائم (روز)</label>
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">مدت بروز علائم به روز</label>
                   <input
                     type="number"
                     min="1"
                     value={durationDays}
                     onChange={(e) => setDurationDays(e.target.value)}
                     placeholder="مثال: ۲"
-                    className="w-full text-sm rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="neu-input w-full text-xs sm:text-sm rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
                   />
                 </div>
               </div>
 
               {/* Symptom Selection Tags */}
-              <div className="space-y-3">
+              <div className="space-y-3.5 neu-flat-sm p-4 sm:p-5 rounded-2xl border border-white/60 dark:border-white/5">
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
                     <Activity className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                     انتخاب علائم بالینی مشاهده‌شده
                   </label>
-                  <span className="text-xs text-slate-400 dark:text-slate-500">
+                  <span className="text-xs text-slate-400 dark:text-slate-500 font-semibold">
                     {selectedSymptoms.length} علامت انتخاب شده
                   </span>
                 </div>
@@ -469,7 +469,7 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                 {/* Common Species Specific Symptoms */}
                 {currentSpeciesSuggestions.length > 0 && (
                   <div>
-                    <span className="text-[11px] text-indigo-700 dark:text-indigo-400 font-semibold mb-1.5 block">
+                    <span className="text-[11px] text-indigo-700 dark:text-indigo-400 font-bold mb-2 block">
                       علائم شایع گونه {species}:
                     </span>
                     <div className="flex flex-wrap gap-2">
@@ -480,10 +480,10 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                             key={sym}
                             type="button"
                             onClick={() => handleToggleSymptom(sym)}
-                            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
+                            className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                               isSelected
-                                ? 'bg-indigo-600 text-white shadow-sm ring-2 ring-indigo-300 dark:ring-indigo-900'
-                                : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
+                                ? 'neu-pressed bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-500/40 font-bold'
+                                : 'neu-btn text-slate-700 dark:text-slate-300'
                             }`}
                           >
                             {sym} {isSelected && '✓'}
@@ -496,7 +496,7 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
 
                 {/* General Symptoms */}
                 <div>
-                  <span className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold mb-1.5 block">
+                  <span className="text-[11px] text-slate-500 dark:text-slate-400 font-bold mb-2 block">
                     علائم بالینی عمومی:
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -507,10 +507,10 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                           key={sym}
                           type="button"
                           onClick={() => handleToggleSymptom(sym)}
-                          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
+                          className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                             isSelected
-                              ? 'bg-blue-600 text-white shadow-sm ring-2 ring-blue-300 dark:ring-blue-900'
-                              : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700'
+                              ? 'neu-pressed bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-500/40 font-bold'
+                              : 'neu-btn text-slate-700 dark:text-slate-300'
                           }`}
                         >
                           {sym} {isSelected && '✓'}
@@ -527,13 +527,13 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                     value={customSymptomInput}
                     onChange={(e) => setCustomSymptomInput(e.target.value)}
                     onKeyDown={handleAddCustomSymptom}
-                    placeholder="افزودن علامت بالینی دیگر و فشردن Enter..."
-                    className="flex-1 text-sm rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    placeholder="افزودن علامت بالینی دیگر و فشردن دکمه ثبت..."
+                    className="flex-1 neu-input text-xs sm:text-sm rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
                   />
                   <button
                     type="button"
                     onClick={handleAddCustomSymptom}
-                    className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+                    className="neu-btn px-4 py-2 text-slate-700 dark:text-slate-200 text-xs font-bold rounded-xl cursor-pointer"
                   >
                     افزودن
                   </button>
@@ -542,61 +542,61 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
 
               {/* Additional Clinical Notes */}
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
-                  شرح حال تکمیلی و مشاهدات بالینی (اختیاری)
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  شرح حال تکمیلی و مشاهدات بالینی اختیاری
                 </label>
                 <textarea
                   rows={3}
                   value={additionalNotes}
                   onChange={(e) => setAdditionalNotes(e.target.value)}
                   placeholder="سیر بیماری، تغییر رفتار، داروی مصرفی یا وضعیت اشتها را در صورت نیاز یادداشت فرمایید..."
-                  className="w-full text-sm rounded-lg border border-slate-300 dark:border-slate-700 p-3 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                  className="w-full neu-input p-3.5 rounded-2xl text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
                 />
               </div>
 
-              {/* Vital Signs Accordion (Veterinarian / Advanced) */}
-              <div className="border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
+              {/* Vital Signs Accordion */}
+              <div className="neu-flat-sm rounded-2xl overflow-hidden border border-white/60 dark:border-white/5">
                 <button
                   type="button"
                   onClick={() => setShowVitals(!showVitals)}
-                  className="w-full flex items-center justify-between px-4 py-2.5 bg-slate-50/70 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                  className="w-full flex items-center justify-between p-3.5 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer"
                 >
                   <span className="flex items-center gap-1.5">
                     <Stethoscope className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                    علائم حیاتی و پارامترهای معاینه فیزیکی (اختیاری)
+                    علائم حیاتی و پارامترهای معاینه فیزیکی اختیاری
                   </span>
                   {showVitals ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                 </button>
 
                 {showVitals && (
-                  <div className="p-4 grid grid-cols-1 md:grid-cols-3 gap-3 bg-white dark:bg-slate-850 dark:bg-slate-800/40">
+                  <div className="p-4 pt-1 grid grid-cols-1 md:grid-cols-3 gap-3">
                     <div>
-                      <label className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">
-                        دمای بدن (سانتی‌گراد)
+                      <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
+                        دمای بدن به سانتی‌گراد
                       </label>
                       <input
                         type="number"
                         step="0.1"
                         value={tempCelsius}
                         onChange={(e) => setTempCelsius(e.target.value)}
-                        placeholder="نرمال: ۳۸.۵"
-                        className="w-full text-sm rounded-lg border border-slate-200 dark:border-slate-700 p-2 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100"
+                        placeholder="طبیعی: ۳۸.۵"
+                        className="neu-input w-full p-2.5 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">
-                        ضربان قلب (BPM)
+                      <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
+                        ضربان قلب در دقیقه
                       </label>
                       <input
                         type="number"
                         value={heartRate}
                         onChange={(e) => setHeartRate(e.target.value)}
                         placeholder="مثال: ۱۲۰"
-                        className="w-full text-sm rounded-lg border border-slate-200 dark:border-slate-700 p-2 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100"
+                        className="neu-input w-full p-2.5 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100"
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">
+                      <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
                         تعداد تنفس در دقیقه
                       </label>
                       <input
@@ -604,7 +604,7 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                         value={respRate}
                         onChange={(e) => setRespRate(e.target.value)}
                         placeholder="مثال: ۲۵"
-                        className="w-full text-sm rounded-lg border border-slate-200 dark:border-slate-700 p-2 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100"
+                        className="neu-input w-full p-2.5 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100"
                       />
                     </div>
                   </div>
@@ -613,12 +613,12 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
             </div>
           ) : (
             /* STEP 2: STRUCTURED DIAGNOSTIC RESULTS */
-            <div className="space-y-6">
+            <div className="space-y-5">
               {/* Engine Source Badge & Fallback Info */}
-              <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80">
+              <div className="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-2xl neu-flat-sm border border-white/60 dark:border-white/5">
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-bold text-slate-700 dark:text-slate-300">موتور تحلیلگر:</span>
-                  <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-950/80 text-indigo-800 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 flex items-center gap-1.5 shadow-2xs">
+                  <span className="text-xs font-bold px-3 py-1 rounded-xl neu-inset text-indigo-800 dark:text-indigo-300 border border-indigo-500/20 flex items-center gap-1.5">
                     {result.engine_used === 'gemini' || result.engine_used === 'openai_compatible' ? (
                       <Zap className="w-3.5 h-3.5 text-amber-500" />
                     ) : (
@@ -628,32 +628,32 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                   </span>
                 </div>
                 {engineMode === 'cloud' && result.engine_used === 'local' && (
-                  <span className="text-[11px] text-amber-800 dark:text-amber-300 font-semibold bg-amber-50 dark:bg-amber-950/60 px-2.5 py-1 rounded-lg border border-amber-300 dark:border-amber-800 flex items-center gap-1.5">
+                  <span className="text-[11px] text-amber-800 dark:text-amber-300 font-bold neu-inset px-2.5 py-1 rounded-xl border border-amber-500/20 flex items-center gap-1.5">
                     <AlertTriangle className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-                    انتقال خودکار به سیستم آفلاین به دلیل عدم دسترسی به اینترنت یا API
+                    انتقال خودکار به سیستم آفلاین به دلیل عدم دسترسی به شبکه
                   </span>
                 )}
               </div>
 
               {/* Drug Contraindications & Toxicity Alerts */}
               {result.contraindications_warnings && result.contraindications_warnings.length > 0 && (
-                <div className="p-4 rounded-xl bg-amber-50/90 dark:bg-amber-950/50 border-2 border-amber-300 dark:border-amber-700/80 text-amber-900 dark:text-amber-200 shadow-xs">
-                  <div className="flex items-center gap-2 mb-2.5">
-                    <div className="w-7 h-7 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-xs">
+                <div className="p-4 sm:p-5 rounded-2xl neu-flat-sm border-2 border-amber-500/40 text-amber-900 dark:text-amber-200">
+                  <div className="flex items-center gap-2.5 mb-3">
+                    <div className="w-8 h-8 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm">
                       <ShieldAlert className="w-4 h-4" />
                     </div>
                     <div>
-                      <h5 className="text-xs font-black text-amber-900 dark:text-amber-200">
-                        ملاحظات حیاتی منع مصرف دارویی و مسمومیت گونه‌ای (Drug Contraindications & Toxicity)
+                      <h5 className="text-xs font-extrabold text-amber-900 dark:text-amber-200">
+                        ملاحظات حیاتی منع مصرف دارویی و مسمومیت گونه‌ای
                       </h5>
                       <span className="text-[11px] text-amber-700 dark:text-amber-300 font-medium">
-                        داروها و مواردی که تجویز آنها در گونه {species} یا در این شرایط بالینی ممنوع و خطرناک است:
+                        داروها و مواردی که تجویز آنها در گونه {species} ممنوع و پرخطر است:
                       </span>
                     </div>
                   </div>
-                  <ul className="space-y-1.5 text-xs font-semibold mr-1">
+                  <ul className="space-y-2 text-xs font-semibold">
                     {result.contraindications_warnings.map((warn, idx) => (
-                      <li key={idx} className="flex items-start gap-2 bg-amber-100/70 dark:bg-amber-900/40 p-2.5 rounded-lg border border-amber-200 dark:border-amber-800/60">
+                      <li key={idx} className="flex items-start gap-2 neu-inset p-3 rounded-xl border border-amber-500/20">
                         <span className="text-amber-600 dark:text-amber-400 font-bold shrink-0">⚠️</span>
                         <span>{warn}</span>
                       </li>
@@ -664,12 +664,12 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
 
               {/* Physiological Vitals Evaluation */}
               {result.vital_signs_evaluation && (
-                <div className="p-4 rounded-xl bg-sky-50/80 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/60 text-sky-950 dark:text-sky-200">
-                  <h5 className="text-xs font-bold flex items-center gap-2 mb-2 text-sky-900 dark:text-sky-300">
+                <div className="p-4 sm:p-5 rounded-2xl neu-flat-sm border border-sky-500/30 text-sky-950 dark:text-sky-200">
+                  <h5 className="text-xs font-bold flex items-center gap-2 mb-2.5 text-sky-900 dark:text-sky-300">
                     <Stethoscope className="w-4 h-4 text-sky-600 dark:text-sky-400" />
                     ارزیابی فیزیولوژیک علائم حیاتی بر اساس محدوده نرمال گونه {species}
                   </h5>
-                  <div className="p-3 rounded-lg bg-white dark:bg-slate-900 border border-sky-100 dark:border-sky-900/60 text-xs text-slate-800 dark:text-slate-200 font-medium flex items-center gap-2 shadow-2xs">
+                  <div className="p-3.5 rounded-xl neu-inset text-xs text-slate-800 dark:text-slate-200 font-medium flex items-center gap-2">
                     <Activity className="w-4 h-4 text-sky-500 shrink-0" />
                     <span>{result.vital_signs_evaluation}</span>
                   </div>
@@ -678,25 +678,25 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
 
               {/* Triage Banner */}
               <div
-                className={`p-5 rounded-2xl border flex items-start gap-4 transition-all ${
+                className={`p-5 rounded-3xl neu-flat-sm border flex items-start gap-4 transition-all ${
                   result.triage_level === 'اورژانسی'
-                    ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-900/60 text-rose-900 dark:text-rose-200 shadow-sm'
+                    ? 'border-rose-500/40 text-rose-900 dark:text-rose-200'
                     : result.triage_level === 'فوری'
-                    ? 'bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-900/60 text-amber-900 dark:text-amber-200 shadow-sm'
-                    : 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-900/60 text-emerald-900 dark:text-emerald-200'
+                    ? 'border-amber-500/40 text-amber-900 dark:text-amber-200'
+                    : 'border-emerald-500/40 text-emerald-900 dark:text-emerald-200'
                 }`}
               >
                 <div
-                  className={`w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-white shadow-md ${
+                  className={`w-12 h-12 rounded-2xl neu-icon-box flex items-center justify-center flex-shrink-0 text-white ${
                     result.triage_level === 'اورژانسی'
-                      ? 'bg-rose-600 animate-pulse'
+                      ? 'bg-rose-600'
                       : result.triage_level === 'فوری'
                       ? 'bg-amber-600'
                       : 'bg-emerald-600'
                   }`}
                 >
                   {result.triage_level === 'اورژانسی' ? (
-                    <AlertTriangle className="w-6 h-6" />
+                    <AlertTriangle className="w-6 h-6 animate-pulse" />
                   ) : result.triage_level === 'فوری' ? (
                     <Activity className="w-6 h-6" />
                   ) : (
@@ -705,24 +705,27 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/70 dark:bg-slate-900/80 text-slate-800 dark:text-slate-200">
+                    <span className="text-xs font-bold px-3 py-0.5 rounded-full neu-inset text-slate-800 dark:text-slate-200">
                       سطح تریاژ: {result.triage_level}
                     </span>
                   </div>
-                  <h4 className="text-base font-bold mt-1 text-slate-900 dark:text-slate-100">{result.triage_reason}</h4>
+                  <h4 className="text-sm sm:text-base font-extrabold mt-1.5 text-slate-900 dark:text-slate-100">{result.triage_reason}</h4>
                 </div>
               </div>
 
               {/* Red Flags Alert if present */}
               {result.red_flags && result.red_flags.length > 0 && (
-                <div className="p-4 rounded-xl bg-rose-100/70 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 text-rose-900 dark:text-rose-200">
-                  <h5 className="text-xs font-extrabold flex items-center gap-1.5 mb-2 text-rose-800 dark:text-rose-300">
+                <div className="p-4 sm:p-5 rounded-2xl neu-flat-sm border border-rose-500/40 text-rose-900 dark:text-rose-200">
+                  <h5 className="text-xs font-extrabold flex items-center gap-1.5 mb-2.5 text-rose-800 dark:text-rose-300">
                     <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400" />
-                    علائم خط قرمز و تهدیدکننده حیات شناسایی شده (Red Flags):
+                    علائم خط قرمز و تهدیدکننده حیات شناسایی شده:
                   </h5>
-                  <ul className="list-disc list-inside space-y-1 text-xs font-semibold">
+                  <ul className="space-y-1.5 text-xs font-semibold mr-1">
                     {result.red_flags.map((rf, idx) => (
-                      <li key={idx}>{rf}</li>
+                      <li key={idx} className="flex items-center gap-2 neu-inset p-2.5 rounded-xl border border-rose-500/20">
+                        <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />
+                        <span>{rf}</span>
+                      </li>
                     ))}
                   </ul>
                 </div>
@@ -730,7 +733,7 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
 
               {/* Differential Diagnoses */}
               <div>
-                <h4 className="text-sm font-bold text-slate-800 dark:text-slate-100 mb-3 flex items-center gap-2">
+                <h4 className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 mb-3 flex items-center gap-2">
                   <Activity className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                   تشخیص‌های افتراقی بالینی بر اساس اولویت احتمال
                 </h4>
@@ -738,31 +741,33 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                   {result.differential_diagnoses.map((diag, index) => {
                     const likelihoodColor =
                       diag.likelihood === 'بالا'
-                        ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border-rose-200 dark:border-rose-900'
+                        ? 'text-rose-700 dark:text-rose-300 border-rose-500/30'
                         : diag.likelihood === 'متوسط'
-                        ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-900'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+                        ? 'text-amber-700 dark:text-amber-300 border-amber-500/30'
+                        : 'text-slate-700 dark:text-slate-300 border-slate-500/20';
 
                     const percent = Math.round(diag.confidence_score * 100);
 
                     return (
                       <div
                         key={index}
-                        className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-300 dark:hover:border-indigo-500/50 transition-all"
+                        className="p-4 sm:p-5 rounded-2xl neu-flat-sm border border-white/60 dark:border-white/5 hover:border-indigo-500/30 transition-all"
                       >
-                        <div className="flex items-center justify-between mb-1.5">
+                        <div className="flex items-center justify-between mb-2">
                           <div className="flex items-center gap-2">
-                            <span className="w-5 h-5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 flex items-center justify-center text-xs font-bold">
+                            <span className="w-6 h-6 rounded-lg neu-inset text-indigo-700 dark:text-indigo-300 flex items-center justify-center text-xs font-bold">
                               {index + 1}
                             </span>
                             <span className="text-sm font-bold text-slate-800 dark:text-slate-100">{diag.condition_fa}</span>
-                            <span className="text-xs text-slate-400 dark:text-slate-500 font-mono">({diag.condition_en})</span>
+                            {diag.condition_en && (
+                              <span className="text-xs text-slate-400 dark:text-slate-500 font-mono">- {diag.condition_en}</span>
+                            )}
                           </div>
-                          <span className={`text-xs px-2.5 py-0.5 rounded-full font-semibold border ${likelihoodColor}`}>
-                            احتمال {diag.likelihood} ({percent}٪)
+                          <span className={`text-xs px-2.5 py-0.5 rounded-full font-bold neu-inset border ${likelihoodColor}`}>
+                            احتمال {diag.likelihood} - {percent}٪
                           </span>
                         </div>
-                        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed pr-7">
+                        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed pr-8">
                           {diag.description}
                         </p>
                       </div>
@@ -774,14 +779,14 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
               {/* Recommended Diagnostic Tests & Immediate Actions */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Paraclinical Tests */}
-                <div className="p-4 rounded-xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900/50">
-                  <h5 className="text-xs font-bold text-blue-900 dark:text-blue-300 mb-2 flex items-center gap-1.5">
-                    <Stethoscope className="w-4 h-4 text-blue-700 dark:text-blue-400" />
+                <div className="p-4 sm:p-5 rounded-2xl neu-flat-sm border border-blue-500/20">
+                  <h5 className="text-xs font-bold text-blue-900 dark:text-blue-300 mb-3 flex items-center gap-1.5">
+                    <Stethoscope className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                     آزمایش‌ها و تصویربرداری‌های پیشنهادی
                   </h5>
-                  <ul className="space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
+                  <ul className="space-y-2 text-xs text-slate-700 dark:text-slate-300">
                     {result.recommended_diagnostic_tests.map((test, i) => (
-                      <li key={i} className="flex items-start gap-2">
+                      <li key={i} className="flex items-start gap-2 neu-inset p-2.5 rounded-xl border border-blue-500/10">
                         <span className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5 flex-shrink-0" />
                         <span>{test}</span>
                       </li>
@@ -790,14 +795,14 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                 </div>
 
                 {/* Immediate Care Actions */}
-                <div className="p-4 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/50">
-                  <h5 className="text-xs font-bold text-emerald-900 dark:text-emerald-300 mb-2 flex items-center gap-1.5">
-                    <CheckCircle className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+                <div className="p-4 sm:p-5 rounded-2xl neu-flat-sm border border-emerald-500/20">
+                  <h5 className="text-xs font-bold text-emerald-900 dark:text-emerald-300 mb-3 flex items-center gap-1.5">
+                    <CheckCircle className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                     اقدامات بالینی و پایدارسازی فوری
                   </h5>
-                  <ul className="space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
+                  <ul className="space-y-2 text-xs text-slate-700 dark:text-slate-300">
                     {result.immediate_actions.map((act, i) => (
-                      <li key={i} className="flex items-start gap-2">
+                      <li key={i} className="flex items-start gap-2 neu-inset p-2.5 rounded-xl border border-emerald-500/10">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5 flex-shrink-0" />
                         <span>{act}</span>
                       </li>
@@ -806,21 +811,21 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                 </div>
               </div>
 
-              {/* Deep Clinical Analysis (Cloud LLM / Advanced Reasoning) */}
+              {/* Deep Clinical Analysis */}
               {result.deep_clinical_analysis && (
-                <div className="p-4 sm:p-5 rounded-xl bg-gradient-to-br from-indigo-50/80 via-white to-purple-50/80 dark:from-indigo-950/40 dark:via-slate-900 dark:to-purple-950/30 border border-indigo-200 dark:border-indigo-800/60 shadow-xs">
+                <div className="p-4 sm:p-5 rounded-2xl neu-flat-sm border border-indigo-500/30">
                   <h5 className="text-xs font-bold text-indigo-900 dark:text-indigo-300 mb-2.5 flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                    تحلیل عمیق بالینی و استدلال پاتوفیزیولوژی (Deep Clinical Reasoning)
+                    تحلیل عمیق بالینی و استدلال پاتوفیزیولوژی
                   </h5>
-                  <div className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line bg-white/80 dark:bg-slate-900/80 p-3.5 rounded-lg border border-indigo-100/80 dark:border-indigo-900/40 font-normal">
+                  <div className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line neu-inset p-4 rounded-xl font-normal">
                     {result.deep_clinical_analysis}
                   </div>
                 </div>
               )}
 
               {/* Disclaimer */}
-              <div className="p-3 bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-slate-200 dark:border-slate-700 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+              <div className="p-3.5 neu-inset rounded-2xl border border-slate-300/40 dark:border-slate-800/60 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                 {result.disclaimer}
               </div>
             </div>
@@ -828,13 +833,13 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
         </div>
 
         {/* Footer Actions */}
-        <div className="px-4 py-3 sm:px-6 sm:py-4 bg-slate-50 dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div className="px-5 py-4 border-t border-slate-200/60 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
           {!result ? (
             <>
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-slate-100 cursor-pointer order-2 sm:order-1"
+                className="neu-btn px-4 py-2.5 text-xs font-semibold text-slate-600 dark:text-slate-300 rounded-xl cursor-pointer order-2 sm:order-1"
               >
                 انصراف
               </button>
@@ -842,7 +847,7 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                 type="button"
                 onClick={handleAnalyze}
                 disabled={loading}
-                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white text-xs font-bold shadow-md shadow-indigo-200 dark:shadow-none flex items-center justify-center gap-2 transition-all disabled:opacity-50 cursor-pointer order-1 sm:order-2"
+                className="w-full sm:w-auto px-5 py-2.5 rounded-xl neu-btn-primary text-xs font-bold flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer order-1 sm:order-2"
               >
                 {loading ? (
                   <>
@@ -862,15 +867,15 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
               <button
                 type="button"
                 onClick={() => setResult(null)}
-                className="px-3 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-slate-100 cursor-pointer w-full sm:w-auto text-center"
+                className="neu-btn px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 rounded-xl cursor-pointer w-full sm:w-auto text-center"
               >
                 اصلاح علائم و تحلیل مجدد
               </button>
-              <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
+              <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto justify-end">
                 <button
                   type="button"
                   onClick={handleCopySummary}
-                  className="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="neu-btn px-3.5 py-2 rounded-xl text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
                 >
                   {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
                   <span>{copied ? 'کپی شد!' : 'کپی نتایج'}</span>
@@ -880,16 +885,16 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                   <button
                     type="button"
                     onClick={handleApply}
-                    className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+                    className="neu-btn-primary px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer"
                   >
                     <FileText className="w-4 h-4" />
-                    <span>انتقال به EMR</span>
+                    <span>انتقال به پرونده سلامت</span>
                   </button>
                 )}
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2 rounded-xl bg-slate-800 dark:bg-slate-700 hover:bg-slate-900 dark:hover:bg-slate-600 text-white text-xs font-bold transition-colors cursor-pointer"
+                  className="neu-btn px-4 py-2 rounded-xl text-xs font-bold cursor-pointer"
                 >
                   بستن
                 </button>

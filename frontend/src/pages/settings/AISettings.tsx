@@ -134,17 +134,17 @@ export const AISettings: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto pb-10">
+    <div className="space-y-6 sm:space-y-8 max-w-5xl mx-auto pb-10 animate-in fade-in duration-200">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-l from-indigo-50/80 via-white to-blue-50/80 dark:from-indigo-950/40 dark:via-slate-900 dark:to-blue-950/40 border border-slate-200/80 dark:border-slate-800 shadow-xs">
-        <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-indigo-600 to-blue-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 shrink-0">
+      <div className="neu-flat p-5 sm:p-6 rounded-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors">
+        <div className="flex items-center gap-3.5">
+          <div className="w-12 h-12 rounded-2xl neu-icon-box text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
             <Sparkles className="w-6 h-6 animate-pulse" />
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100">تنظیمات هوش مصنوعی کلینیک</h1>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
+              <h1 className="text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-100">تنظیمات هوش مصنوعی کلینیک</h1>
+              <span className="px-2.5 py-0.5 rounded-xl text-xs font-bold neu-inset text-purple-700 dark:text-purple-300 border border-purple-500/20">
                 مخصوص مدیر سیستم
               </span>
             </div>
@@ -154,12 +154,12 @@ export const AISettings: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 self-start sm:self-auto">
           <div
-            className={`px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2 neu-inset border ${
               settings?.is_enabled && settings?.has_api_key
-                ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800'
-                : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-800'
+                ? 'text-emerald-700 dark:text-emerald-400 border-emerald-500/20'
+                : 'text-amber-700 dark:text-amber-400 border-amber-500/20'
             }`}
           >
             <span
@@ -177,8 +177,8 @@ export const AISettings: React.FC = () => {
       </div>
 
       {/* Overview Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div className="p-4 sm:p-5 rounded-2xl neu-flat">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2 text-xs">
             <span>وضعیت سرویس</span>
             <Activity className="w-4 h-4 text-indigo-500" />
@@ -188,7 +188,7 @@ export const AISettings: React.FC = () => {
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <div className="p-4 sm:p-5 rounded-2xl neu-flat">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2 text-xs">
             <span>ارائه‌دهنده فعال</span>
             <Globe className="w-4 h-4 text-blue-500" />
@@ -198,17 +198,17 @@ export const AISettings: React.FC = () => {
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <div className="p-4 sm:p-5 rounded-2xl neu-flat">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2 text-xs">
             <span>مدل تحلیلی</span>
             <Cpu className="w-4 h-4 text-purple-500" />
           </div>
-          <div className="text-base font-bold text-slate-800 dark:text-slate-100 font-mono text-sm truncate">
+          <div className="text-base font-bold text-slate-800 dark:text-slate-100 font-mono text-xs sm:text-sm truncate dir-ltr text-right">
             {modelName}
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xs">
+        <div className="p-4 sm:p-5 rounded-2xl neu-flat">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-2 text-xs">
             <span>کلید اختصاصی</span>
             <Key className="w-4 h-4 text-emerald-500" />
@@ -226,8 +226,8 @@ export const AISettings: React.FC = () => {
       </div>
 
       {/* Main Settings Form */}
-      <form onSubmit={handleSave} className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-6 shadow-xs">
-        <div className="border-b border-slate-100 dark:border-slate-800 pb-4">
+      <form onSubmit={handleSave} className="p-5 sm:p-6 rounded-3xl neu-flat space-y-6 transition-colors">
+        <div className="border-b border-slate-200/50 dark:border-slate-800 pb-4">
           <h2 className="text-base font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
             <Layers className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
             پیکربندی هوش مصنوعی ابری
@@ -239,15 +239,15 @@ export const AISettings: React.FC = () => {
 
         {/* Feedback alerts */}
         {saveSuccess && (
-          <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-semibold flex items-center gap-2">
-            <CheckCircle className="w-5 h-5 shrink-0" />
+          <div className="p-4 rounded-2xl neu-inset border border-emerald-500/20 text-emerald-800 dark:text-emerald-300 text-xs font-semibold flex items-center gap-2">
+            <CheckCircle className="w-5 h-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
             <span>{saveSuccess}</span>
           </div>
         )}
 
         {saveError && (
-          <div className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-300 text-xs font-semibold flex items-center gap-2">
-            <AlertCircle className="w-5 h-5 shrink-0" />
+          <div className="p-4 rounded-2xl neu-inset border border-rose-500/20 text-rose-800 dark:text-rose-300 text-xs font-semibold flex items-center gap-2">
+            <AlertCircle className="w-5 h-5 shrink-0 text-rose-600 dark:text-rose-400" />
             <span>{saveError}</span>
           </div>
         )}
@@ -270,7 +270,7 @@ export const AISettings: React.FC = () => {
                   if (!customApiUrl) setCustomApiUrl('https://api.deepseek.com/v1');
                 }
               }}
-              className="w-full text-sm rounded-xl border border-slate-300 dark:border-slate-700 p-2.5 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+              className="neu-input w-full text-xs sm:text-sm rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-100 cursor-pointer"
             >
               <option value="gemini">Google Gemini (پیشنهادی - سرعت و دقت بالا، سازگار با منطقه)</option>
               <option value="openai_compatible">OpenAI-Compatible (DeepSeek, Groq, OpenRouter, OpenAI)</option>
@@ -292,7 +292,7 @@ export const AISettings: React.FC = () => {
               value={modelName}
               onChange={(e) => setModelName(e.target.value)}
               placeholder={provider === 'gemini' ? 'gemini-1.5-flash' : 'deepseek-chat'}
-              className="w-full text-sm rounded-xl border border-slate-300 dark:border-slate-700 p-2.5 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-mono focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+              className="neu-input w-full text-xs sm:text-sm rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-100 font-mono"
             />
             <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1.5">
               {provider === 'gemini'
@@ -312,12 +312,12 @@ export const AISettings: React.FC = () => {
                 value={apiKey}
                 onChange={(e) => setApiKey(e.target.value)}
                 placeholder={settings?.has_api_key ? 'جهت جایگزینی کلید قبلی، کلید جدید را وارد فرمایید...' : (provider === 'gemini' ? 'AIzaSy...' : 'sk-...')}
-                className="w-full text-sm rounded-xl border border-slate-300 dark:border-slate-700 pl-10 pr-3 p-2.5 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-mono focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                className="neu-input w-full text-xs sm:text-sm rounded-xl pl-10 pr-3.5 py-2.5 text-slate-800 dark:text-slate-100 font-mono"
               />
               <button
                 type="button"
                 onClick={() => setShowApiKeyText(!showApiKeyText)}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer p-1"
               >
                 {showApiKeyText ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -338,7 +338,7 @@ export const AISettings: React.FC = () => {
                 value={customApiUrl}
                 onChange={(e) => setCustomApiUrl(e.target.value)}
                 placeholder="https://api.deepseek.com/v1"
-                className="w-full text-sm rounded-xl border border-slate-300 dark:border-slate-700 p-2.5 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-mono focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                className="neu-input w-full text-xs sm:text-sm rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-100 font-mono"
               />
               <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1.5">
                 مثال: https://api.deepseek.com/v1 یا https://api.groq.com/openai/v1
@@ -348,7 +348,7 @@ export const AISettings: React.FC = () => {
         </div>
 
         {/* Enable / Disable Toggle */}
-        <div className="flex items-center justify-between p-4 rounded-xl bg-slate-50 dark:bg-slate-850 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/70">
+        <div className="flex items-center justify-between p-4 rounded-2xl neu-inset">
           <div>
             <span className="text-xs font-bold text-slate-800 dark:text-slate-200 block">
               فعال‌سازی هوش مصنوعی ابری برای پزشکان کلینیک
@@ -365,17 +365,17 @@ export const AISettings: React.FC = () => {
               onChange={(e) => setIsEnabled(e.target.checked)}
               className="sr-only peer"
             />
-            <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-slate-600 peer-checked:bg-indigo-600" />
+            <div className="w-11 h-6 bg-slate-300 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600 shadow-inner" />
           </label>
         </div>
 
         {/* Live Test Feedback */}
         {testResult && (
           <div
-            className={`p-4 rounded-xl border text-xs flex items-center justify-between gap-3 ${
+            className={`p-4 rounded-2xl neu-inset border text-xs flex items-center justify-between gap-3 ${
               testResult.success
-                ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200'
-                : 'bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200'
+                ? 'border-emerald-500/20 text-emerald-800 dark:text-emerald-300'
+                : 'border-rose-500/20 text-rose-800 dark:text-rose-300'
             }`}
           >
             <div className="flex items-center gap-2">
@@ -387,7 +387,7 @@ export const AISettings: React.FC = () => {
               <span className="font-semibold">{testResult.message}</span>
             </div>
             {testResult.latency_ms !== undefined && (
-              <span className="px-2 py-0.5 rounded bg-white/80 dark:bg-slate-900 font-mono text-[11px] shrink-0">
+              <span className="px-2.5 py-1 rounded-xl neu-inset font-mono text-[11px] shrink-0">
                 پینگ: {testResult.latency_ms}ms
               </span>
             )}
@@ -395,12 +395,12 @@ export const AISettings: React.FC = () => {
         )}
 
         {/* Form Actions */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200/50 dark:border-slate-800">
           <button
             type="button"
             onClick={handleTestConnection}
             disabled={testing || (!apiKey.trim() && !settings?.has_api_key)}
-            className="px-4 py-2.5 rounded-xl border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 bg-indigo-50/70 dark:bg-indigo-950/50 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-xs font-bold flex items-center gap-2 transition-colors disabled:opacity-50 cursor-pointer"
+            className="neu-btn px-4 py-2.5 rounded-xl text-indigo-700 dark:text-indigo-300 text-xs font-bold flex items-center gap-2 transition-colors disabled:opacity-50 cursor-pointer"
           >
             {testing ? (
               <>
@@ -418,7 +418,7 @@ export const AISettings: React.FC = () => {
           <button
             type="submit"
             disabled={saving}
-            className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white text-xs font-bold shadow-md shadow-indigo-500/20 flex items-center gap-2 transition-all disabled:opacity-50 cursor-pointer"
+            className="neu-btn-primary px-6 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 transition-all disabled:opacity-50 cursor-pointer"
           >
             {saving ? (
               <>
@@ -436,13 +436,13 @@ export const AISettings: React.FC = () => {
       </form>
 
       {/* Guide & Help Section */}
-      <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-850 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 text-xs space-y-3">
+      <div className="p-5 sm:p-6 rounded-3xl neu-flat text-xs space-y-4">
         <h3 className="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2 text-sm">
           <HelpCircle className="w-4 h-4 text-indigo-500" />
           راهنمای دریافت کلید API برای مدیریت کلینیک
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-slate-600 dark:text-slate-300 leading-relaxed">
-          <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700">
+          <div className="neu-inset p-4 rounded-2xl">
             <h4 className="font-bold text-slate-800 dark:text-slate-200 mb-1 flex items-center gap-1.5">
               <span>Google Gemini (رایگان و پرسرعت)</span>
             </h4>
@@ -451,7 +451,7 @@ export const AISettings: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700">
+          <div className="neu-inset p-4 rounded-2xl">
             <h4 className="font-bold text-slate-800 dark:text-slate-200 mb-1 flex items-center gap-1.5">
               <span>DeepSeek یا ارائه‌دهندگان ارزان‌قیمت</span>
             </h4>

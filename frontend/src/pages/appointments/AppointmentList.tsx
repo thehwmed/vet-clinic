@@ -145,27 +145,27 @@ export const AppointmentList: React.FC = () => {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'confirmed':
-        return <span className="px-2.5 py-1 text-xs font-bold rounded-full bg-sky-100 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800/50">تأیید شده</span>;
+        return <span className="px-2.5 py-1 text-xs font-bold rounded-xl neu-inset text-sky-700 dark:text-sky-300 border border-sky-500/20">تأیید شده</span>;
       case 'completed':
-        return <span className="px-2.5 py-1 text-xs font-bold rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/50">انجام شده</span>;
+        return <span className="px-2.5 py-1 text-xs font-bold rounded-xl neu-inset text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">انجام شده</span>;
       case 'cancelled':
-        return <span className="px-2.5 py-1 text-xs font-bold rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800/50">لغو شده</span>;
+        return <span className="px-2.5 py-1 text-xs font-bold rounded-xl neu-inset text-rose-700 dark:text-rose-300 border border-rose-500/20">لغو شده</span>;
       default:
-        return <span className="px-2.5 py-1 text-xs font-bold rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/50">در انتظار بررسی</span>;
+        return <span className="px-2.5 py-1 text-xs font-bold rounded-xl neu-inset text-amber-700 dark:text-amber-300 border border-amber-500/20">در انتظار بررسی</span>;
     }
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 sm:space-y-8 animate-in fade-in duration-200">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-800 dark:text-slate-100">نوبت‌های درمانی کلینیک</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">تقویم مراجعات، رزرو نوبت بدون تداخل زمانی و پیگیری وضعیت ویزیت‌ها</p>
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-800 dark:text-slate-100">نوبت‌های درمانی کلینیک</h1>
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">تقویم مراجعات، رزرو نوبت بدون تداخل زمانی و پیگیری وضعیت ویزیت‌ها</p>
         </div>
         <button
           onClick={() => openBookModal()}
-          className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-md shadow-emerald-600/20 cursor-pointer transition-all active:scale-[0.98]"
+          className="neu-btn-primary px-4 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 cursor-pointer self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>رزرو نوبت جدید</span>
@@ -173,7 +173,7 @@ export const AppointmentList: React.FC = () => {
       </div>
 
       {/* Filter / Search Bar */}
-      <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3 transition-colors">
+      <div className="neu-flat p-4 sm:p-5 rounded-3xl space-y-3.5 transition-colors">
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -183,14 +183,14 @@ export const AppointmentList: React.FC = () => {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && loadAppointments()}
-              className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 pr-10 pl-4 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-right text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 transition-colors"
+              className="neu-input w-full pr-10 pl-4 py-2.5 rounded-xl text-xs sm:text-sm text-right text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
             />
           </div>
 
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="sm:hidden bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 px-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-right text-slate-800 dark:text-slate-100"
+            className="sm:hidden neu-input px-3.5 py-2.5 rounded-xl text-xs sm:text-sm text-right text-slate-800 dark:text-slate-100"
           >
             <option value="">همه وضعیت‌ها</option>
             <option value="pending">در انتظار بررسی</option>
@@ -201,7 +201,7 @@ export const AppointmentList: React.FC = () => {
         </div>
 
         {/* Quick Filter Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs">
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none text-xs">
           {[
             { label: 'همه نوبت‌ها', value: '' },
             { label: 'در انتظار', value: 'pending' },
@@ -215,10 +215,10 @@ export const AppointmentList: React.FC = () => {
                 key={tab.value}
                 type="button"
                 onClick={() => setStatusFilter(tab.value)}
-                className={`px-3 py-1.5 rounded-xl font-medium transition-all shrink-0 cursor-pointer ${
+                className={`px-3.5 py-2 rounded-xl text-xs transition-all shrink-0 cursor-pointer ${
                   isActive
-                    ? 'bg-slate-900 dark:bg-emerald-600 text-white shadow-xs font-bold'
-                    : 'bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300'
+                    ? 'neu-pressed text-emerald-700 dark:text-emerald-400 font-bold'
+                    : 'neu-btn text-slate-600 dark:text-slate-300 font-medium'
                 }`}
               >
                 {tab.label}
@@ -232,8 +232,8 @@ export const AppointmentList: React.FC = () => {
       {loading ? (
         <CardSkeleton count={4} />
       ) : appointments.length === 0 ? (
-        <div className="bg-white dark:bg-slate-900 p-12 rounded-3xl border border-slate-200/80 dark:border-slate-800 text-center transition-colors">
-          <div className="w-16 h-16 rounded-2xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center mx-auto mb-4">
+        <div className="neu-flat p-12 rounded-3xl text-center transition-colors">
+          <div className="w-16 h-16 rounded-2xl neu-icon-box text-sky-600 dark:text-sky-400 flex items-center justify-center mx-auto mb-4">
             <CalendarDays className="w-8 h-8" />
           </div>
           <h3 className="font-bold text-slate-800 dark:text-slate-100 text-base mb-1">نوبتی یافت نشد</h3>
@@ -242,17 +242,17 @@ export const AppointmentList: React.FC = () => {
           </p>
           <button
             onClick={() => openBookModal()}
-            className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold cursor-pointer transition-all"
+            className="neu-btn-primary px-5 py-2.5 rounded-xl text-xs font-bold cursor-pointer"
           >
             ثبت اولین نوبت
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
           {appointments.map((appt) => (
             <div
               key={appt.id}
-              className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+              className="neu-flat rounded-3xl p-5 sm:p-6 transition-all flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-start justify-between mb-3">
@@ -265,7 +265,7 @@ export const AppointmentList: React.FC = () => {
                   {getStatusBadge(appt.status)}
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 text-xs py-2.5 border-y border-slate-100 dark:border-slate-800 my-3">
+                <div className="neu-inset p-3 sm:p-3.5 rounded-2xl grid grid-cols-2 gap-2 text-xs my-3.5">
                   <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
                     <Clock className="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0" />
                     <span>{formatShamsi(appt.appointment_date, 'long')} - ساعت {toPersianDigits(appt.appointment_time)}</span>
@@ -285,18 +285,18 @@ export const AppointmentList: React.FC = () => {
                 </div>
 
                 {appt.notes && (
-                  <p className="text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 italic mb-3">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 neu-inset p-3 rounded-2xl italic mb-3.5 leading-relaxed">
                     توضیحات: {appt.notes}
                   </p>
                 )}
               </div>
 
               {/* Status Action Buttons */}
-              <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex flex-wrap items-center justify-end gap-2 pt-3 border-t border-slate-200/50 dark:border-slate-800">
                 {(role === 'veterinarian' || role === 'admin') && (appt.status === 'confirmed' || appt.status === 'pending') && (
                   <button
                     onClick={() => navigate(`/medical-records?pet_id=${appt.pet_id}&appointment_id=${appt.id}&new=true`)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-xl text-xs font-bold shadow-xs cursor-pointer transition-all active:scale-[0.98]"
+                    className="neu-btn-primary inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer"
                     title="ثبت شرح‌حال و معاینه در پرونده الکترونیک سلامت"
                   >
                     <FileText className="w-3.5 h-3.5" />
@@ -307,7 +307,7 @@ export const AppointmentList: React.FC = () => {
                 {(role === 'veterinarian' || role === 'admin') && appt.status === 'pending' && (
                   <button
                     onClick={() => handleStatusChange(appt.id, 'confirmed')}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 bg-sky-50 dark:bg-sky-950/40 hover:bg-sky-100 dark:hover:bg-sky-900/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/50 rounded-xl text-xs font-semibold cursor-pointer transition-colors"
+                    className="neu-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-sky-700 dark:text-sky-300 cursor-pointer"
                   >
                     <CheckCircle className="w-3.5 h-3.5" />
                     <span>تأیید نوبت</span>
@@ -317,7 +317,7 @@ export const AppointmentList: React.FC = () => {
                 {(role === 'veterinarian' || role === 'admin') && appt.status === 'confirmed' && (
                   <button
                     onClick={() => handleStatusChange(appt.id, 'completed')}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/50 rounded-xl text-xs font-semibold cursor-pointer transition-colors"
+                    className="neu-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-700 dark:text-emerald-300 cursor-pointer"
                   >
                     <CheckCircle className="w-3.5 h-3.5" />
                     <span>ثبت اتمام ویزیت</span>
@@ -327,7 +327,7 @@ export const AppointmentList: React.FC = () => {
                 {appt.status !== 'cancelled' && appt.status !== 'completed' && (
                   <button
                     onClick={() => handleStatusChange(appt.id, 'cancelled')}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/50 rounded-xl text-xs font-semibold cursor-pointer transition-colors"
+                    className="neu-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-rose-700 dark:text-rose-300 cursor-pointer"
                   >
                     <XCircle className="w-3.5 h-3.5" />
                     <span>لغو نوبت</span>
@@ -342,10 +342,10 @@ export const AppointmentList: React.FC = () => {
       {/* Booking Modal */}
       {isBookModalOpen && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 z-50 animate-in fade-in">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl max-w-lg w-full p-4 sm:p-6 max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200/80 dark:border-slate-800 animate-in zoom-in-95 duration-150 text-right transition-colors">
-            <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-slate-100 dark:border-slate-800 mb-4">
+          <div className="neu-flat rounded-3xl max-w-lg w-full p-5 sm:p-6 max-h-[92vh] overflow-y-auto animate-in zoom-in-95 duration-150 text-right transition-colors">
+            <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-slate-200/50 dark:border-slate-800 mb-4">
               <h2 className="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">رزرو نوبت ویزیت بالینی</h2>
-              <button onClick={() => setIsBookModalOpen(false)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 cursor-pointer p-1">
+              <button onClick={() => setIsBookModalOpen(false)} className="neu-btn p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -359,12 +359,12 @@ export const AppointmentList: React.FC = () => {
 
             <form onSubmit={handleBookSubmit} className="space-y-3.5 sm:space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">انتخاب بیمار (حیوان) *</label>
+                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">انتخاب بیمار (حیوان) *</label>
                 <select
                   required
                   value={selectedPetId}
                   onChange={(e) => setSelectedPetId(Number(e.target.value))}
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-right text-slate-800 dark:text-slate-100"
+                  className="neu-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm text-right text-slate-800 dark:text-slate-100 cursor-pointer"
                 >
                   {pets.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -376,12 +376,12 @@ export const AppointmentList: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">انتخاب دامپزشک معالج *</label>
+                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">انتخاب دامپزشک معالج *</label>
                 <select
                   required
                   value={selectedVetId}
                   onChange={(e) => setSelectedVetId(Number(e.target.value))}
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-slate-800 dark:text-slate-100"
+                  className="neu-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm text-right text-slate-800 dark:text-slate-100 cursor-pointer"
                 >
                   {vets.map((v) => (
                     <option key={v.id} value={v.id}>
@@ -393,7 +393,7 @@ export const AppointmentList: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
                     تاریخ نوبت * {apptDate && <span className="text-emerald-600 dark:text-emerald-400 font-normal">({formatShamsi(apptDate, 'short')})</span>}
                   </label>
                   <input
@@ -401,16 +401,16 @@ export const AppointmentList: React.FC = () => {
                     required
                     value={apptDate}
                     onChange={(e) => setApptDate(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 dir-ltr text-right text-slate-800 dark:text-slate-100"
+                    className="neu-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm dir-ltr text-right text-slate-800 dark:text-slate-100"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">ساعت ویزیت *</label>
+                  <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">ساعت ویزیت *</label>
                   <select
                     value={apptTime}
                     onChange={(e) => setApptTime(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 dir-ltr text-right text-slate-800 dark:text-slate-100"
+                    className="neu-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm dir-ltr text-right text-slate-800 dark:text-slate-100 cursor-pointer"
                   >
                     <option value="09:00">۰۹:۰۰ صبح</option>
                     <option value="09:30">۰۹:۳۰ صبح</option>
@@ -428,40 +428,40 @@ export const AppointmentList: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">علت مراجعه و علائم بالینی *</label>
+                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">علت مراجعه و علائم بالینی *</label>
                 <input
                   type="text"
                   required
                   value={reason}
                   onChange={(e) => setReason(e.target.value)}
                   placeholder="مثال: چکاپ سالیانه، واکسیناسیون، لنگش پای چپ..."
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-slate-800 dark:text-slate-100"
+                  className="neu-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">یادداشت و توضیحات تکمیلی</label>
+                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">یادداشت و توضیحات تکمیلی</label>
                 <textarea
                   rows={2}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="هرگونه شرح حال یا حساسیت دارویی..."
-                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-slate-800 dark:text-slate-100"
+                  className="neu-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100"
                 />
               </div>
 
-              <div className="flex justify-end gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex justify-end gap-3 pt-3 border-t border-slate-200/50 dark:border-slate-800">
                 <button
                   type="button"
                   onClick={() => setIsBookModalOpen(false)}
-                  className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl cursor-pointer transition-colors"
+                  className="neu-btn px-4 py-2.5 text-xs font-semibold rounded-xl text-slate-600 dark:text-slate-400 cursor-pointer"
                 >
                   انصراف
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-md shadow-emerald-600/20 disabled:opacity-50 cursor-pointer transition-all active:scale-[0.98]"
+                  className="neu-btn-primary px-5 py-2.5 rounded-xl text-xs font-bold disabled:opacity-50 cursor-pointer"
                 >
                   {submitting ? 'در حال ثبت نوبت...' : 'تأیید و ثبت نهایی نوبت'}
                 </button>
