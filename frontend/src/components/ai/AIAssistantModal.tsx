@@ -618,7 +618,7 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
               <div className="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-2xl neu-flat-sm border border-white/60 dark:border-white/5">
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-bold text-slate-700 dark:text-slate-300">موتور تحلیلگر:</span>
-                  <span className="text-xs font-bold px-3 py-1 rounded-xl neu-inset text-indigo-800 dark:text-indigo-300 border border-indigo-500/20 flex items-center gap-1.5">
+                  <span className="text-xs font-bold px-3 py-1 rounded-xl bg-indigo-500/10 text-indigo-800 dark:text-indigo-300 border border-indigo-500/20 flex items-center gap-1.5">
                     {result.engine_used === 'gemini' || result.engine_used === 'openai_compatible' ? (
                       <Zap className="w-3.5 h-3.5 text-amber-500" />
                     ) : (
@@ -628,7 +628,7 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                   </span>
                 </div>
                 {engineMode === 'cloud' && result.engine_used === 'local' && (
-                  <span className="text-[11px] text-amber-800 dark:text-amber-300 font-bold neu-inset px-2.5 py-1 rounded-xl border border-amber-500/20 flex items-center gap-1.5">
+                  <span className="text-[11px] text-amber-800 dark:text-amber-300 font-bold bg-amber-500/10 px-2.5 py-1 rounded-xl border border-amber-500/20 flex items-center gap-1.5">
                     <AlertTriangle className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                     انتقال خودکار به سیستم آفلاین به دلیل عدم دسترسی به شبکه
                   </span>
@@ -653,7 +653,7 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                   </div>
                   <ul className="space-y-2 text-xs font-semibold">
                     {result.contraindications_warnings.map((warn, idx) => (
-                      <li key={idx} className="flex items-start gap-2 neu-inset p-3 rounded-xl border border-amber-500/20">
+                      <li key={idx} className="flex items-start gap-2 bg-amber-500/10 dark:bg-amber-500/15 p-3 rounded-xl border border-amber-500/20">
                         <span className="text-amber-600 dark:text-amber-400 font-bold shrink-0">⚠️</span>
                         <span>{warn}</span>
                       </li>
@@ -669,7 +669,7 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                     <Stethoscope className="w-4 h-4 text-sky-600 dark:text-sky-400" />
                     ارزیابی فیزیولوژیک علائم حیاتی بر اساس محدوده نرمال گونه {species}
                   </h5>
-                  <div className="p-3.5 rounded-xl neu-inset text-xs text-slate-800 dark:text-slate-200 font-medium flex items-center gap-2">
+                  <div className="p-3.5 rounded-xl bg-sky-500/10 dark:bg-sky-500/15 border border-sky-500/20 text-xs text-slate-800 dark:text-slate-200 font-medium flex items-center gap-2">
                     <Activity className="w-4 h-4 text-sky-500 shrink-0" />
                     <span>{result.vital_signs_evaluation}</span>
                   </div>
@@ -705,7 +705,7 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold px-3 py-0.5 rounded-full neu-inset text-slate-800 dark:text-slate-200">
+                    <span className="text-xs font-bold px-3 py-1 rounded-full bg-white/90 dark:bg-slate-900/90 shadow-2xs border border-slate-200/50 dark:border-slate-700/50 text-slate-800 dark:text-slate-200">
                       سطح تریاژ: {result.triage_level}
                     </span>
                   </div>
@@ -722,7 +722,7 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                   </h5>
                   <ul className="space-y-1.5 text-xs font-semibold mr-1">
                     {result.red_flags.map((rf, idx) => (
-                      <li key={idx} className="flex items-center gap-2 neu-inset p-2.5 rounded-xl border border-rose-500/20">
+                      <li key={idx} className="flex items-center gap-2 bg-rose-500/10 dark:bg-rose-500/15 p-2.5 rounded-xl border border-rose-500/20">
                         <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />
                         <span>{rf}</span>
                       </li>
@@ -755,7 +755,7 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                       >
                         <div className="flex items-center justify-between mb-2">
                           <div className="flex items-center gap-2">
-                            <span className="w-6 h-6 rounded-lg neu-inset text-indigo-700 dark:text-indigo-300 flex items-center justify-center text-xs font-bold">
+                            <span className="w-6 h-6 rounded-lg bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20 flex items-center justify-center text-xs font-bold">
                               {index + 1}
                             </span>
                             <span className="text-sm font-bold text-slate-800 dark:text-slate-100">{diag.condition_fa}</span>
@@ -763,7 +763,7 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                               <span className="text-xs text-slate-400 dark:text-slate-500 font-mono">- {diag.condition_en}</span>
                             )}
                           </div>
-                          <span className={`text-xs px-2.5 py-0.5 rounded-full font-bold neu-inset border ${likelihoodColor}`}>
+                          <span className={`text-xs px-2.5 py-0.5 rounded-full font-bold bg-white/80 dark:bg-slate-900/80 border ${likelihoodColor}`}>
                             احتمال {diag.likelihood} - {percent}٪
                           </span>
                         </div>
@@ -786,7 +786,7 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                   </h5>
                   <ul className="space-y-2 text-xs text-slate-700 dark:text-slate-300">
                     {result.recommended_diagnostic_tests.map((test, i) => (
-                      <li key={i} className="flex items-start gap-2 neu-inset p-2.5 rounded-xl border border-blue-500/10">
+                      <li key={i} className="flex items-start gap-2 bg-blue-500/5 dark:bg-blue-500/10 p-2.5 rounded-xl border border-blue-500/15">
                         <span className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5 flex-shrink-0" />
                         <span>{test}</span>
                       </li>
@@ -802,7 +802,7 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                   </h5>
                   <ul className="space-y-2 text-xs text-slate-700 dark:text-slate-300">
                     {result.immediate_actions.map((act, i) => (
-                      <li key={i} className="flex items-start gap-2 neu-inset p-2.5 rounded-xl border border-emerald-500/10">
+                      <li key={i} className="flex items-start gap-2 bg-emerald-500/5 dark:bg-emerald-500/10 p-2.5 rounded-xl border border-emerald-500/15">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5 flex-shrink-0" />
                         <span>{act}</span>
                       </li>
@@ -818,14 +818,14 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                     <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                     تحلیل عمیق بالینی و استدلال پاتوفیزیولوژی
                   </h5>
-                  <div className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line neu-inset p-4 rounded-xl font-normal">
+                  <div className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line bg-indigo-500/5 dark:bg-indigo-500/10 border border-indigo-500/15 p-4 rounded-xl font-normal">
                     {result.deep_clinical_analysis}
                   </div>
                 </div>
               )}
 
               {/* Disclaimer */}
-              <div className="p-3.5 neu-inset rounded-2xl border border-slate-300/40 dark:border-slate-800/60 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+              <div className="p-3.5 bg-slate-500/5 dark:bg-slate-500/10 rounded-2xl border border-slate-300/40 dark:border-slate-800/60 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
                 {result.disclaimer}
               </div>
             </div>

@@ -143,19 +143,19 @@ export const Dashboard: React.FC = () => {
         <div className="neu-flat p-5 sm:p-6 rounded-3xl transition-colors">
           <h2 className="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 mb-4">تفکیک وضعیت نوبت‌های درمانی</h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-            <div className="p-4 rounded-2xl neu-inset border border-amber-500/20">
+            <div className="p-4 rounded-2xl bg-amber-500/5 dark:bg-amber-500/10 border border-amber-500/20 transition-all hover:bg-amber-500/10">
               <span className="text-xs font-bold text-amber-700 dark:text-amber-400">در انتظار بررسی</span>
               <p className="text-xl sm:text-2xl font-bold text-amber-800 dark:text-amber-300 mt-1">{toPersianDigits(stats.appointments_by_status?.pending || 0)}</p>
             </div>
-            <div className="p-4 rounded-2xl neu-inset border border-sky-500/20">
+            <div className="p-4 rounded-2xl bg-sky-500/5 dark:bg-sky-500/10 border border-sky-500/20 transition-all hover:bg-sky-500/10">
               <span className="text-xs font-bold text-sky-700 dark:text-sky-400">تأیید شده</span>
               <p className="text-xl sm:text-2xl font-bold text-sky-800 dark:text-sky-300 mt-1">{toPersianDigits(stats.appointments_by_status?.confirmed || 0)}</p>
             </div>
-            <div className="p-4 rounded-2xl neu-inset border border-emerald-500/20">
+            <div className="p-4 rounded-2xl bg-emerald-500/5 dark:bg-emerald-500/10 border border-emerald-500/20 transition-all hover:bg-emerald-500/10">
               <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">انجام شده</span>
               <p className="text-xl sm:text-2xl font-bold text-emerald-800 dark:text-emerald-300 mt-1">{toPersianDigits(stats.appointments_by_status?.completed || 0)}</p>
             </div>
-            <div className="p-4 rounded-2xl neu-inset border border-rose-500/20">
+            <div className="p-4 rounded-2xl bg-rose-500/5 dark:bg-rose-500/10 border border-rose-500/20 transition-all hover:bg-rose-500/10">
               <span className="text-xs font-bold text-rose-700 dark:text-rose-400">لغو شده</span>
               <p className="text-xl sm:text-2xl font-bold text-rose-800 dark:text-rose-300 mt-1">{toPersianDigits(stats.appointments_by_status?.cancelled || 0)}</p>
             </div>
@@ -249,7 +249,7 @@ export const Dashboard: React.FC = () => {
             <div className="flex items-center gap-2 mb-4">
               <Clock className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
               <h2 className="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100">نوبت‌های درمانی امروز</h2>
-              <span className="mr-auto text-[11px] font-bold px-2.5 py-1 neu-inset text-emerald-700 dark:text-emerald-400 rounded-xl">
+              <span className="mr-auto text-[11px] font-bold px-2.5 py-1 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 rounded-xl border border-emerald-500/20">
                 {toPersianDigits(stats.today_appointments.length)} نوبت
               </span>
             </div>
@@ -276,7 +276,7 @@ export const Dashboard: React.FC = () => {
             <div className="flex items-center gap-2 mb-4">
               <Calendar className="w-5 h-5 text-sky-600 dark:text-sky-400" />
               <h2 className="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100">نوبت‌های پیش‌رو</h2>
-              <span className="mr-auto text-[11px] font-bold px-2.5 py-1 neu-inset text-sky-700 dark:text-sky-400 rounded-xl">
+              <span className="mr-auto text-[11px] font-bold px-2.5 py-1 bg-sky-500/10 text-sky-700 dark:text-sky-400 rounded-xl border border-sky-500/20">
                 {toPersianDigits(stats.upcoming_appointments.length)} مورد
               </span>
             </div>
@@ -403,8 +403,8 @@ export const Dashboard: React.FC = () => {
         <div className="neu-flat p-5 sm:p-6 rounded-3xl transition-colors">
           <h2 className="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 mb-4">خلاصه وضعیت واکسیناسیون</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="neu-inset p-4 rounded-2xl flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl neu-icon-box text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+            <div className="p-4 rounded-2xl bg-emerald-500/5 dark:bg-emerald-500/10 border border-emerald-500/20 flex items-center gap-3.5 transition-all">
+              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                 <CheckCircle2 className="w-5 h-5" />
               </div>
               <div>
@@ -413,8 +413,8 @@ export const Dashboard: React.FC = () => {
               </div>
             </div>
 
-            <div className="neu-inset p-4 rounded-2xl flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl neu-icon-box text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+            <div className="p-4 rounded-2xl bg-sky-500/5 dark:bg-sky-500/10 border border-sky-500/20 flex items-center gap-3.5 transition-all">
+              <div className="w-10 h-10 rounded-xl bg-sky-500/10 dark:bg-sky-500/20 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
                 <Calendar className="w-5 h-5" />
               </div>
               <div>
@@ -423,8 +423,8 @@ export const Dashboard: React.FC = () => {
               </div>
             </div>
 
-            <div className="neu-inset p-4 rounded-2xl flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl neu-icon-box text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+            <div className="p-4 rounded-2xl bg-rose-500/5 dark:bg-rose-500/10 border border-rose-500/20 flex items-center gap-3.5 transition-all">
+              <div className="w-10 h-10 rounded-xl bg-rose-500/10 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
                 <AlertTriangle className="w-5 h-5" />
               </div>
               <div>

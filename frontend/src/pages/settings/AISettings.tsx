@@ -144,22 +144,22 @@ export const AISettings: React.FC = () => {
           <div>
             <div className="flex items-center gap-2 flex-wrap">
               <h1 className="text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-100">تنظیمات هوش مصنوعی کلینیک</h1>
-              <span className="px-2.5 py-0.5 rounded-xl text-xs font-bold neu-inset text-purple-700 dark:text-purple-300 border border-purple-500/20">
+              <span className="px-2.5 py-0.5 rounded-xl text-xs font-bold bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20">
                 مخصوص مدیر سیستم
               </span>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              مدیریت متمرکز کلیدهای API، مدل‌های زبانی ابری و دسترسی پرسنل به دستیار بالینی (CDSS)
+              مدیریت متمرکز کلیدهای سرویس، مدل‌های زبانی ابری و دسترسی پرسنل به دستیار بالینی
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-2 self-start sm:self-auto">
           <div
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2 neu-inset border ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2 border ${
               settings?.is_enabled && settings?.has_api_key
-                ? 'text-emerald-700 dark:text-emerald-400 border-emerald-500/20'
-                : 'text-amber-700 dark:text-amber-400 border-amber-500/20'
+                ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20'
+                : 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20'
             }`}
           >
             <span
@@ -239,14 +239,14 @@ export const AISettings: React.FC = () => {
 
         {/* Feedback alerts */}
         {saveSuccess && (
-          <div className="p-4 rounded-2xl neu-inset border border-emerald-500/20 text-emerald-800 dark:text-emerald-300 text-xs font-semibold flex items-center gap-2">
+          <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-800 dark:text-emerald-300 text-xs font-semibold flex items-center gap-2">
             <CheckCircle className="w-5 h-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
             <span>{saveSuccess}</span>
           </div>
         )}
 
         {saveError && (
-          <div className="p-4 rounded-2xl neu-inset border border-rose-500/20 text-rose-800 dark:text-rose-300 text-xs font-semibold flex items-center gap-2">
+          <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-800 dark:text-rose-300 text-xs font-semibold flex items-center gap-2">
             <AlertCircle className="w-5 h-5 shrink-0 text-rose-600 dark:text-rose-400" />
             <span>{saveError}</span>
           </div>
@@ -348,7 +348,7 @@ export const AISettings: React.FC = () => {
         </div>
 
         {/* Enable / Disable Toggle */}
-        <div className="flex items-center justify-between p-4 rounded-2xl neu-inset">
+        <div className="flex items-center justify-between p-4 rounded-2xl bg-slate-500/5 dark:bg-slate-500/10 border border-slate-500/15">
           <div>
             <span className="text-xs font-bold text-slate-800 dark:text-slate-200 block">
               فعال‌سازی هوش مصنوعی ابری برای پزشکان کلینیک
@@ -372,10 +372,10 @@ export const AISettings: React.FC = () => {
         {/* Live Test Feedback */}
         {testResult && (
           <div
-            className={`p-4 rounded-2xl neu-inset border text-xs flex items-center justify-between gap-3 ${
+            className={`p-4 rounded-2xl border text-xs flex items-center justify-between gap-3 ${
               testResult.success
-                ? 'border-emerald-500/20 text-emerald-800 dark:text-emerald-300'
-                : 'border-rose-500/20 text-rose-800 dark:text-rose-300'
+                ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-800 dark:text-emerald-300'
+                : 'bg-rose-500/10 border-rose-500/20 text-rose-800 dark:text-rose-300'
             }`}
           >
             <div className="flex items-center gap-2">
@@ -387,7 +387,7 @@ export const AISettings: React.FC = () => {
               <span className="font-semibold">{testResult.message}</span>
             </div>
             {testResult.latency_ms !== undefined && (
-              <span className="px-2.5 py-1 rounded-xl neu-inset font-mono text-[11px] shrink-0">
+              <span className="px-2.5 py-1 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/50 dark:border-slate-700/50 font-mono text-[11px] shrink-0">
                 پینگ: {testResult.latency_ms}ms
               </span>
             )}
@@ -439,24 +439,24 @@ export const AISettings: React.FC = () => {
       <div className="p-5 sm:p-6 rounded-3xl neu-flat text-xs space-y-4">
         <h3 className="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2 text-sm">
           <HelpCircle className="w-4 h-4 text-indigo-500" />
-          راهنمای دریافت کلید API برای مدیریت کلینیک
+          راهنمای دریافت کلید برای مدیریت کلینیک
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-slate-600 dark:text-slate-300 leading-relaxed">
-          <div className="neu-inset p-4 rounded-2xl">
+          <div className="bg-slate-500/5 dark:bg-slate-500/10 border border-slate-500/15 p-4 rounded-2xl">
             <h4 className="font-bold text-slate-800 dark:text-slate-200 mb-1 flex items-center gap-1.5">
-              <span>Google Gemini (رایگان و پرسرعت)</span>
+              <span>Google Gemini</span>
             </h4>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              با مراجعه به پرتال <b>Google AI Studio</b> به آدرس <span className="font-mono text-indigo-600 dark:text-indigo-400">aistudio.google.com</span> وارد شده و در بخش «Get API key» کلید اختصاصی بسازید. سهمیه رایگان گوگل معمولاً پاسخگوی تمام مراجعات روزانه کلینیک خواهد بود.
+              با مراجعه به پرتال توسعه‌دهندگان گوگل، یک کلید اختصاصی بسازید. سهمیه پایه به خوبی پاسخگوی مراجعات روزانه کلینیک خواهد بود.
             </p>
           </div>
 
-          <div className="neu-inset p-4 rounded-2xl">
+          <div className="bg-slate-500/5 dark:bg-slate-500/10 border border-slate-500/15 p-4 rounded-2xl">
             <h4 className="font-bold text-slate-800 dark:text-slate-200 mb-1 flex items-center gap-1.5">
-              <span>DeepSeek یا ارائه‌دهندگان ارزان‌قیمت</span>
+              <span>سایر ارائه‌دهندگان سازگار</span>
             </h4>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              در صورت تمایل به استفاده از DeepSeek، به پنل توسعه‌دهندگان آن به نشانی <span className="font-mono text-indigo-600 dark:text-indigo-400">platform.deepseek.com</span> مراجعه نموده و کلید API بسازید. آدرس پایه را روی <span className="font-mono">https://api.deepseek.com/v1</span> قرار دهید.
+              می‌توانید از هر سرویس سازگار دیگری نیز استفاده کنید و آدرس پایه و کلید مربوطه را در بخش بالا ثبت نمایید.
             </p>
           </div>
         </div>

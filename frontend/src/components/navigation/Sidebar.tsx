@@ -52,7 +52,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
   };
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-[#edf2f7] dark:bg-[#0f172a] transition-colors duration-200 p-3.5">
+    <div className="flex flex-col h-full bg-[#f0f4f8] dark:bg-[#0f172a] transition-colors duration-200 p-3.5">
       {/* Clinic Logo & Mobile Close Button */}
       <div className="neu-flat rounded-2xl p-3.5 mb-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -96,7 +96,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
 
         <NavLink to="/medical-records" className={navLinkClass} onClick={handleLinkClick}>
           <FileText className="w-4 h-4 shrink-0" />
-          <span>پرونده‌های بالینی (EMR)</span>
+          <span>پرونده‌های الکترونیک بالینی</span>
         </NavLink>
 
         <NavLink to="/vaccinations" className={navLinkClass} onClick={handleLinkClick}>

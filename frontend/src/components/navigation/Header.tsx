@@ -53,7 +53,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleMobileMenu, onOpenComman
   const todayShamsi = getTodayShamsiString();
 
   return (
-    <header className="h-16 bg-[#edf2f7]/90 dark:bg-[#0f172a]/90 backdrop-blur-md px-3 sm:px-6 lg:px-8 flex items-center justify-between sticky top-0 z-30 gap-2 sm:gap-4 transition-colors duration-200 border-b border-white/60 dark:border-white/5">
+    <header className="h-16 bg-[#f0f4f8]/90 dark:bg-[#0f172a]/90 backdrop-blur-md px-3 sm:px-6 lg:px-8 flex items-center justify-between sticky top-0 z-30 gap-2 sm:gap-4 transition-colors duration-200 border-b border-white/60 dark:border-white/5">
       {/* Left side: Hamburger button (mobile) + Search bar */}
       <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
         {onToggleMobileMenu && (
@@ -204,7 +204,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleMobileMenu, onOpenComman
         >
           <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 animate-pulse shrink-0" />
           <span className="hidden sm:inline">دستیار بالینی</span>
-          <span className="sm:hidden text-[11px]">CDSS</span>
+          <span className="sm:hidden text-[11px]">هوشمند</span>
         </button>
 
         <div className="hidden md:flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 neu-flat-sm px-3 py-1.5 rounded-xl">

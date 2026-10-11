@@ -66,7 +66,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const quickActions = [
     {
       id: 'ai-cdss',
-      title: 'دستیار هوشمند بالینی و تریاژ (CDSS)',
+      title: 'دستیار هوشمند بالینی و تریاژ',
       desc: 'تحلیل علائم و استخراج تشخیص‌های افتراقی',
       icon: Sparkles,
       iconColor: 'text-indigo-600 bg-indigo-50',
@@ -110,7 +110,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     },
     {
       id: 'action-emr',
-      title: 'ثبت پرونده پزشکی بالینی (EMR)',
+      title: 'ثبت پرونده پزشکی بالینی',
       desc: 'ثبت معاینات، تشخیص و علائم حیاتی',
       icon: FileText,
       iconColor: 'text-teal-600 bg-teal-50',

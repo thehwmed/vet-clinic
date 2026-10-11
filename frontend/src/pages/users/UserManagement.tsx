@@ -81,9 +81,9 @@ export const UserManagement: React.FC = () => {
           className="neu-input px-3.5 py-2.5 rounded-xl text-xs sm:text-sm text-right text-slate-800 dark:text-slate-100 cursor-pointer"
         >
           <option value="">همه نقش‌های کاربری</option>
-          <option value="admin">مدیر سیستم (Admin)</option>
-          <option value="veterinarian">دامپزشک (Veterinarian)</option>
-          <option value="pet_owner">صاحب حیوان (Pet Owner)</option>
+          <option value="admin">مدیر سیستم</option>
+          <option value="veterinarian">متخصص دامپزشکی</option>
+          <option value="pet_owner">سرپرست حیوان خانگی</option>
         </select>
       </div>
 
@@ -113,12 +113,12 @@ export const UserManagement: React.FC = () => {
                     <td className="py-4 px-6 font-medium text-slate-700 dark:text-slate-200 dir-ltr text-right">{u.email}</td>
                     <td className="py-4 px-6">
                       <span
-                        className={`px-2.5 py-1 text-xs font-bold rounded-xl neu-inset border ${
+                        className={`px-2.5 py-1 text-xs font-bold rounded-xl border ${
                           u.role === 'admin'
-                            ? 'text-purple-700 dark:text-purple-300 border-purple-500/20'
+                            ? 'bg-purple-500/10 text-purple-700 dark:text-purple-300 border-purple-500/20'
                             : u.role === 'veterinarian'
-                            ? 'text-emerald-700 dark:text-emerald-300 border-emerald-500/20'
-                            : 'text-blue-700 dark:text-blue-300 border-blue-500/20'
+                            ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20'
+                            : 'bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/20'
                         }`}
                       >
                         {getRoleName(u.role)}
@@ -126,11 +126,11 @@ export const UserManagement: React.FC = () => {
                     </td>
                     <td className="py-4 px-6">
                       {u.is_active ? (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-xl neu-inset text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
                           فعال
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-xl neu-inset text-rose-700 dark:text-rose-300 border border-rose-500/20">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-xl bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-500/20">
                           غیرفعال
                         </span>
                       )}

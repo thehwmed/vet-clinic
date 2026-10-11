@@ -114,10 +114,10 @@ export const PetTimelineModal: React.FC<PetTimelineModalProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">
-                تایم‌لاین تاریخچه سلامت و بالینی
+                خط زمانی تاریخچه سلامت و بالینی
               </h2>
-              <span className="neu-inset px-2.5 py-1 rounded-xl text-xs font-bold text-emerald-700 dark:text-emerald-400">
-                {pet.name} ({pet.species})
+              <span className="px-2.5 py-1 rounded-xl text-xs font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                {pet.name} - {pet.species}
               </span>
             </div>
             <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">
@@ -140,7 +140,7 @@ export const PetTimelineModal: React.FC<PetTimelineModalProps> = ({
               <span className="text-xs text-slate-400 dark:text-slate-500">در حال تدوین خط زمانی سلامت...</span>
             </div>
           ) : events.length === 0 ? (
-            <div className="text-center py-12 neu-inset rounded-2xl p-6">
+            <div className="text-center py-12 bg-slate-500/5 dark:bg-slate-500/10 border border-slate-500/15 rounded-2xl p-6">
               <Clock className="w-10 h-10 text-slate-300 dark:text-slate-600 mx-auto mb-2" />
               <p className="text-sm font-bold text-slate-700 dark:text-slate-200">هیچ سابقه‌ای برای این حیوان یافت نشد</p>
               <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">پس از ثبت ویزیت یا واکسن، سوابق در این تایم‌لاین لیست خواهند شد.</p>

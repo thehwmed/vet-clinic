@@ -93,7 +93,7 @@ export const PetPassportModal: React.FC<PetPassportModalProps> = ({
           </div>
 
           {/* Pet Profile Details */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 my-5 p-4 neu-inset rounded-2xl text-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 my-5 p-4 bg-emerald-500/5 dark:bg-emerald-500/10 border border-emerald-500/15 rounded-2xl text-xs">
             <div>
               <span className="text-[11px] text-slate-400 dark:text-slate-500 block mb-0.5">نام حیوان:</span>
               <span className="font-bold text-slate-800 dark:text-slate-100 text-sm">{pet.name}</span>
@@ -136,9 +136,9 @@ export const PetPassportModal: React.FC<PetPassportModalProps> = ({
             </div>
 
             {loading ? (
-              <p className="text-xs text-slate-400 dark:text-slate-500 py-4 text-center neu-inset rounded-xl">در حال استعلام واکسن‌ها...</p>
+              <p className="text-xs text-slate-400 dark:text-slate-500 py-4 text-center bg-slate-500/5 rounded-xl border border-slate-500/10">در حال استعلام واکسن‌ها...</p>
             ) : vaccines.length === 0 ? (
-              <p className="text-xs text-slate-400 dark:text-slate-500 p-3.5 neu-inset rounded-xl text-center">
+              <p className="text-xs text-slate-400 dark:text-slate-500 p-3.5 bg-slate-500/5 rounded-xl border border-slate-500/10 text-center">
                 هنوز واکسیناسیونی برای این حیوان در سامانه ثبت نشده است.
               </p>
             ) : (
@@ -156,11 +156,11 @@ export const PetPassportModal: React.FC<PetPassportModalProps> = ({
                     </div>
                     <div>
                       {v.status === 'overdue' ? (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full neu-inset text-rose-700 dark:text-rose-400 border border-rose-500/20">
+                        <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-500/20">
                           سررسید گذشته
                         </span>
                       ) : (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full neu-inset text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                        <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
                           معتبر
                         </span>
                       )}

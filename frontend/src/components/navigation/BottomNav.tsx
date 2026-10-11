@@ -19,12 +19,12 @@ export const BottomNav: React.FC<BottomNavProps> = ({ onOpenMenu }) => {
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     `flex flex-col items-center justify-center py-1.5 px-3 rounded-2xl transition-all duration-200 ${
       isActive
-        ? 'neu-pressed text-emerald-600 dark:text-emerald-400 font-bold'
+        ? 'neu-flat-sm text-emerald-600 dark:text-emerald-400 font-bold border border-emerald-500/20'
         : 'text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-medium'
     }`;
 
   return (
-    <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-[#edf2f7]/95 dark:bg-[#0f172a]/95 backdrop-blur-md px-3 py-2 flex items-center justify-around border-t border-white/60 dark:border-white/5 safe-bottom transition-colors duration-200">
+    <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-[#f0f4f8]/95 dark:bg-[#0f172a]/95 backdrop-blur-md px-3 py-2 flex items-center justify-around border-t border-white/60 dark:border-white/5 safe-bottom transition-colors duration-200">
       <NavLink to="/dashboard" className={navLinkClass}>
         <LayoutDashboard className="w-4 h-4" />
         <span className="text-[10px] mt-0.5">داشبورد</span>
