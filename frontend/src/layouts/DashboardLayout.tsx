@@ -23,14 +23,14 @@ export const DashboardLayout: React.FC = () => {
   }, []);
 
   return (
-    <div className="flex min-h-screen bg-[#f0f4f8] dark:bg-[#0b1120] text-slate-800 dark:text-slate-100 transition-colors duration-200">
+    <div className="flex min-h-screen bg-[#f5f7fa] dark:bg-[#0b1120] text-slate-800 dark:text-slate-100 transition-colors duration-200">
       <Sidebar isOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
       <div className="flex-1 flex flex-col min-w-0">
         <Header
           onToggleMobileMenu={() => setMobileMenuOpen((prev) => !prev)}
           onOpenCommandPalette={() => setCommandPaletteOpen(true)}
         />
-        <main className="flex-1 p-3.5 sm:p-5 lg:p-8 pb-24 lg:pb-8 overflow-y-auto max-w-7xl mx-auto w-full">
+        <main className="flex-1 p-3.5 sm:p-5 lg:p-8 pb-28 lg:pb-8 overflow-y-auto max-w-7xl mx-auto w-full">
           <Outlet />
         </main>
       </div>
