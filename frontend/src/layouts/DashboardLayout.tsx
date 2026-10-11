@@ -29,6 +29,7 @@ export const DashboardLayout: React.FC = () => {
         <Header
           onToggleMobileMenu={() => setMobileMenuOpen((prev) => !prev)}
           onOpenCommandPalette={() => setCommandPaletteOpen(true)}
+          onOpenAIModal={() => setAiModalOpen(true)}
         />
         <main className="flex-1 p-3.5 sm:p-5 lg:p-8 pb-28 lg:pb-8 overflow-y-auto max-w-7xl mx-auto w-full">
           <Outlet />

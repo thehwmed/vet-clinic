@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import {
   Sparkles,
@@ -243,9 +244,14 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
   const currentSpeciesSuggestions = commonSymptoms?.by_species[species] || [];
   const generalSuggestions = commonSymptoms?.general || [];
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/60 backdrop-blur-xs overflow-y-auto animate-in fade-in">
-      <div className="relative w-full max-w-4xl neu-flat rounded-3xl border border-white/80 dark:border-white/5 flex flex-col max-h-[92vh] overflow-hidden text-right transition-colors">
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-5 bg-slate-900/60 backdrop-blur-sm overflow-y-auto animate-in fade-in"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="relative w-full max-w-4xl neu-flat rounded-3xl border border-white/80 dark:border-white/5 flex flex-col max-h-[92vh] overflow-hidden text-right transition-colors shadow-2xl">
         
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200/60 dark:border-slate-800/80">
@@ -903,6 +909,7 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };

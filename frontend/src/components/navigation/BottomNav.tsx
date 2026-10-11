@@ -17,17 +17,17 @@ export const BottomNav: React.FC<BottomNavProps> = ({ onOpenMenu }) => {
   const { role } = useAuth();
 
   const getNavLinkClass = (isActive: boolean) =>
-    `relative flex-1 flex flex-col items-center justify-center py-2 px-1 rounded-xl sm:rounded-2xl transition-all duration-200 select-none active:scale-95 ${
+    `relative flex-1 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl transition-all duration-200 select-none active:scale-95 ${
       isActive
-        ? 'bg-emerald-600/[0.08] dark:bg-emerald-400/[0.12] text-emerald-800 dark:text-emerald-300 font-semibold border border-emerald-600/15 dark:border-emerald-400/20 shadow-[0_2px_8px_-2px_rgba(5,150,105,0.12)]'
-        : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 font-medium hover:bg-slate-100/50 dark:hover:bg-slate-800/40'
+        ? 'bg-white/95 dark:bg-emerald-400/[0.14] text-slate-800 dark:text-emerald-300 font-bold border border-white dark:border-emerald-400/20 shadow-xs'
+        : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 font-medium hover:bg-slate-300/30 dark:hover:bg-slate-800/40'
     }`;
 
   return (
-    <aside className="lg:hidden fixed bottom-3 inset-x-3 sm:bottom-4 sm:inset-x-6 max-w-md mx-auto z-40 pointer-events-none">
+    <aside className="lg:hidden fixed bottom-2.5 inset-x-3 sm:bottom-3 max-w-sm mx-auto z-40 pointer-events-none">
       <nav
         aria-label="ناوبری اصلی همراه"
-        className="pointer-events-auto bg-white/80 dark:bg-slate-900/85 backdrop-blur-2xl rounded-2xl sm:rounded-3xl p-1.5 flex items-center justify-between border border-white/90 dark:border-white/10 shadow-[0_12px_32px_-4px_rgba(15,23,42,0.08),0_4px_12px_-2px_rgba(15,23,42,0.03)] dark:shadow-[0_12px_36px_-4px_rgba(0,0,0,0.5)] ring-1 ring-slate-900/[0.03] dark:ring-white/[0.05] transition-all duration-200"
+        className="pointer-events-auto bg-[#e6ebf2]/90 dark:bg-slate-900/85 backdrop-blur-xl rounded-2xl p-1 flex items-center justify-between border border-slate-300/60 dark:border-white/10 shadow-[0_8px_24px_-4px_rgba(15,23,42,0.08)] ring-1 ring-slate-900/[0.03] dark:ring-white/[0.05] transition-all duration-200"
       >
         <NavLink
           to="/dashboard"
@@ -35,10 +35,10 @@ export const BottomNav: React.FC<BottomNavProps> = ({ onOpenMenu }) => {
         >
           {({ isActive }) => (
             <>
-              <LayoutDashboard className={`w-4 h-4 transition-transform duration-200 ${isActive ? 'scale-110' : ''}`} />
-              <span className="text-[10px] sm:text-[11px] mt-1 leading-none">داشبورد</span>
+              <LayoutDashboard className={`w-3.5 h-3.5 transition-transform duration-200 ${isActive ? 'scale-110 text-emerald-700 dark:text-emerald-300' : ''}`} />
+              <span className="text-[10px] mt-0.5 leading-none">داشبورد</span>
               {isActive && (
-                <span className="w-1 h-1 rounded-full bg-emerald-700 dark:bg-emerald-400 mt-1 shadow-sm" />
+                <span className="w-1 h-1 rounded-full bg-emerald-600 dark:bg-emerald-400 mt-0.5 shadow-xs" />
               )}
             </>
           )}
@@ -50,10 +50,10 @@ export const BottomNav: React.FC<BottomNavProps> = ({ onOpenMenu }) => {
         >
           {({ isActive }) => (
             <>
-              <PawPrint className={`w-4 h-4 transition-transform duration-200 ${isActive ? 'scale-110' : ''}`} />
-              <span className="text-[10px] sm:text-[11px] mt-1 leading-none">{role === 'pet_owner' ? 'حیوانات' : 'بیماران'}</span>
+              <PawPrint className={`w-3.5 h-3.5 transition-transform duration-200 ${isActive ? 'scale-110 text-emerald-700 dark:text-emerald-300' : ''}`} />
+              <span className="text-[10px] mt-0.5 leading-none">{role === 'pet_owner' ? 'حیوانات' : 'بیماران'}</span>
               {isActive && (
-                <span className="w-1 h-1 rounded-full bg-emerald-700 dark:bg-emerald-400 mt-1 shadow-sm" />
+                <span className="w-1 h-1 rounded-full bg-emerald-600 dark:bg-emerald-400 mt-0.5 shadow-xs" />
               )}
             </>
           )}
@@ -65,10 +65,10 @@ export const BottomNav: React.FC<BottomNavProps> = ({ onOpenMenu }) => {
         >
           {({ isActive }) => (
             <>
-              <CalendarDays className={`w-4 h-4 transition-transform duration-200 ${isActive ? 'scale-110' : ''}`} />
-              <span className="text-[10px] sm:text-[11px] mt-1 leading-none">نوبت‌ها</span>
+              <CalendarDays className={`w-3.5 h-3.5 transition-transform duration-200 ${isActive ? 'scale-110 text-emerald-700 dark:text-emerald-300' : ''}`} />
+              <span className="text-[10px] mt-0.5 leading-none">نوبت‌ها</span>
               {isActive && (
-                <span className="w-1 h-1 rounded-full bg-emerald-700 dark:bg-emerald-400 mt-1 shadow-sm" />
+                <span className="w-1 h-1 rounded-full bg-emerald-600 dark:bg-emerald-400 mt-0.5 shadow-xs" />
               )}
             </>
           )}
@@ -80,10 +80,10 @@ export const BottomNav: React.FC<BottomNavProps> = ({ onOpenMenu }) => {
         >
           {({ isActive }) => (
             <>
-              <FileText className={`w-4 h-4 transition-transform duration-200 ${isActive ? 'scale-110' : ''}`} />
-              <span className="text-[10px] sm:text-[11px] mt-1 leading-none">پرونده‌ها</span>
+              <FileText className={`w-3.5 h-3.5 transition-transform duration-200 ${isActive ? 'scale-110 text-emerald-700 dark:text-emerald-300' : ''}`} />
+              <span className="text-[10px] mt-0.5 leading-none">پرونده‌ها</span>
               {isActive && (
-                <span className="w-1 h-1 rounded-full bg-emerald-700 dark:bg-emerald-400 mt-1 shadow-sm" />
+                <span className="w-1 h-1 rounded-full bg-emerald-600 dark:bg-emerald-400 mt-0.5 shadow-xs" />
               )}
             </>
           )}
@@ -92,11 +92,11 @@ export const BottomNav: React.FC<BottomNavProps> = ({ onOpenMenu }) => {
         <button
           type="button"
           onClick={onOpenMenu}
-          className="relative flex-1 flex flex-col items-center justify-center py-2 px-1 rounded-xl sm:rounded-2xl text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 font-medium hover:bg-slate-100/50 dark:hover:bg-slate-800/40 transition-all duration-200 select-none active:scale-95 cursor-pointer"
+          className="relative flex-1 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 font-medium hover:bg-slate-300/30 dark:hover:bg-slate-800/40 transition-all duration-200 select-none active:scale-95 cursor-pointer"
           aria-label="سایر بخش‌های منو"
         >
-          <Menu className="w-4 h-4" />
-          <span className="text-[10px] sm:text-[11px] mt-1 leading-none">بیشتر</span>
+          <Menu className="w-3.5 h-3.5" />
+          <span className="text-[10px] mt-0.5 leading-none">بیشتر</span>
         </button>
       </nav>
     </aside>

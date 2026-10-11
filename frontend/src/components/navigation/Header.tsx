@@ -9,9 +9,14 @@ import { useTheme } from '../../context/ThemeContext';
 interface HeaderProps {
   onToggleMobileMenu?: () => void;
   onOpenCommandPalette?: () => void;
+  onOpenAIModal?: () => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onToggleMobileMenu, onOpenCommandPalette }) => {
+export const Header: React.FC<HeaderProps> = ({
+  onToggleMobileMenu,
+  onOpenCommandPalette,
+  onOpenAIModal,
+}) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [searchResults, setSearchResults] = useState<{ pets: any[]; owners: any[]; veterinarians: any[] } | null>(null);
   const [isSearching, setIsSearching] = useState(false);
@@ -198,7 +203,14 @@ export const Header: React.FC<HeaderProps> = ({ onToggleMobileMenu, onOpenComman
         </button>
 
         <button
-          onClick={() => setIsAIModalOpen(true)}
+          type="button"
+          onClick={() => {
+            if (onOpenAIModal) {
+              onOpenAIModal();
+            } else {
+              setIsAIModalOpen(true);
+            }
+          }}
           className="neu-btn px-2.5 sm:px-3.5 py-1.5 rounded-xl text-indigo-600 dark:text-indigo-400 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
           title="دستیار هوشمند بالینی و تریاژ"
         >
@@ -214,10 +226,12 @@ export const Header: React.FC<HeaderProps> = ({ onToggleMobileMenu, onOpenComman
         </div>
       </div>
 
-      <AIAssistantModal
-        isOpen={isAIModalOpen}
-        onClose={() => setIsAIModalOpen(false)}
-      />
+      {!onOpenAIModal && (
+        <AIAssistantModal
+          isOpen={isAIModalOpen}
+          onClose={() => setIsAIModalOpen(false)}
+        />
+      )}
     </header>
   );
 };
