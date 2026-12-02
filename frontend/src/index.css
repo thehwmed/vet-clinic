@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --color-bg: #f1efe9;
+    --color-bg: #f8f7f4;
     --color-surface: #ffffff;
     --color-text: #1e293b;
     --color-text-muted: #475569;
@@ -28,7 +28,7 @@
 
   body {
     font-family: 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    @apply bg-[#f1efe9] text-slate-800 antialiased selection:bg-emerald-500 selection:text-white transition-colors duration-200;
+    @apply bg-[#f8f7f4] text-slate-800 antialiased selection:bg-emerald-500 selection:text-white transition-colors duration-200;
   }
 
   .dark body {
@@ -88,10 +88,10 @@
 /* 2. Inset & Pressed Surfaces (Subtle recessed wells for inputs/toggles) */
 .neu-pressed,
 .neu-inset {
-  background: #f3f1ec;
+  background: #f6f5f2;
   box-shadow: 
-    inset 2px 2px 4px rgba(168, 162, 158, 0.18), 
-    inset -2px -2px 4px rgba(255, 255, 255, 0.85);
+    inset 2px 2px 4px rgba(168, 162, 158, 0.16), 
+    inset -2px -2px 4px rgba(255, 255, 255, 0.9);
   border: 1px solid rgba(214, 211, 209, 0.45);
 }
 .dark .neu-pressed,
@@ -177,11 +177,11 @@
 
 /* 5. Neumorphic Input Field */
 .neu-input {
-  background: #eae7e0;
+  background: #f5f4f0;
   box-shadow: 
-    inset 2px 2px 4px rgba(168, 162, 158, 0.24), 
-    inset -2px -2px 4px rgba(255, 255, 255, 0.78);
-  border: 1px solid rgba(168, 162, 158, 0.18);
+    inset 2px 2px 4px rgba(168, 162, 158, 0.20), 
+    inset -2px -2px 4px rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(214, 211, 209, 0.5);
   transition: all 0.2s ease;
 }
 .neu-input:focus {
