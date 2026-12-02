@@ -62,8 +62,8 @@ export const Dashboard: React.FC = () => {
         <div className="h-8 w-44 bg-slate-200/80 dark:bg-slate-800 rounded-xl animate-pulse" />
         <StatBoxSkeleton count={5} />
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs h-64 animate-pulse" />
-          <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs h-64 animate-pulse" />
+          <div className="bg-white dark:bg-[#0c1e24] p-6 rounded-2xl border border-slate-200/80 dark:border-teal-400/10 shadow-xs h-64 animate-pulse" />
+          <div className="bg-white dark:bg-[#0c1e24] p-6 rounded-2xl border border-slate-200/80 dark:border-teal-400/10 shadow-xs h-64 animate-pulse" />
         </div>
       </div>
     );

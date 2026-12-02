@@ -52,7 +52,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
   };
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-white dark:bg-[#0f172a] lg:border-l lg:border-emerald-950/[0.06] dark:lg:border-white/5 transition-colors duration-200 p-3.5">
+    <div className="flex flex-col h-full bg-white dark:bg-[#08181d] lg:border-l lg:border-emerald-950/[0.06] dark:lg:border-teal-400/10 transition-colors duration-200 p-3.5">
       {/* Clinic Logo & Mobile Close Button */}
       <div className="neu-flat rounded-2xl p-3.5 mb-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -173,7 +173,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
   return (
     <>
       {/* 1. Desktop Fixed Sidebar (visible only on lg and up) */}
-      <aside className="hidden lg:flex w-64 bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 flex-col h-screen sticky top-0 select-none shrink-0 z-20 transition-colors duration-200">
+      <aside className="hidden lg:flex w-64 bg-white dark:bg-[#08181d] border-l border-slate-200 dark:border-teal-400/10 flex-col h-screen sticky top-0 select-none shrink-0 z-20 transition-colors duration-200">
         {sidebarContent}
       </aside>
 
@@ -188,7 +188,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
 
       {/* 3. Mobile Slide-Over Drawer */}
       <aside
-        className={`fixed inset-y-0 right-0 z-50 w-72 max-w-[85vw] bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 flex flex-col h-full shadow-2xl select-none transform transition-transform duration-250 ease-out lg:hidden ${
+        className={`fixed inset-y-0 right-0 z-50 w-72 max-w-[85vw] bg-white dark:bg-[#08181d] border-l border-slate-200 dark:border-teal-400/10 flex flex-col h-full shadow-2xl select-none transform transition-transform duration-250 ease-out lg:hidden ${
           isOpen ? 'translate-x-0' : 'translate-x-full pointer-events-none'
         }`}
       >

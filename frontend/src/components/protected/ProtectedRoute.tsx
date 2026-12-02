@@ -14,7 +14,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children, allowe
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-[#0b1120] transition-colors">
+      <div className="min-h-screen flex items-center justify-center bg-[#f4f9f6] dark:bg-[#061317] transition-colors">
         <div className="flex flex-col items-center gap-3">
           <div className="w-8 h-8 border-3 border-emerald-600 border-t-transparent rounded-full animate-spin" />
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400">در حال بارگذاری اطلاعات سامانه کلینیک...</p>

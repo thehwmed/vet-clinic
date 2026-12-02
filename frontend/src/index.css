@@ -14,9 +14,9 @@
 
   html.dark {
     color-scheme: dark;
-    background-color: #0b1120;
-    --color-bg: #0b1120;
-    --color-surface: #111a2e;
+    background-color: #061317;
+    --color-bg: #061317;
+    --color-surface: #0c1e24;
     --color-text: #f1f5f9;
     --color-text-muted: #94a3b8;
     --color-primary: #10b981;
@@ -32,7 +32,7 @@
   }
 
   .dark body {
-    @apply bg-[#0b1120] text-slate-100;
+    @apply bg-[#061317] text-slate-100;
   }
 
   /* Accessible keyboard focus indicator */
@@ -60,12 +60,12 @@
   border: 1px solid rgba(231, 229, 228, 0.8);
 }
 .dark .neu-flat {
-  background: #111a2e;
+  background: #0c1e24;
   box-shadow: 
-    0 1px 3px 0 rgba(0, 0, 0, 0.4),
-    6px 6px 18px -2px rgba(0, 0, 0, 0.55), 
-    -3px -3px 12px 0 rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+    0 2px 6px 0 rgba(0, 0, 0, 0.45),
+    6px 6px 18px -2px rgba(2, 10, 12, 0.65), 
+    -3px -3px 12px 0 rgba(45, 212, 191, 0.04);
+  border: 1px solid rgba(45, 212, 191, 0.10);
 }
 
 .neu-flat-sm {
@@ -77,12 +77,12 @@
   border: 1px solid rgba(231, 229, 228, 0.8);
 }
 .dark .neu-flat-sm {
-  background: #111a2e;
+  background: #0c1e24;
   box-shadow: 
-    0 1px 2px 0 rgba(0, 0, 0, 0.35),
-    3px 3px 10px -1px rgba(0, 0, 0, 0.5), 
-    -2px -2px 8px 0 rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+    0 1px 3px 0 rgba(0, 0, 0, 0.4),
+    3px 3px 10px -1px rgba(2, 10, 12, 0.6), 
+    -2px -2px 8px 0 rgba(45, 212, 191, 0.03);
+  border: 1px solid rgba(45, 212, 191, 0.08);
 }
 
 /* 2. Inset & Pressed Surfaces (Subtle recessed wells for inputs/toggles) */
@@ -96,11 +96,11 @@
 }
 .dark .neu-pressed,
 .dark .neu-inset {
-  background: #0b1220;
+  background: #051014;
   box-shadow: 
-    inset 2px 2px 5px rgba(0, 0, 0, 0.55), 
-    inset -1px -1px 4px rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.04);
+    inset 2px 2px 5px rgba(0, 0, 0, 0.65), 
+    inset -1px -1px 4px rgba(45, 212, 191, 0.03);
+  border: 1px solid rgba(45, 212, 191, 0.08);
 }
 
 /* 3. Tactile Buttons */
@@ -125,11 +125,11 @@
   transform: translateY(0);
 }
 .dark .neu-btn {
-  background: #121c30;
+  background: #10262e;
   box-shadow: 
-    3px 3px 8px -1px rgba(0, 0, 0, 0.55), 
-    -2px -2px 6px 0 rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+    3px 3px 8px -1px rgba(2, 10, 12, 0.6), 
+    -2px -2px 6px 0 rgba(45, 212, 191, 0.04);
+  border: 1px solid rgba(45, 212, 191, 0.12);
 }
 .dark .neu-btn:hover {
   box-shadow: 
@@ -192,17 +192,17 @@
     inset 1px 1px 3px rgba(5, 150, 105, 0.08);
 }
 .dark .neu-input {
-  background: #0c1322;
+  background: #051014;
   box-shadow: 
-    inset 2px 2px 4px rgba(0, 0, 0, 0.65), 
-    inset -1px -1px 3px rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+    inset 2px 2px 4px rgba(0, 0, 0, 0.7), 
+    inset -1px -1px 3px rgba(45, 212, 191, 0.03);
+  border: 1px solid rgba(45, 212, 191, 0.10);
 }
 .dark .neu-input:focus {
   border-color: #10b981;
-  background: #0f172a;
+  background: #0a1b21;
   box-shadow: 
-    0 0 0 3px rgba(16, 185, 129, 0.15),
+    0 0 0 3px rgba(16, 185, 129, 0.18),
     inset 1px 1px 3px rgba(0, 0, 0, 0.4);
 }
 
@@ -215,11 +215,11 @@
   border: 1px solid rgba(231, 229, 228, 0.85);
 }
 .dark .neu-icon-box {
-  background: #121c30;
+  background: #10262e;
   box-shadow: 
-    2px 2px 6px -1px rgba(0, 0, 0, 0.55), 
-    -1px -1px 4px 0 rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+    2px 2px 6px -1px rgba(2, 10, 12, 0.6), 
+    -1px -1px 4px 0 rgba(45, 212, 191, 0.04);
+  border: 1px solid rgba(45, 212, 191, 0.12);
 }
 
 /* 7. Modern Frosted Glass Dock */
@@ -233,10 +233,10 @@
     0 4px 12px -2px rgba(15, 23, 42, 0.02);
 }
 .dark .glass-dock {
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(8, 24, 29, 0.88);
+  border: 1px solid rgba(45, 212, 191, 0.12);
   box-shadow: 
-    0 12px 36px -4px rgba(0, 0, 0, 0.55);
+    0 12px 36px -4px rgba(0, 0, 0, 0.6);
 }
 
 /* Custom modern scrollbar (Light) */
@@ -257,14 +257,14 @@
 
 /* Custom modern scrollbar (Dark) */
 .dark ::-webkit-scrollbar-track {
-  background: #0b1120;
+  background: #061317;
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #13313a;
   border-radius: 9999px;
 }
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #1d4652;
 }
 
 /* Respect user motion preferences */
