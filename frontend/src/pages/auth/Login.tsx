@@ -32,7 +32,7 @@ export const Login: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8f7f4] dark:bg-[#0b1120] flex items-center justify-center p-4 transition-colors">
+    <div className="min-h-screen bg-[#f4f9f6] dark:bg-[#0b1120] flex items-center justify-center p-4 transition-colors">
       <div className="max-w-md w-full">
         {/* Logo Card */}
         <div className="text-center mb-8">

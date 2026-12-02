@@ -51,7 +51,7 @@ export const Register: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8f7f4] dark:bg-[#0b1120] flex items-center justify-center p-4 py-12 transition-colors">
+    <div className="min-h-screen bg-[#f4f9f6] dark:bg-[#0b1120] flex items-center justify-center p-4 py-12 transition-colors">
       <div className="max-w-xl w-full">
         {/* Header */}
         <div className="text-center mb-8">
