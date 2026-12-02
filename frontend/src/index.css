@@ -5,7 +5,7 @@
 @layer base {
   :root {
     --color-bg: #f1efe9;
-    --color-surface: #f1efe9;
+    --color-surface: #ffffff;
     --color-text: #1e293b;
     --color-text-muted: #475569;
     --color-primary: #059669;
@@ -52,12 +52,12 @@
 
 /* 1. Flat & Extruded Surfaces (Raised) */
 .neu-flat {
-  background: #f1efe9;
+  background: #ffffff;
   box-shadow: 
-    0 1px 3px 0 rgba(0, 0, 0, 0.02),
-    5px 5px 14px -2px rgba(168, 162, 158, 0.24), 
-    -5px -5px 14px 0 rgba(255, 255, 255, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.78);
+    0 2px 6px 0 rgba(28, 25, 23, 0.03),
+    6px 6px 16px -2px rgba(168, 162, 158, 0.22), 
+    -4px -4px 12px 0 rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(231, 229, 228, 0.8);
 }
 .dark .neu-flat {
   background: #111a2e;
@@ -69,12 +69,12 @@
 }
 
 .neu-flat-sm {
-  background: #f1efe9;
+  background: #ffffff;
   box-shadow: 
-    0 1px 2px 0 rgba(0, 0, 0, 0.02),
-    3px 3px 8px -1px rgba(168, 162, 158, 0.22), 
-    -3px -3px 8px 0 rgba(255, 255, 255, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.78);
+    0 1px 3px 0 rgba(28, 25, 23, 0.03),
+    3px 3px 10px -1px rgba(168, 162, 158, 0.20), 
+    -3px -3px 8px 0 rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(231, 229, 228, 0.8);
 }
 .dark .neu-flat-sm {
   background: #111a2e;
@@ -88,11 +88,11 @@
 /* 2. Inset & Pressed Surfaces (Subtle recessed wells for inputs/toggles) */
 .neu-pressed,
 .neu-inset {
-  background: #e6e3db;
+  background: #f3f1ec;
   box-shadow: 
-    inset 2px 2px 4px rgba(168, 162, 158, 0.22), 
-    inset -2px -2px 4px rgba(255, 255, 255, 0.78);
-  border: 1px solid rgba(168, 162, 158, 0.16);
+    inset 2px 2px 4px rgba(168, 162, 158, 0.18), 
+    inset -2px -2px 4px rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(214, 211, 209, 0.45);
 }
 .dark .neu-pressed,
 .dark .neu-inset {
@@ -105,11 +105,11 @@
 
 /* 3. Tactile Buttons */
 .neu-btn {
-  background: #f1efe9;
+  background: #ffffff;
   box-shadow: 
-    3px 3px 8px -1px rgba(168, 162, 158, 0.24), 
-    -3px -3px 8px 0 rgba(255, 255, 255, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.78);
+    3px 3px 8px -1px rgba(168, 162, 158, 0.22), 
+    -3px -3px 8px 0 rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(231, 229, 228, 0.85);
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .neu-btn:hover {
@@ -208,11 +208,11 @@
 
 /* 6. Soft Icon Box */
 .neu-icon-box {
-  background: #f1efe9;
+  background: #ffffff;
   box-shadow: 
-    2px 2px 6px -1px rgba(168, 162, 158, 0.24), 
-    -2px -2px 6px 0 rgba(255, 255, 255, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.78);
+    2px 2px 6px -1px rgba(168, 162, 158, 0.20), 
+    -2px -2px 6px 0 rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(231, 229, 228, 0.85);
 }
 .dark .neu-icon-box {
   background: #121c30;
