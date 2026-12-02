@@ -9,7 +9,7 @@ from app.models.user import User
 
 router = APIRouter(prefix="/rbac", tags=["Role-Based Access Control Checks"])
 
-# روت‌های تست سطح دسترسی برای نقش‌های مختلف
+# Routes to test access level per role
 @router.get("/admin-only")
 def test_admin_access(current_user: User = Depends(require_admin)):
     return {

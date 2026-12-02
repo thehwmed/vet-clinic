@@ -3,28 +3,28 @@ from starlette.requests import Request
 from starlette.responses import Response
 
 
-# اضافه کردن هدرهای امنیتی به پاسخ‌ها
+# Add security headers to responses
 class SecurityHeadersMiddleware(BaseHTTPMiddleware):
 
     async def dispatch(self, request: Request, call_next: RequestResponseEndpoint) -> Response:
         response = await call_next(request)
 
-        # جلوگیری از شناسایی اشتباه نوع داده (MIME Sniffing)
+        # Stop wrong type guessing (MIME Sniffing)
         response.headers["X-Content-Type-Options"] = "nosniff"
 
-        # جلوگیری از حملات جعل کلیک و قاب‌بندی در iframe (Clickjacking)
+        # Stop clickjacking and iframe embedding (Clickjacking)
         response.headers["X-Frame-Options"] = "DENY"
 
-        # فیلتر قدیمی مرورگرها برای مقابله با Cross-Site Scripting
+        # Old browser filter against Cross-Site Scripting
         response.headers["X-XSS-Protection"] = "1; mode=block"
 
-        # الزام به برقراری ارتباط امن HTTPS (HSTS)
+        # Force secure HTTPS (HSTS)
         response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
 
-        # کنترل ارسال هدر ارجاع‌دهنده در ارتباطات بین‌دامنه‌ای
+        # Control the referrer header in cross-origin calls
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
 
-        # سیاست امنیت محتوا جهت مهار اسکریپت‌های غیرمجاز
+        # Content Security Policy to block bad scripts
         response.headers["Content-Security-Policy"] = (
             "default-src 'self' http: https: data: blob: 'unsafe-inline' 'unsafe-eval'; "
             "frame-ancestors 'none';"

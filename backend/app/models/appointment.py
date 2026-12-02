@@ -25,7 +25,7 @@ class Appointment(Base):
     notes = Column(Text, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
 
-    # جلوگیری از تداخل نوبت برای یک دامپزشک در یک تاریخ و ساعت مشخص
+    # Stop double-booking a vet at the same date and time
     __table_args__ = (
         UniqueConstraint(
             "veterinarian_id",
@@ -35,7 +35,7 @@ class Appointment(Base):
         ),
     )
 
-    # ارتباط با سایر مدل‌ها
+    # Links to other models
     pet = relationship("Pet", back_populates="appointments")
     veterinarian = relationship("Veterinarian", back_populates="appointments")
     medical_record = relationship("MedicalRecord", back_populates="appointment", uselist=False)

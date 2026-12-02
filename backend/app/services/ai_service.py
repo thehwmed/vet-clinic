@@ -1,5 +1,5 @@
-# سیستم خبره پیشرفته و هیبرید بالینی دامپزشکی (Hybrid Veterinary Clinical AI & CDSS)
-# تلفیق موتور استنتاج قوانین محلی (Local Rule-Based) و مدل‌های بزرگ زبانی ابری (Cloud LLM - Gemini & OpenAI-compatible)
+# Hybrid veterinary clinical AI and CDSS
+# Combines a local rule engine with cloud LLMs (Gemini and OpenAI-compatible)
 
 import json
 import time
@@ -26,7 +26,7 @@ from app.schemas.ai import (
 
 class VeterinaryAIService:
     # -------------------------------------------------------------
-    # ۱. محدوده مقادیر فیزیولوژیک علائم حیاتی بر اساس گونه (Species Vitals)
+    # 1. Normal vital signs per species (Species Vitals)
     # -------------------------------------------------------------
     VITAL_NORMS: Dict[str, Dict[str, Any]] = {
         "dog": {
@@ -72,10 +72,10 @@ class VeterinaryAIService:
     }
 
     # -------------------------------------------------------------
-    # ۲. پایگاه دانش جامع بیماری‌ها (Knowledge Base - 33+ پاتولوژی)
+    # 2. Disease knowledge base (33+ cases)
     # -------------------------------------------------------------
     KNOWLEDGE_BASE: List[Dict[str, Any]] = [
-        # ======================= سگ (Canine) =======================
+        # ======================= Dog (Canine) =======================
         {
             "id": "canine_parvo",
             "species": ["dog", "canine", "سگ"],
@@ -311,7 +311,7 @@ class VeterinaryAIService:
             "description": "متیل‌گزانتین‌های موجود در کاکائو باعث تحریک گیرنده‌های بتا و رهاسازی کلسیم داخل سلولی در سیستم قلبی و عصبی سگ می‌شوند.",
         },
 
-        # ======================= گربه (Feline) =======================
+        # ======================= Cat (Feline) =======================
         {
             "id": "feline_flutd",
             "species": ["cat", "feline", "گربه"],
@@ -480,7 +480,7 @@ class VeterinaryAIService:
             "description": "گربه‌ها فاقد آنزیم گلوکورونوزیل‌ترانسفراز برای دفع پرمترین هستند و تماس با قطره‌های ضدکک سگ منجر به سمیت عصبی کشنده می‌شود.",
         },
 
-        # ======================= پرندگان (Avian) =======================
+        # ======================= Birds (Avian) =======================
         {
             "id": "avian_egg_binding",
             "species": ["bird", "avian", "پرنده", "طوطی", "قناری", "عروس هلندی", "مرغ عشق"],
@@ -562,7 +562,7 @@ class VeterinaryAIService:
             "description": "جویدن سیم‌های گالوانیزه قفس، سرب پنجره یا اشیای فلزی توسط منقار قوی طوطی‌سانان.",
         },
 
-        # ======================= خرگوش و جوندگان (Rabbits & Small Rodents) =======================
+        # ======================= Rabbits & Small Rodents (Rabbits & Small Rodents) =======================
         {
             "id": "rabbit_gi_stasis",
             "species": ["rabbit", "خرگوش", "خوکچه هندی", "جونده", "همستر"],
@@ -624,7 +624,7 @@ class VeterinaryAIService:
             "description": "میکروسپوریدیوم تک‌یاخته‌ای انگلی که کلیه و سیستم عصبی خرگوش را تخریب کرده و تورتیکولی (کجی سر) ایجاد می‌کند.",
         },
 
-        # ======================= اورژانس‌های مشترک (General Emergencies) =======================
+        # ======================= Common Emergencies (General Emergencies) =======================
         {
             "id": "general_heatstroke",
             "species": ["all", "سگ", "گربه", "خرگوش"],
@@ -690,7 +690,7 @@ class VeterinaryAIService:
     ]
 
     # -------------------------------------------------------------
-    # ۳. علائم شایع جهت چیپ‌ها و تگ‌های انتخاب سریع در فرانت‌اند
+    # 3. Common symptoms for the frontend chips and tags
     # -------------------------------------------------------------
     COMMON_SYMPTOMS: Dict[str, Any] = {
         "general": [
@@ -774,7 +774,7 @@ class VeterinaryAIService:
         )
 
     # -------------------------------------------------------------
-    # ۴. ارزیابی فیزیولوژیک علائم حیاتی متناسب با گونه
+    # 4. Check vitals against normal range per species
     # -------------------------------------------------------------
     @classmethod
     def evaluate_vitals(
@@ -794,7 +794,7 @@ class VeterinaryAIService:
         evaluations: List[str] = []
         red_flags: List[str] = []
 
-        # ۱. دمای بدن (Temperature)
+        # 1. Body Temperature (Temperature)
         if vitals.temperature_celsius is not None:
             temp = vitals.temperature_celsius
             t_min, t_max = norms["temp_min"], norms["temp_max"]
@@ -811,7 +811,7 @@ class VeterinaryAIService:
             else:
                 evaluations.append(f"دمای بدن در محدوده فیزیولوژیک نرمال گونه {norms['name']} است ({temp}°C).")
 
-        # ۲. ضربان قلب (Heart Rate)
+        # 2. Heart Rate (Heart Rate)
         if vitals.heart_rate_bpm is not None:
             hr = vitals.heart_rate_bpm
             hr_min, hr_max = norms["hr_min"], norms["hr_max"]
@@ -828,7 +828,7 @@ class VeterinaryAIService:
             else:
                 evaluations.append(f"ضربان قلب در محدوده نرمال گونه {norms['name']} قرار دارد ({hr} BPM).")
 
-        # ۳. تعداد تنفس (Respiratory Rate)
+        # 3. Breathing Rate (Respiratory Rate)
         if vitals.respiratory_rate is not None:
             rr = vitals.respiratory_rate
             rr_min, rr_max = norms["rr_min"], norms["rr_max"]
@@ -846,7 +846,7 @@ class VeterinaryAIService:
         return summary_text, red_flags
 
     # -------------------------------------------------------------
-    # ۵. موتور هشدارهای منع مصرف دارویی و مسمومیت‌ها (Contraindications)
+    # 5. Drug warning and toxicity engine (Contraindications)
     # -------------------------------------------------------------
     @classmethod
     def get_contraindications(cls, species_str: str, symptoms: List[str], notes: Optional[str]) -> List[str]:
@@ -854,35 +854,35 @@ class VeterinaryAIService:
         species = cls._normalize_text(species_str)
         text = " ".join([cls._normalize_text(s) for s in symptoms] + ([cls._normalize_text(notes)] if notes else []))
 
-        # خطرات اختصاصی گربه
+        # Cat-specific dangers
         if any(g in species for g in ["cat", "feline", "گربه"]):
             warnings.append("منع مطلق استامینوفن (پاراستامول): به دلیل کمبود آنزیم گلوکورونیل ترانسفراز به سرعت منجر به متهموگلوبینمی، نکروز کبد و خفگی گربه می‌شود.")
             warnings.append("منع قطره‌های ضدکک حاوی پرمترین (مخصوص سگ): باعث مسمومیت شدید نوروتوکسیک، لرزش‌های مکرر و مرگ گربه‌سانان می‌گردد.")
             warnings.append("احتیاط شدید در تجویز آسپرین: نیمه‌عمر دفع آن در گربه بیش از ۴۰ ساعت است و فقط با فواصل طولانی و دوز کنترل‌شده تحت نظر مستقیم پزشک مجاز است.")
 
-        # خطرات اختصاصی خرگوش و جوندگان
+        # Rabbit and rodent dangers
         if any(r in species for r in ["rabbit", "خرگوش", "خوکچه", "جونده", "همستر"]):
             warnings.append("منع مطلق آنتی‌بیوتیک‌های خوراکی بتالاکتام (پنی‌سیلین، آموکسی‌سیلین، آمپی‌سیلین و لینکومایسین): فلور روده خرگوش را از بین برده و به انتروتوکسمی کشنده کلستریدیایی ختم می‌شود.")
             warnings.append("منع روزه‌داری و گرسنگی: بیش از ۱۲ ساعت بی‌غذایی منجر به استاز غیرقابل برگشت دستگاه گوارش و مرگ جانور می‌شود؛ تغذیه کمکی با سرنگ ضروری است.")
             warnings.append("منع قطره یا داروی فیپرونیل (Frontline): در خرگوش‌ها به شدت سمی بوده و موجب تشنج و مرگ می‌شود.")
 
-        # خطرات اختصاصی سگ
+        # Dog-specific dangers
         if any(d in species for d in ["dog", "canine", "سگ"]):
             warnings.append("منع مطلق فرآورده‌های انسانی حاوی زایلیتول (Xylitol) و پیاز/سیر و انگور/کشمش: موجب رهایش انسولین شدید و نارسایی حاد کلیه می‌گردند.")
             warnings.append("منع مصرف شکلات و تئوبرومین به دلیل ایجاد آریتمی و تحریک بیش از حد قلبی-عروقی.")
 
-        # خطرات اختصاصی پرندگان
+        # Bird-specific dangers
         if any(b in species for b in ["bird", "avian", "پرنده", "طوطی", "کاسکو"]):
             warnings.append("منع قرار گرفتن در معرض بخارات تفلون (ظروف نچسب PTFE داغ): حتی مقادیر ناچیز گاز پلی‌تترافلوئورواتیلن موجب خونریزی برق‌آسا و مرگ فوری پرنده می‌شود.")
             warnings.append("پرهیز از مصرف نمک، آووکادو (سم پرسئین) و دانه‌های سیب حاوی ترکیبات سیانید.")
 
-        # هشدار عمومی تداخلات دارویی در کلیه گونه‌ها
+        # General drug-interaction warning for all species
         warnings.append("هشدار تداخل بالینی: هرگز داروهای ضدالتهاب غیراستروئیدی (NSAIDs مثل ملوکسیکام) را همزمان با کورتیکواستروئیدها (دگزامتازون/پردنیزولون) تجویز نکنید (خطر حتمی زخم و پارگی معده).")
 
         return warnings[:4]
 
     # -------------------------------------------------------------
-    # ۶. موتور استنتاج محلی ارتقایافته (Offline Local CDSS Engine)
+    # 6. Local reasoning engine (Offline Local CDSS Engine)
     # -------------------------------------------------------------
     @classmethod
     def analyze_symptoms_local(cls, request: SymptomAnalysisRequest) -> SymptomAnalysisResponse:
@@ -894,15 +894,15 @@ class VeterinaryAIService:
 
         detected_red_flags: List[str] = []
 
-        # ۱. ارزیابی علائم حیاتی
+        # 1. Score the vital signs
         vitals_eval, vitals_flags = cls.evaluate_vitals(request.species, request.vital_signs)
         detected_red_flags.extend(vitals_flags)
 
-        # ۲. ارزیابی انطباق بیماری‌ها بر روی پایگاه دانش
+        # 2. Match symptoms to the knowledge base
         scored_conditions: List[Dict[str, Any]] = []
 
         for entry in cls.KNOWLEDGE_BASE:
-            # هماهنگی گونه
+            # Species match
             species_match = False
             for sp in entry["species"]:
                 if sp == "all" or sp in user_species or user_species in sp:
@@ -911,7 +911,7 @@ class VeterinaryAIService:
             if not species_match:
                 continue
 
-            # تطابق کلمات کلیدی
+            # Keyword match
             matched_keywords = []
             for kw in entry["keywords"]:
                 norm_kw = cls._normalize_text(kw)
@@ -921,17 +921,17 @@ class VeterinaryAIService:
             if not matched_keywords:
                 continue
 
-            # ضریب انطباق کلمات کلیدی
+            # Keyword match weight
             keyword_ratio = len(matched_keywords) / max(len(entry["keywords"]) * 0.35, 1.0)
             score = min(keyword_ratio * entry["base_weight"], 0.98)
 
-            # اثر سن پرخطر
+            # High-risk age factor
             if "age_risk_months" in entry and request.age_months is not None:
                 min_age, max_age = entry["age_risk_months"]
                 if min_age <= request.age_months <= max_age:
                     score = min(score + 0.15, 0.99)
 
-            # بررسی علائم خط قرمز اختصاصی
+            # Check red-flag symptoms
             condition_red_flags = []
             for rf in entry.get("red_flags", []):
                 norm_rf = cls._normalize_text(rf)
@@ -979,7 +979,7 @@ class VeterinaryAIService:
                 "triage": "عادی",
             })
 
-        # تجمیع آزمایش‌ها و اقدامات اولیه بدون تکرار
+        # Merge tests and first steps, no repeats
         aggregated_tests: List[str] = []
         aggregated_actions: List[str] = []
         for cond in scored_conditions[:3]:
@@ -990,7 +990,7 @@ class VeterinaryAIService:
                 if a not in aggregated_actions:
                     aggregated_actions.append(a)
 
-        # سطح تریاژ
+        # Triage level
         triage_level = "عادی"
         triage_color = "green"
         triage_reason = "علائم ارائه‌شده فاقد نشانه‌های فوریتی خطرناک ارزیابی شدند؛ ویزیت طبق نوبت‌دهی عادی توصیه می‌شود."
@@ -1041,7 +1041,7 @@ class VeterinaryAIService:
         )
 
     # -------------------------------------------------------------
-    # ۷. اتصال به هوش مصنوعی ابری (Cloud LLM: Gemini & OpenAI-compatible)
+    # 7. Cloud AI link (Cloud LLM: Gemini & OpenAI-compatible)
     # -------------------------------------------------------------
     @classmethod
     def _call_cloud_llm(
@@ -1144,7 +1144,7 @@ class VeterinaryAIService:
                 data = res.json()
                 json_str = data["choices"][0]["message"]["content"]
 
-        # تمیزکاری و پارس خروجی JSON
+        # Clean and parse the JSON output
         cleaned = json_str.strip()
         if cleaned.startswith("```json"):
             cleaned = cleaned[7:]
@@ -1154,7 +1154,7 @@ class VeterinaryAIService:
             cleaned = cleaned[:-3]
         parsed = json.loads(cleaned.strip())
 
-        # ادغام با ارزیابی علائم حیاتی و منع مصرف‌های دارویی محلی جهت ایمنی مضاعف
+        # Merge with local vitals and drug checks for extra safety
         vitals_eval, vitals_flags = cls.evaluate_vitals(request.species, request.vital_signs)
         local_contraindications = cls.get_contraindications(request.species, request.symptoms, request.additional_notes)
 
@@ -1195,7 +1195,7 @@ class VeterinaryAIService:
         )
 
     # -------------------------------------------------------------
-    # ۸. مدیریت متمرکز تنظیمات هوش مصنوعی کلینیک در دیتابیس (ویژه Admin - مدل ۱)
+    # 8. Store clinic AI settings in the DB (Admin only, model 1)
     # -------------------------------------------------------------
     @classmethod
     def get_or_create_clinic_settings(cls, db: Session) -> ClinicAISetting:
@@ -1248,7 +1248,7 @@ class VeterinaryAIService:
         if update_data.is_enabled is not None:
             setting.is_enabled = update_data.is_enabled
 
-        # کلید جدید در صورت ارسال ذخیره می‌شود
+        # Save the new key if one is sent
         if update_data.api_key is not None:
             new_key = update_data.api_key.strip()
             if new_key:
@@ -1270,7 +1270,7 @@ class VeterinaryAIService:
         )
 
     # -------------------------------------------------------------
-    # ۹. متد اصلی پردازش علائم (Hybrid Router & Auto-Fallback متمرکز)
+    # 9. Main symptom handler (Hybrid Router & Auto-Fallback)
     # -------------------------------------------------------------
     @classmethod
     def analyze_symptoms(
@@ -1278,7 +1278,7 @@ class VeterinaryAIService:
         request: SymptomAnalysisRequest,
         db: Optional[Session] = None,
     ) -> SymptomAnalysisResponse:
-        # در معماری مدل ۱، تنظیمات هوش مصنوعی از تنظیمات متمرکز سرور خوانده می‌شود
+        # In model 1, AI settings are read from the central server settings
         if db is not None:
             clinic_setting = cls.get_or_create_clinic_settings(db)
             active_key = (clinic_setting.api_key or settings.AI_API_KEY or "").strip()
@@ -1293,14 +1293,14 @@ class VeterinaryAIService:
             custom_api_url = None
             is_enabled = True
 
-        # در صورتی که کاربر صراحتاً موتور بومی آفلاین را خواسته باشد
+        # If the user asks for the local offline engine
         user_wants_local = (request.provider or "").lower() == "local"
 
-        # اگر کاربر موتور محلی خواسته یا سرویس کلینیک غیرفعال است یا کلیدی ست نشده -> موتور محلی
+        # If the user wants local, or the clinic service is off, or no key is set -> local engine
         if user_wants_local or not is_enabled or not active_key:
             return cls.analyze_symptoms_local(request)
 
-        # تلاش برای فراخوانی مدل ابری کلینیک با Fallback خودکار به موتور بومی
+        # Try the clinic cloud model, auto-fallback to the local engine
         try:
             return cls._call_cloud_llm(
                 request=request,
@@ -1318,7 +1318,7 @@ class VeterinaryAIService:
             return fallback_response
 
     # -------------------------------------------------------------
-    # ۱۰. تست زنده اتصال کلید API
+    # 10. Live test of the API key
     # -------------------------------------------------------------
     @classmethod
     def test_api_connection(
@@ -1331,7 +1331,7 @@ class VeterinaryAIService:
         api_key = req.api_key.strip()
         custom_api_url = req.custom_api_url
 
-        # در صورتی که ادمین بخواهد کلید ذخیره شده در دیتابیس را تست کند
+        # If the admin wants to test the key saved in the DB
         if (api_key == "USE_STORED_KEY" or not api_key) and db is not None:
             clinic_setting = cls.get_or_create_clinic_settings(db)
             api_key = (clinic_setting.api_key or settings.AI_API_KEY or "").strip()

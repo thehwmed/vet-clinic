@@ -15,7 +15,7 @@ def get_current_user(
     db: Session = Depends(get_db),
     token: str = Depends(oauth2_scheme)
 ) -> User:
-    # بررسی توکن و پیدا کردن کاربر از دیتابیس
+    # Check the token and load the user from the DB
     credentials_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
         detail="Could not validate credentials",
@@ -49,7 +49,7 @@ def get_current_user(
 def get_current_active_user(
     current_user: User = Depends(get_current_user)
 ) -> User:
-    # بررسی فعال بودن اکانت کاربر
+    # Check that the account is active
     if not current_user.is_active:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -59,7 +59,7 @@ def get_current_active_user(
 
 
 class RoleChecker:
-    # کلاس کمکی برای چک کردن دسترسی نقش کاربر
+    # Helper to check a user's role access
     def __init__(self, allowed_roles: List[str]):
         self.allowed_roles = allowed_roles
 
@@ -72,7 +72,7 @@ class RoleChecker:
         return current_user
 
 
-# تعریف دسترسی‌ها برای استفاده در روت‌ها
+# Role guards to use in routes
 require_admin = RoleChecker([UserRole.ADMIN.value])
 require_veterinarian = RoleChecker([UserRole.VETERINARIAN.value])
 require_pet_owner = RoleChecker([UserRole.PET_OWNER.value])
@@ -84,7 +84,7 @@ def get_current_veterinarian_profile(
     current_user: User = Depends(require_veterinarian),
     db: Session = Depends(get_db)
 ) -> Veterinarian:
-    # گرفتن اطلاعات پروفایل دکتر
+    # Get the vet profile info
     vet = db.query(Veterinarian).filter(Veterinarian.user_id == current_user.id).first()
     if not vet:
         raise HTTPException(
@@ -98,7 +98,7 @@ def get_current_pet_owner_profile(
     current_user: User = Depends(require_pet_owner),
     db: Session = Depends(get_db)
 ) -> PetOwner:
-    # گرفتن اطلاعات پروفایل صاحب پت
+    # Get the pet owner profile info
     owner = db.query(PetOwner).filter(PetOwner.user_id == current_user.id).first()
     if not owner:
         raise HTTPException(

@@ -15,5 +15,5 @@ def get_dashboard_statistics(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_any_authenticated)
 ):
-    # دریافت آمار داشبورد متناسب با نقش کاربر وارد شده (ادمین، دامپزشک یا صاحب پت)
+    # Get dashboard stats (admin, vet, owner)
     return dashboard_service.get_dashboard_stats(db, current_user=current_user)

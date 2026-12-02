@@ -20,7 +20,7 @@ export const PetList: React.FC = () => {
   const [selectedTimelinePet, setSelectedTimelinePet] = useState<Pet | null>(null);
   const [selectedPassportPet, setSelectedPassportPet] = useState<Pet | null>(null);
 
-  // وضعیت باز بودن مودال و متغیرهای فرم
+  // Modal open state and form fields
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingPet, setEditingPet] = useState<Pet | null>(null);
   const [name, setName] = useState('');

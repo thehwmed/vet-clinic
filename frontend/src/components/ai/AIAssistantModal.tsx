@@ -59,13 +59,13 @@ export const AIAssistantModal: React.FC<AIAssistantModalProps> = ({
   const [additionalNotes, setAdditionalNotes] = useState('');
   const [durationDays, setDurationDays] = useState<string>('');
   
-  // علائم حیاتی
+  // Vital signs
   const [showVitals, setShowVitals] = useState(false);
   const [tempCelsius, setTempCelsius] = useState<string>('');
   const [heartRate, setHeartRate] = useState<string>('');
   const [respRate, setRespRate] = useState<string>('');
 
-  // حالت موتور و وضعیت هوش ابری کلینیک
+  // Engine mode and clinic cloud AI status
   const [engineMode, setEngineMode] = useState<'local' | 'cloud'>('local');
   const [aiStatus, setAiStatus] = useState<PublicAIStatusResponse | null>(null);
 
@@ -75,7 +75,7 @@ export const AIAssistantModal: React.FC<AIAssistantModalProps> = ({
   const [result, setResult] = useState<SymptomAnalysisResponse | null>(null);
   const [copied, setCopied] = useState(false);
 
-  // گرفتن لیست علائم شایع و وضعیت هوش مصنوعی کلینیک
+  // Get common symptoms and clinic AI status
   useEffect(() => {
     if (isOpen) {
       clinicService.getCommonSymptoms()
@@ -101,7 +101,7 @@ export const AIAssistantModal: React.FC<AIAssistantModalProps> = ({
     }
   }, [isOpen]);
 
-  // پر کردن مشخصات پت پس از انتخاب از دراپ‌داون
+  // Fill pet info after picking from the dropdown
   useEffect(() => {
     if (selectedPet && pets.length > 0) {
       const pet = pets.find((p) => p.id === Number(selectedPet));
@@ -180,7 +180,7 @@ export const AIAssistantModal: React.FC<AIAssistantModalProps> = ({
   const handleCopySummary = () => {
     if (!result) return;
     let summary = `--- نتیجه دستیار هوشمند بالینی دامپزشکی ---
-موتور تحلیل: ${result.engine_badge || (result.engine_used === 'local' ? 'سیستم خبره آفلاین' : 'مدل هوش مصنوعی ابری')}
+موتور تحلیل: ${result.engine_used === 'local' ? 'مدل آفلاین' : 'مدل آنلاین'}
 گونه: ${species} ${breed ? `(نژاد: ${breed})` : ''}
 سطح تریاژ: ${result.triage_level} - ${result.triage_reason}
 
@@ -240,7 +240,7 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
     onClose();
   };
 
-  // پیدا کردن پیشنهادات علائم بر اساس گونه حیوان
+  // Find symptom suggestions by animal species
   const currentSpeciesSuggestions = commonSymptoms?.by_species[species] || [];
   const generalSuggestions = commonSymptoms?.general || [];
 
@@ -272,12 +272,12 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                   {engineMode === 'cloud' && aiStatus?.is_configured ? (
                     <>
                       <Zap className="w-3.5 h-3.5 text-amber-500" />
-                      هوش ابری کلینیک
+                      مدل آنلاین
                     </>
                   ) : (
                     <>
                       <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                      موتور بومی آفلاین
+                      مدل آفلاین
                     </>
                   )}
                 </span>
@@ -318,8 +318,8 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                     {engineMode === 'local'
                       ? 'موتور قوانین و پروتکل‌های بالینی داخلی با بیش از ۳۳ بیماری شایع و عملکرد کاملاً آفلاین'
                       : aiStatus?.is_configured
-                      ? `هوش ابری متمرکز کلینیک فعال است - مدل ${aiStatus.model_name}`
-                      : 'سرویس ابری توسط مدیریت هنوز فعال نشده است و سیستم از موتور بومی استفاده خواهد کرد.'}
+                      ? `مدل آنلاین فعال است - ${aiStatus.model_name}`
+                      : 'سرویس آنلاین توسط مدیریت هنوز فعال نشده است و سیستم از مدل آفلاین استفاده خواهد کرد.'}
                   </p>
                 </div>
 
@@ -335,7 +335,7 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                       }`}
                     >
                       <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                      موتور بومی آفلاین
+                      مدل آفلاین
                     </button>
 
                     <button
@@ -348,7 +348,7 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                       }`}
                     >
                       <Zap className="w-3.5 h-3.5 text-amber-500" />
-                      هوش ابری کلینیک
+                      مدل آنلاین
                       {aiStatus?.is_configured && (
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block" />
                       )}
@@ -630,13 +630,13 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                     ) : (
                       <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                     )}
-                    {result.engine_badge || (result.engine_used === 'local' ? 'سیستم خبره بالینی آفلاین' : 'مدل هوش ابری')}
+                    {result.engine_used === 'local' ? 'مدل آفلاین' : 'مدل آنلاین'}
                   </span>
                 </div>
                 {engineMode === 'cloud' && result.engine_used === 'local' && (
                   <span className="text-[11px] text-amber-800 dark:text-amber-300 font-bold bg-amber-500/10 px-2.5 py-1 rounded-xl border border-amber-500/20 flex items-center gap-1.5">
                     <AlertTriangle className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-                    انتقال خودکار به سیستم آفلاین به دلیل عدم دسترسی به شبکه
+                    انتقال خودکار به مدل آفلاین به دلیل عدم دسترسی به شبکه
                   </span>
                 )}
               </div>

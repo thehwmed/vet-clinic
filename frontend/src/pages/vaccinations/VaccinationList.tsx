@@ -23,7 +23,7 @@ export const VaccinationList: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState('');
 
-  // متغیرهای فرم ثبت واکسیناسیون جدید
+  // New vaccination form fields
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [pets, setPets] = useState<Pet[]>([]);
   const [selectedPetId, setSelectedPetId] = useState<number | ''>('');
@@ -34,14 +34,14 @@ export const VaccinationList: React.FC = () => {
   const [formError, setFormError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
-  // متغیرهای مودال «ثبت تزریق واکسن» (Mark Administered)
+  // Mark-administered modal fields
   const [administerModalVac, setAdministerModalVac] = useState<Vaccination | null>(null);
   const [administerDate, setAdministerDate] = useState(new Date().toISOString().split('T')[0]);
   const [administerNextDue, setAdministerNextDue] = useState('');
   const [administerNotes, setAdministerNotes] = useState('');
   const [administerSaving, setAdministerSaving] = useState(false);
 
-  // متغیرهای مودال «ویرایش مشخصات واکسن» (Edit Record)
+  // Edit-record modal fields
   const [editModalVac, setEditModalVac] = useState<Vaccination | null>(null);
   const [editName, setEditName] = useState('');
   const [editDate, setEditDate] = useState('');
@@ -64,7 +64,7 @@ export const VaccinationList: React.FC = () => {
     loadVaccinations();
   }, [statusFilter]);
 
-  // آمارهای کلیدی
+  // Key stats
   const totalCount = vaccinations.length;
   const overdueCount = vaccinations.filter((v) => v.status === 'overdue').length;
   const upcomingCount = vaccinations.filter((v) => v.status === 'upcoming').length;
@@ -108,7 +108,7 @@ export const VaccinationList: React.FC = () => {
     }
   };
 
-  // ثبت واکسیناسیون جدید
+  // Add a new vaccination
   const handleCreateSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedPetId) {
@@ -135,18 +135,18 @@ export const VaccinationList: React.FC = () => {
     }
   };
 
-  // باز کردن مودال «ثبت تزریق واکسن»
+  // Open the mark-injected modal
   const openAdministerModal = (vac: Vaccination) => {
     setAdministerModalVac(vac);
     setAdministerDate(new Date().toISOString().split('T')[0]);
-    // پیش‌فرض یک‌ساله برای نوبت بعدی
+    // Default one year for the next dose
     const nextYear = new Date();
     nextYear.setFullYear(nextYear.getFullYear() + 1);
     setAdministerNextDue(nextYear.toISOString().split('T')[0]);
     setAdministerNotes(vac.notes ? `${vac.notes} (تزریق دوز یادآور در ${formatShamsi(new Date().toISOString(), 'short')})` : 'تزریق با موفقیت انجام شد.');
   };
 
-  // ذخیره فرم «تزریق شد»
+  // Save the injected form
   const handleAdministerSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!administerModalVac) return;
@@ -168,7 +168,7 @@ export const VaccinationList: React.FC = () => {
     }
   };
 
-  // باز کردن مودال «ویرایش»
+  // Open the edit modal
   const openEditModal = (vac: Vaccination) => {
     setEditModalVac(vac);
     setEditName(vac.vaccine_name);
@@ -177,7 +177,7 @@ export const VaccinationList: React.FC = () => {
     setEditNotes(vac.notes || '');
   };
 
-  // ذخیره فرم ویرایش
+  // Save the edit form
   const handleEditSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editModalVac) return;
@@ -446,7 +446,7 @@ export const VaccinationList: React.FC = () => {
         </div>
       )}
 
-      {/* ----------------- Modal 1: ثبت تزریق واکسن (Mark Administered) ----------------- */}
+      {/* ----------------- Modal 1: Mark Administered ----------------- */}
       {administerModalVac && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 z-50 animate-in fade-in">
           <div className="neu-flat rounded-3xl max-w-lg w-full p-5 sm:p-6 max-h-[92vh] overflow-y-auto text-right animate-in zoom-in-95 duration-150 transition-colors">
@@ -559,7 +559,7 @@ export const VaccinationList: React.FC = () => {
         </div>
       )}
 
-      {/* ----------------- Modal 2: ویرایش مشخصات واکسن (Edit Record) ----------------- */}
+      {/* ----------------- Modal 2: Edit Record ----------------- */}
       {editModalVac && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 z-50 animate-in fade-in">
           <div className="neu-flat rounded-3xl max-w-lg w-full p-5 sm:p-6 max-h-[92vh] overflow-y-auto text-right animate-in zoom-in-95 duration-150 transition-colors">
@@ -643,7 +643,7 @@ export const VaccinationList: React.FC = () => {
         </div>
       )}
 
-      {/* ----------------- Modal 3: ثبت واکسیناسیون جدید (Create Modal) ----------------- */}
+      {/* ----------------- Modal 3: Create Modal ----------------- */}
       {isCreateModalOpen && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 z-50 animate-in fade-in">
           <div className="neu-flat rounded-3xl max-w-lg w-full p-5 sm:p-6 max-h-[92vh] overflow-y-auto text-right animate-in zoom-in-95 duration-150 transition-colors">

@@ -32,17 +32,17 @@ def test_sliding_window_rate_limiter_unit():
     limiter = SlidingWindowRateLimiter()
     key = "test_user_ip"
 
-    # ۳ درخواست اول در پنجره ۱۰ ثانیه‌ای با سقف ۳ مجاز است
+    # First 3 requests in a 10s window with limit 3 are allowed
     for _ in range(3):
         is_limited, _ = limiter.is_rate_limited(key=key, max_requests=3, window_seconds=10)
         assert is_limited is False
 
-    # درخواست چهارم باید بلاک شود
+    # The 4th request should be blocked
     is_limited, retry_after = limiter.is_rate_limited(key=key, max_requests=3, window_seconds=10)
     assert is_limited is True
     assert retry_after > 0
 
-    # بررسی قابلیت ریست
+    # Check reset works
     limiter.reset()
     is_limited, _ = limiter.is_rate_limited(key=key, max_requests=3, window_seconds=10)
     assert is_limited is False
@@ -53,12 +53,12 @@ def test_rate_limiter_brute_force_block():
     rate_limiter.reset()
     keys = ["testclient:/api/v1/auth/login", "127.0.0.1:/api/v1/auth/login"]
 
-    # پر کردن ظرفیت سقف مجاز (۴۰ درخواست)
+    # Fill up the allowed limit (40 requests)
     for k in keys:
         for _ in range(40):
             rate_limiter.is_rate_limited(key=k, max_requests=40, window_seconds=60)
 
-    # درخواست بعدی به اندپوینت لاگین باید خطای ۴۲۹ بدهد
+    # The next login call should return 429
     res = client.post(
         "/api/v1/auth/login",
         json={"email": "nonexistent@vetclinic.com", "password": "WrongPassword123!"}
@@ -68,13 +68,13 @@ def test_rate_limiter_brute_force_block():
     assert "بیش از حد مجاز" in data["detail"]
     assert "retry-after" in res.headers
 
-    # پاکسازی برای سایر تست‌ها
+    # Clean up for other tests
     rate_limiter.reset()
 
 
 def test_sql_injection_defense():
     """تست خنثی‌سازی کامل کدهای تزریق SQL در پارامترهای جستجو و لاگین"""
-    # لاگین جهت دریافت توکن احراز هویت
+    # Login to get an auth token
     login_res = client.post(
         "/api/v1/auth/login",
         json={"email": "admin@vetclinic.com", "password": "Admin123!"}
@@ -82,7 +82,7 @@ def test_sql_injection_defense():
     token = login_res.json()["access_token"]
     headers = {"Authorization": f"Bearer {token}"}
 
-    # ۱. تزریق SQL در پارامتر جستجوی سراسری
+    # 1. SQL injection in the global search param
     sqli_payloads = [
         "' OR '1'='1",
         "'; DROP TABLE users; --",
@@ -91,25 +91,25 @@ def test_sql_injection_defense():
 
     for payload in sqli_payloads:
         res = client.get("/api/v1/search/global", params={"q": payload}, headers=headers)
-        # باید بدون کرش پایگاه داده یا افشای داده‌های غیرمجاز هندل شود (کد ۲۰۰ با لیست امن یا خالی)
+        # Must be handled with no DB crash or data leak (200 with a safe or empty list)
         assert res.status_code == 200
         data = res.json()
         assert isinstance(data["pets"], list)
         assert isinstance(data["owners"], list)
 
-    # ۲. تزریق SQL در ایمیل لاگین (رد شدن توسط ولیدیشن ایمیل Pydantic با ۴۲۲)
+    # 2. SQL injection in login email (blocked by Pydantic email check, 422)
     login_sqli_email = client.post(
         "/api/v1/auth/login",
         json={"email": "admin@vetclinic.com' OR '1'='1", "password": "any"}
     )
     assert login_sqli_email.status_code in [401, 422]
 
-    # ۳. تزریق SQL در پسورد لاگین با ایمیل معتبر
+    # 3. SQL injection in login password with a valid email
     login_sqli_pass = client.post(
         "/api/v1/auth/login",
         json={"email": "admin@vetclinic.com", "password": "' OR '1'='1' --"}
     )
-    # حتماً باید ۴۰۱ رد صلاحیت شود و نباید احراز هویت دور زده شود!
+    # Must fail with 401; auth must not be bypassed!
     assert login_sqli_pass.status_code == 401
 
 
@@ -133,7 +133,7 @@ def test_xss_sanitization_defense():
 
 def test_jwt_tampering_and_expiration():
     """تست رد قاطعانه توکن‌های دستکاری‌شده و منقضی‌شده"""
-    # ۱. توکن با امضای جعلی
+    # 1. Token with a fake signature
     fake_token = jwt.encode(
         {"sub": "1", "role": "admin", "exp": datetime.now(timezone.utc) + timedelta(hours=1)},
         "WRONG_SECRET_KEY_FORGERY",
@@ -142,7 +142,7 @@ def test_jwt_tampering_and_expiration():
     res_fake = client.get("/api/v1/auth/me", headers={"Authorization": f"Bearer {fake_token}"})
     assert res_fake.status_code == 401
 
-    # ۲. توکن منقضی‌شده
+    # 2. Expired token
     expired_token = jwt.encode(
         {"sub": "1", "role": "admin", "exp": datetime.now(timezone.utc) - timedelta(hours=1)},
         settings.SECRET_KEY,
@@ -151,7 +151,7 @@ def test_jwt_tampering_and_expiration():
     res_expired = client.get("/api/v1/auth/me", headers={"Authorization": f"Bearer {expired_token}"})
     assert res_expired.status_code == 401
 
-    # ۳. هدر ناقص
+    # 3. Missing header
     res_malformed = client.get("/api/v1/auth/me", headers={"Authorization": "Bearer not-a-valid-token"})
     assert res_malformed.status_code == 401
 
@@ -161,11 +161,11 @@ def test_password_hashing_security():
     raw_pass = "MySecretPass#2026"
     hashed = get_password_hash(raw_pass)
 
-    # پسورد به هیچ وجه نباید به صورت Plaintext ذخیره یا قابل خواندن باشد
+    # Password must never be stored or shown as plaintext
     assert hashed != raw_pass
-    assert hashed.startswith("$2b$")  # پیشوند استاندارد Bcrypt
+    assert hashed.startswith("$2b$")  # Standard Bcrypt prefix
 
-    # اعتبارسنجی یک‌طرفه
+    # One-way check
     assert verify_password(raw_pass, hashed) is True
     assert verify_password("WrongPassword123", hashed) is False
 

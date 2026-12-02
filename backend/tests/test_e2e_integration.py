@@ -67,7 +67,7 @@ def test_vet_e2e_journey():
     assert dash_res.status_code == 200
     assert dash_res.json()["role"] == "veterinarian"
 
-    # 3. Find Milo (میلو) to create a new clinical record
+    # 3. Find Milo to create a new clinical record
     pets_res = client.get("/api/v1/pets?search=میلو", headers=headers)
     assert pets_res.status_code == 200
     assert len(pets_res.json()) >= 1
@@ -156,20 +156,20 @@ def test_global_search_integration():
     )
     headers = {"Authorization": f"Bearer {login_res.json()['access_token']}"}
 
-    # Search for pet Milo (میلو)
+    # Search for pet Milo
     search_pet = client.get("/api/v1/search/global?q=میلو", headers=headers)
     assert search_pet.status_code == 200
     data = search_pet.json()
     assert len(data["pets"]) >= 1
     assert data["pets"][0]["name"] == "میلو"
 
-    # Search for veterinarian Ahmadi (احمدی)
+    # Search for veterinarian Ahmadi
     search_vet = client.get("/api/v1/search/global?q=احمدی", headers=headers)
     assert search_vet.status_code == 200
     assert len(search_vet.json()["veterinarians"]) >= 1
     assert search_vet.json()["veterinarians"][0]["last_name"] == "احمدی"
 
-    # Search for pet owner Hosseini (حسینی)
+    # Search for pet owner Hosseini
     search_owner = client.get("/api/v1/search/global?q=حسینی", headers=headers)
     assert search_owner.status_code == 200
     assert len(search_owner.json()["owners"]) >= 1

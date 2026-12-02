@@ -14,6 +14,6 @@ class Vaccination(Base):
     next_due_date = Column(Date, nullable=True)
     notes = Column(Text, nullable=True)
 
-    # ارتباط با سایر مدل‌ها
+    # Links to other models
     pet = relationship("Pet", back_populates="vaccinations")
     veterinarian = relationship("Veterinarian", back_populates="vaccinations")

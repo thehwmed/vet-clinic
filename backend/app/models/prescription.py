@@ -14,5 +14,5 @@ class Prescription(Base):
     duration = Column(String(100), nullable=False)
     instructions = Column(Text, nullable=True)
 
-    # ارتباط با سایر مدل‌ها
+    # Links to other models
     medical_record = relationship("MedicalRecord", back_populates="prescriptions")

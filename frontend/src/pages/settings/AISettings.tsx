@@ -27,7 +27,7 @@ export const AISettings: React.FC = () => {
   const [testing, setTesting] = useState(false);
   const [settings, setSettings] = useState<ClinicAISettingResponse | null>(null);
 
-  // فرم تنظیمات
+  // Settings form
   const [provider, setProvider] = useState<'gemini' | 'openai_compatible'>('gemini');
   const [apiKey, setApiKey] = useState('');
   const [modelName, setModelName] = useState('gemini-1.5-flash');
@@ -35,7 +35,7 @@ export const AISettings: React.FC = () => {
   const [isEnabled, setIsEnabled] = useState(true);
   const [showApiKeyText, setShowApiKeyText] = useState(false);
 
-  // فیدبک‌ها
+  // Feedback
   const [saveSuccess, setSaveSuccess] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [testResult, setTestResult] = useState<TestConnectionResponse | null>(null);
@@ -80,7 +80,7 @@ export const AISettings: React.FC = () => {
     try {
       const updated = await clinicService.updateClinicAISettings(payload);
       setSettings(updated);
-      setApiKey(''); // پاکسازی فیلد پس از ذخیره موفق
+      setApiKey(''); // Clear the field after a save
       setSaveSuccess('تنظیمات هوش مصنوعی کلینیک با موفقیت در پایگاه داده ذخیره گردید.');
       setTimeout(() => setSaveSuccess(null), 4000);
     } catch (err: any) {
@@ -95,7 +95,7 @@ export const AISettings: React.FC = () => {
     setTestResult(null);
     setSaveError(null);
 
-    // اگر کلید جدید وارد نشده باشد از کلید ذخیره‌شده دیتابیس استفاده می‌شود
+    // If no new key is given, use the key saved in the DB
     const keyToTest = apiKey.trim() || (settings?.has_api_key ? 'USE_STORED_KEY' : '');
 
     if (!keyToTest) {
@@ -354,7 +354,7 @@ export const AISettings: React.FC = () => {
               فعال‌سازی هوش مصنوعی ابری برای پزشکان کلینیک
             </span>
             <span className="text-[11px] text-slate-500 dark:text-slate-400">
-              در صورت غیرفعال بودن، سیستم تمامی درخواست‌های دستیار بالینی را با موتور بومی آفلاین پردازش خواهد کرد.
+              در صورت غیرفعال بودن، سیستم تمامی درخواست‌های دستیار بالینی را با مدل آفلاین پردازش خواهد کرد.
             </span>
           </div>
 

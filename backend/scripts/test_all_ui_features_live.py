@@ -52,7 +52,7 @@ def run_live_user_journey():
     print_header("شروع آزمون عملی و یکپارچه کلینیک دامپزشکی (هر ۳ نقش کاربری)")
 
     # =========================================================================
-    # نقش اول: مدیر سیستم (ADMIN ROLE)
+    # Role 1: Admin (ADMIN ROLE)
     # =========================================================================
     print_header("بخش ۱: شبیه‌سازی کامل کاربر مدیر سیستم (System Administrator)")
 
@@ -90,7 +90,7 @@ def run_live_user_journey():
     target_user = next((u for u in users_list if u['role'] != 'admin'), users_list[0])
     toggle_res = client.put(f"/users/{target_user['id']}/status", json={"is_active": not target_user['is_active']}, headers=admin_headers)
     assert_status(toggle_res, 200, f"تغییر وضعیت فعال/غیرفعال کاربر #{target_user['id']}")
-    # بازگردانی وضعیت
+    # Restore state
     client.put(f"/users/{target_user['id']}/status", json={"is_active": target_user['is_active']}, headers=admin_headers)
 
     print(f"{STEP_ICON}۱.۵ مدیریت کادر درمانی (Veterinarians Directory)")
@@ -114,12 +114,12 @@ def run_live_user_journey():
     pets_list = pets_res.json()
     print(f"{SUB_ICON}تعداد کل پرونده‌های حیوانات: {len(pets_list)}")
     
-    # فیلتر گونه‌ها در فرانت‌اند
+    # Species filters in the frontend
     dogs_res = client.get("/pets", params={"species": "سگ"}, headers=admin_headers)
     assert_status(dogs_res, 200, "فیلتر اختصاصی گونه سگ")
     print(f"{SUB_ICON}تعداد سگ‌های ثبت‌شده: {len(dogs_res.json())}")
 
-    # ایجاد یک بیمار جدید توسط مدیر برای مالک دیگر (جهت آزمون ایزولاسیون RBAC مراجع)
+    # Admin creates a new patient for another owner (to test RBAC isolation)
     new_pet_res = client.post("/pets", json={
         "owner_id": other_owner["id"],
         "name": f"تست_مدیر_{rnd_suffix}",
@@ -134,7 +134,7 @@ def run_live_user_journey():
     created_pet = new_pet_res.json()
 
     print(f"{STEP_ICON}۱.۸ رزرو و مدیریت نوبت‌های درمانی (Appointments Management)")
-    # رزرو نوبت جدید با زمان تصادفی جهت اطمینان از عدم تداخل
+    # Book an appointment at a random time to check for clashes
     admin_appt_date = (date.today() + timedelta(days=random.randint(10, 60))).isoformat()
     admin_appt_time = f"{random.randint(8, 18):02d}:{random.choice(['00', '15', '30', '45'])}"
     appt_res = client.post("/appointments", json={
@@ -147,12 +147,12 @@ def run_live_user_journey():
     assert_status(appt_res, 201, "رزرو نوبت درمانی بدون تداخل")
     created_appt = appt_res.json()
 
-    # تغییر وضعیت نوبت به تأیید شده (Confirmed)
+    # Set appointment to Confirmed (Confirmed)
     confirm_res = client.put(f"/appointments/{created_appt['id']}/status", json={"status": "confirmed"}, headers=admin_headers)
     assert_status(confirm_res, 200, "تأیید نوبت درمانی توسط مدیریت")
 
     # =========================================================================
-    # نقش دوم: دامپزشک (VETERINARIAN ROLE)
+    # Role 2: Vet (VETERINARIAN ROLE)
     # =========================================================================
     print_header("بخش ۲: شبیه‌سازی کاربر دامپزشک (Veterinarian Journey)")
 
@@ -230,7 +230,7 @@ def run_live_user_journey():
     assert_status(vet_forbidden, 403, "بررسی منع دسترسی پزشک به بخش کاربران (403 Forbidden)")
 
     # =========================================================================
-    # نقش سوم: مالک حیوان خانگی (PET OWNER ROLE)
+    # Role 3: Pet Owner (PET OWNER ROLE)
     # =========================================================================
     print_header("بخش ۳: شبیه‌سازی کاربر صاحب حیوان خانگی (Pet Owner Journey)")
 
@@ -299,7 +299,7 @@ def run_live_user_journey():
     print(f"{SUB_ICON}نتیجه تریاژ مراجع: سطح {owner_ai.json()['triage_level']} - {owner_ai.json()['triage_reason']}")
 
     print(f"{STEP_ICON}۳.۸ آزمون‌های امنیتی و تفکیک دسترسی RBAC مراجع")
-    # ۱. مراجع نباید بتواند نسخه صادر کند
+    # 1. Owner must not issue a prescription
     owner_rx_forbidden = client.post("/prescriptions", json={
         "medical_record_id": created_rec["id"],
         "medicine_name": "داروی غیرمجاز",
@@ -309,7 +309,7 @@ def run_live_user_journey():
     }, headers=owner_headers)
     assert_status(owner_rx_forbidden, 403, "منع صدور نسخه توسط صاحب حیوان (403 Forbidden)")
 
-    # ۲. مراجع نباید بتواند پرونده پزشکی EMR ایجاد کند
+    # 2. Owner must not create an EMR record
     owner_emr_forbidden = client.post("/medical-records", json={
         "pet_id": owner_pet_data["id"],
         "symptoms": "تست",
@@ -318,16 +318,16 @@ def run_live_user_journey():
     }, headers=owner_headers)
     assert_status(owner_emr_forbidden, 403, "منع ایجاد پرونده پزشکی توسط مراجع (403 Forbidden)")
 
-    # ۳. مراجع نباید به حیوان دیگران دسترسی داشته باشد
+    # 3. Owner must not access another's pet
     other_pet_forbidden = client.get(f"/pets/{created_pet['id']}", headers=owner_headers)
     assert_status(other_pet_forbidden, 403, "منع دسترسی مراجع به پرونده حیوان دیگران (403 Forbidden)")
 
-    # ۴. مراجع نباید به لیست همه کاربران دسترسی داشته باشد
+    # 4. Owner must not list all users
     owner_users_forbidden = client.get("/users", headers=owner_headers)
     assert_status(owner_users_forbidden, 403, "منع دسترسی مراجع به مدیریت کاربران (403 Forbidden)")
 
     # =========================================================================
-    # پاکسازی نهایی (Clean up)
+    # Final clean up (Clean up)
     # =========================================================================
     print(f"{STEP_ICON}۴. پاکسازی رکوردهای آزمایشی ایجادشده در سناریو")
     del_res = client.delete(f"/pets/{owner_pet_data['id']}", headers=owner_headers)

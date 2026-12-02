@@ -16,7 +16,7 @@ def list_medical_records(
     limit: int = 100,
     pet_id: Optional[int] = None
 ) -> List[MedicalRecord]:
-    # لیست پرونده‌های پزشکی (صاحب پت فقط پرونده‌های حیوان خودش رو می‌بینه)
+    # List records (an owner only sees their pet's records)
     query = db.query(MedicalRecord).join(Pet)
 
     if current_user.role == UserRole.PET_OWNER.value:
@@ -36,7 +36,7 @@ def get_medical_record_by_id(
     record_id: int,
     current_user: User
 ) -> MedicalRecord:
-    # دریافت اطلاعات پرونده با بررسی مالکیت
+    # Get a record and check ownership
     record = db.query(MedicalRecord).filter(MedicalRecord.id == record_id).first()
     if not record:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Medical record not found.")
@@ -56,22 +56,22 @@ def create_medical_record(
     record_in: MedicalRecordCreate,
     current_user: User
 ) -> MedicalRecord:
-    # ثبت پرونده پزشکی جدید توسط پزشک یا ادمین
-    # ۱. بررسی دسترسی نقش
+    # Create a record by a vet or admin
+    # 1. Check the role access
     if current_user.role not in [UserRole.VETERINARIAN.value, UserRole.ADMIN.value]:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Only veterinarians or clinic admins can create medical records."
         )
 
-    # ۲. تعیین دامپزشک معاینه‌کننده
+    # 2. Set the attending vet
     if current_user.role == UserRole.VETERINARIAN.value:
         vet = db.query(Veterinarian).filter(Veterinarian.user_id == current_user.id).first()
         if not vet:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Veterinarian profile not found.")
         vet_id = vet.id
     else:
-        # ادمین می‌تونه دکتر رو مشخص کنه
+        # Admin can pick the vet
         if record_in.veterinarian_id:
             vet = db.query(Veterinarian).filter(Veterinarian.id == record_in.veterinarian_id).first()
             if not vet:
@@ -83,12 +83,12 @@ def create_medical_record(
                 raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="No veterinarian registered in system.")
             vet_id = vet.id
 
-    # ۳. بررسی وجود پت
+    # 3. Check the pet exists
     pet = db.query(Pet).filter(Pet.id == record_in.pet_id).first()
     if not pet:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Pet not found.")
 
-    # ۴. اتصال به نوبت در صورت وجود و تغییر وضعیت نوبت به پایان‌یافته
+    # 4. Link to the appointment if any, and mark it done
     if record_in.appointment_id:
         appt = db.query(Appointment).filter(Appointment.id == record_in.appointment_id).first()
         if not appt:
@@ -100,7 +100,7 @@ def create_medical_record(
             )
         appt.status = AppointmentStatus.COMPLETED.value
 
-    # ۵. ایجاد رکورد جدید در دیتابیس
+    # 5. Create the new record in the DB
     record = MedicalRecord(
         pet_id=record_in.pet_id,
         veterinarian_id=vet_id,
@@ -122,7 +122,7 @@ def update_medical_record(
     record_in: MedicalRecordUpdate,
     current_user: User
 ) -> MedicalRecord:
-    # ویرایش پرونده
+    # Edit a record
     record = get_medical_record_by_id(db, record_id, current_user)
 
     if current_user.role == UserRole.PET_OWNER.value:

@@ -2,13 +2,13 @@ import sys
 import os
 from starlette.types import ASGIApp, Scope, Receive, Send
 
-# اضافه کردن مسیر روت بک‌اند به sys.path جهت ایمپورت پکیج app
+# Add backend folder to sys.path so app imports work
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from app.main import app
 
 
-# میدل‌ویر اصلاح مسیر در محیط سرورلس ورسل
+# Fix request path on Vercel serverless
 class VercelPathFixMiddleware:
     def __init__(self, asgi_app: ASGIApp):
         self.asgi_app = asgi_app
@@ -16,7 +16,7 @@ class VercelPathFixMiddleware:
     async def __call__(self, scope: Scope, receive: Receive, send: Send):
         if scope["type"] == "http":
             headers = dict(scope.get("headers", []))
-            # ورسل مسیر اصلی درخواست را در هدر x-matched-path قرار می‌دهد
+            # Vercel puts the real request path in the x-matched-path header
             matched_path = headers.get(b"x-matched-path")
             if matched_path:
                 decoded = matched_path.decode("utf-8").split("?")[0]

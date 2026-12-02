@@ -25,10 +25,10 @@ app = FastAPI(
     redoc_url=f"{settings.API_V1_STR}/redoc",
 )
 
-# میدل‌ویر امنیتی هدرها
+# Security headers middleware
 app.add_middleware(SecurityHeadersMiddleware)
 
-# تنظیمات cors برای ارتباط فرانت‌اند و بک‌اند
+# CORS setup for frontend and backend
 if settings.BACKEND_CORS_ORIGINS:
     app.add_middleware(
         CORSMiddleware,
@@ -40,7 +40,7 @@ if settings.BACKEND_CORS_ORIGINS:
     )
 
 
-# هندلر خطای دیتابیس تا جزئیات حساس جدول‌ها لو نره
+# DB error handler so table details are not leaked
 @app.exception_handler(SQLAlchemyError)
 async def sqlalchemy_exception_handler(request: Request, exc: SQLAlchemyError):
     return JSONResponse(
@@ -68,7 +68,7 @@ def health_check():
     }
 
 
-# روت‌های سیستم
+# System routes
 app.include_router(auth.router, prefix=settings.API_V1_STR)
 app.include_router(rbac_check.router, prefix=settings.API_V1_STR)
 app.include_router(users.router, prefix=settings.API_V1_STR)

@@ -3,7 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { ProtectedRoute } from './components/protected/ProtectedRoute';
 import { DashboardLayout } from './layouts/DashboardLayout';
 
-// کامپوننت صفحات
+// Page components
 import { Login } from './pages/auth/Login';
 import { Register } from './pages/auth/Register';
 import { Dashboard } from './pages/dashboard/Dashboard';
@@ -23,11 +23,11 @@ export const App: React.FC = () => {
     <ThemeProvider>
       <BrowserRouter>
         <Routes>
-        {/* روت‌های عمومی بدون نیاز به لاگین */}
+        {/* Public routes, no login needed */}
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
 
-        {/* روت‌های داخل پنل کاربری */}
+        {/* Routes inside the user panel */}
         <Route
           element={
             <ProtectedRoute>
@@ -35,7 +35,7 @@ export const App: React.FC = () => {
             </ProtectedRoute>
           }
         >
-          {/* روت‌های مشترک بین نقش‌ها */}
+          {/* Routes shared by roles */}
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/pets" element={<PetList />} />
           <Route path="/appointments" element={<AppointmentList />} />
@@ -44,7 +44,7 @@ export const App: React.FC = () => {
           <Route path="/prescriptions" element={<PrescriptionList />} />
           <Route path="/veterinarians" element={<VetList />} />
 
-          {/* روت‌های مخصوص ادمین و دامپزشک */}
+          {/* Routes for admin and vet */}
           <Route
             path="/pet-owners"
             element={
@@ -54,7 +54,7 @@ export const App: React.FC = () => {
             }
           />
 
-          {/* روت‌های مخصوص ادمین */}
+          {/* Admin-only routes */}
           <Route
             path="/users"
             element={
@@ -73,7 +73,7 @@ export const App: React.FC = () => {
           />
         </Route>
 
-        {/* مسیرهای پیش‌فرض */}
+        {/* Default routes */}
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Routes>

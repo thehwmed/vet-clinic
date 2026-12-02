@@ -13,7 +13,7 @@ export const VetList: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
 
-  // متغیرهای فرم ثبت دامپزشک (مخصوص ادمین)
+  // New vet form fields (admin only)
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

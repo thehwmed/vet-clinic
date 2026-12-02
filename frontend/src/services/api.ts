@@ -9,7 +9,7 @@ export const api = axios.create({
   },
 });
 
-// اضافه کردن خودکار توکن کاربر به هدر درخواست‌ها
+// Auto-add the user token to request headers
 api.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('vet_clinic_token');
@@ -21,7 +21,7 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// لاگ‌اوت در صورت منقضی شدن لاگین کاربر (خطای ۴۰۱)
+// Log out if the session expired (401 error)
 api.interceptors.response.use(
   (response) => response,
   (error) => {

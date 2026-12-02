@@ -16,7 +16,7 @@ class Pet(Base):
     id = Column(Integer, primary_key=True, index=True)
     owner_id = Column(Integer, ForeignKey("pet_owners.id", ondelete="RESTRICT"), nullable=False, index=True)
     name = Column(String(100), nullable=False)
-    species = Column(String(50), nullable=False)  # سگ، گربه، پرنده و...
+    species = Column(String(50), nullable=False)  # Dog, cat, bird, etc.
     breed = Column(String(100), nullable=True)
     gender = Column(String(20), nullable=False, default=PetGender.MALE.value)
     birth_date = Column(Date, nullable=True)
@@ -24,7 +24,7 @@ class Pet(Base):
     notes = Column(Text, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
 
-    # ارتباط با سایر مدل‌ها
+    # Links to other models
     owner = relationship("PetOwner", back_populates="pets")
     appointments = relationship("Appointment", back_populates="pet", cascade="all, delete-orphan")
     medical_records = relationship("MedicalRecord", back_populates="pet")

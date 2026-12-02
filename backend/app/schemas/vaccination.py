@@ -34,7 +34,7 @@ class VaccinationResponse(BaseModel):
 
     @computed_field
     def status(self) -> str:
-        # محاسبه وضعیت واکسیناسیون بر اساس تاریخ نوبت بعدی
+        # Set vaccine status from the next-dose date
         if not self.next_due_date:
             return "completed"
         today = date.today()

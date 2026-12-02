@@ -24,7 +24,7 @@ from app.services import user_service
 router = APIRouter(tags=["Users, Veterinarians & Pet Owners"])
 
 
-# مدیریت کاربران (مخصوص ادمین)
+# User management (admin only)
 @router.get("/users", response_model=List[UserResponse])
 def get_all_users(
     skip: int = Query(0, ge=0),
@@ -48,7 +48,7 @@ def get_single_user(
     return user_service.get_user_by_id(db, user_id)
 
 
-# تغییر وضعیت فعال/غیرفعال کاربر توسط ادمین
+# Toggle a user active/inactive (admin)
 @router.put("/users/{user_id}/status", response_model=UserResponse)
 def toggle_user_active_status(
     user_id: int,
@@ -59,7 +59,7 @@ def toggle_user_active_status(
     return user_service.update_user_status(db, user_id, status_in.is_active)
 
 
-# مدیریت دامپزشکان
+# Manage vets
 @router.get("/veterinarians", response_model=List[VeterinarianResponse])
 def list_veterinarians(
     skip: int = Query(0, ge=0),
@@ -80,7 +80,7 @@ def get_veterinarian(
     return user_service.get_veterinarian_by_id(db, vet_id)
 
 
-# تعریف دامپزشک جدید توسط ادمین
+# Add a new vet (admin)
 @router.post("/veterinarians", response_model=VeterinarianResponse, status_code=status.HTTP_201_CREATED)
 def create_veterinarian(
     vet_in: VeterinarianCreate,
@@ -90,7 +90,7 @@ def create_veterinarian(
     return user_service.create_veterinarian(db, vet_in)
 
 
-# ویرایش مشخصات دامپزشک
+# Edit a vet
 @router.put("/veterinarians/{vet_id}", response_model=VeterinarianResponse)
 def update_veterinarian(
     vet_id: int,
@@ -101,7 +101,7 @@ def update_veterinarian(
     return user_service.update_veterinarian(db, vet_id, vet_in, current_user)
 
 
-# مدیریت صاحبان حیوانات
+# Manage pet owners
 @router.get("/pet-owners", response_model=List[PetOwnerResponse])
 def list_pet_owners(
     skip: int = Query(0, ge=0),
@@ -125,7 +125,7 @@ def get_pet_owner(
     return owner
 
 
-# ویرایش پروفایل صاحب حیوان
+# Edit a pet owner profile
 @router.put("/pet-owners/{owner_id}", response_model=PetOwnerResponse)
 def update_pet_owner(
     owner_id: int,

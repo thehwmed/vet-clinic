@@ -12,7 +12,7 @@ export const PrescriptionList: React.FC = () => {
   const [prescriptions, setPrescriptions] = useState<Prescription[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // وضعیت و فیلدهای مودال ثبت نسخه
+  // New prescription modal state and fields
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [records, setRecords] = useState<MedicalRecord[]>([]);
   const [selectedRecordId, setSelectedRecordId] = useState<number | ''>('');

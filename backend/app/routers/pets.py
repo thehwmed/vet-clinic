@@ -11,7 +11,7 @@ from app.services import pet_service
 router = APIRouter(prefix="/pets", tags=["Pets Management"])
 
 
-# گرفتن لیست پت‌ها با فیلتر گونه، صاحب و سرچ نام یا نژاد
+# List pets, filter by species, owner, name or breed
 @router.get("", response_model=List[PetResponse])
 def get_pets(
     skip: int = Query(0, ge=0),
@@ -33,7 +33,7 @@ def get_pets(
     )
 
 
-# ثبت پت جدید
+# Register a new pet
 @router.post("", response_model=PetResponse, status_code=status.HTTP_201_CREATED)
 def create_pet(
     pet_in: PetCreate,
@@ -43,7 +43,7 @@ def create_pet(
     return pet_service.create_pet(db, pet_in=pet_in, current_user=current_user)
 
 
-# گرفتن مشخصات یک پت
+# Get one pet
 @router.get("/{pet_id}", response_model=PetResponse)
 def get_pet(
     pet_id: int,
@@ -53,7 +53,7 @@ def get_pet(
     return pet_service.get_pet_by_id(db, pet_id=pet_id, current_user=current_user)
 
 
-# ویرایش مشخصات پت
+# Edit a pet
 @router.put("/{pet_id}", response_model=PetResponse)
 def update_pet(
     pet_id: int,
@@ -64,7 +64,7 @@ def update_pet(
     return pet_service.update_pet(db, pet_id=pet_id, pet_in=pet_in, current_user=current_user)
 
 
-# حذف پت
+# Delete a pet
 @router.delete("/{pet_id}")
 def delete_pet(
     pet_id: int,

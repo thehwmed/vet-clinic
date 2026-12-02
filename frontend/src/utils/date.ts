@@ -1,4 +1,4 @@
-// توابع کمکی تبدیل تاریخ میلادی به شمسی
+// Helpers to convert Gregorian to Jalali dates
 
 export const toPersianDigits = (num: number | string): string => {
   const farsiDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
@@ -16,7 +16,7 @@ export const JALALI_WEEK_DAYS = [
   'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه', 'شنبه'
 ];
 
-// الگوریتم تبدیل میلادی به شمسی
+// Gregorian to Jalali conversion
 export function gregorianToJalali(gy: number, gm: number, gd: number): { jy: number; jm: number; jd: number } {
   const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
   let gy2 = gm > 2 ? gy + 1 : gy;
@@ -34,7 +34,7 @@ export function gregorianToJalali(gy: number, gm: number, gd: number): { jy: num
   return { jy, jm, jd };
 }
 
-// تبدیل تاریخ شمسی به میلادی
+// Jalali to Gregorian conversion
 export function jalaliToGregorian(jy: number, jm: number, jd: number): { gy: number; gm: number; gd: number } {
   let jy_adj = jy + 1595;
   let days = -355668 + 365 * jy_adj + Math.floor(jy_adj / 33) * 8 + Math.floor(((jy_adj % 33) + 3) / 4) + jd + (jm < 7 ? (jm - 1) * 31 : (jm - 7) * 30 + 186);
@@ -62,11 +62,11 @@ export function jalaliToGregorian(jy: number, jm: number, jd: number): { gy: num
   return { gy, gm, gd };
 }
 
-// تابع فرمت‌دهی تاریخ شمسی برای نمایش در جدول‌ها و کارت‌ها
+// Format a Jalali date for tables and cards
 export function formatShamsi(dateInput: string | Date | null | undefined, format: 'long' | 'short' | 'with-time' = 'long'): string {
   if (!dateInput) return '—';
 
-  // بررسی رشته تاریخ میلادی یا آبجکت Date
+  // Check for a Gregorian date string or a Date object
   let gy: number, gm: number, gd: number;
   let hours = 0, minutes = 0;
 
@@ -120,7 +120,7 @@ export function formatShamsi(dateInput: string | Date | null | undefined, format
   return `${toPersianDigits(jd)} ${JALALI_MONTH_NAMES[jm - 1]} ${toPersianDigits(jy)}`;
 }
 
-// نمایش تاریخ امروز شمسی به همراه نام روز
+// Show today's Jalali date with the weekday
 export function getTodayShamsiString(): string {
   const now = new Date();
   const dayOfWeek = JALALI_WEEK_DAYS[now.getDay()];

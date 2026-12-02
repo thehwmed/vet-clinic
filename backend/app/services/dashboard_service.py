@@ -17,10 +17,10 @@ from app.schemas.dashboard import (
 
 
 def get_dashboard_stats(db: Session, current_user: User) -> DashboardResponse:
-    # محاسبه آمار صفحه داشبورد بر اساس نقش کاربر
+    # Build dashboard stats based on the user role
     today = date.today()
 
-    # ۱. داشبورد مدیر سیستم
+    # 1. Admin dashboard
     if current_user.role == UserRole.ADMIN.value:
         total_users = db.query(User).count()
         total_veterinarians = db.query(Veterinarian).count()
@@ -28,7 +28,7 @@ def get_dashboard_stats(db: Session, current_user: User) -> DashboardResponse:
         total_pets = db.query(Pet).count()
         total_appointments = db.query(Appointment).count()
 
-        # دسته‌بندی نوبت‌ها بر اساس وضعیت
+        # Group appointments by status
         status_counts = db.query(
             Appointment.status, func.count(Appointment.id)
         ).group_by(Appointment.status).all()
@@ -51,7 +51,7 @@ def get_dashboard_stats(db: Session, current_user: User) -> DashboardResponse:
             )
         )
 
-    # ۲. داشبورد دامپزشک
+    # 2. Vet dashboard
     elif current_user.role == UserRole.VETERINARIAN.value:
         vet = db.query(Veterinarian).filter(Veterinarian.user_id == current_user.id).first()
         if not vet:
@@ -88,7 +88,7 @@ def get_dashboard_stats(db: Session, current_user: User) -> DashboardResponse:
             )
         )
 
-    # ۳. داشبورد صاحب حیوان
+    # 3. Pet owner dashboard
     else:
         owner = db.query(PetOwner).filter(PetOwner.user_id == current_user.id).first()
         if not owner:

@@ -17,7 +17,7 @@ def list_vaccinations(
     pet_id: Optional[int] = None,
     status_filter: Optional[str] = None
 ) -> List[Vaccination]:
-    # لیست واکسن‌ها (صاحب فقط واکسن‌های پت خودشو می‌بینه)
+    # List vaccines (an owner only sees their pet's)
     query = db.query(Vaccination).join(Pet)
 
     if current_user.role == UserRole.PET_OWNER.value:
@@ -47,7 +47,7 @@ def get_vaccination_by_id(
     vaccination_id: int,
     current_user: User
 ) -> Vaccination:
-    # دریافت سابقه واکسن بر اساس آیدی
+    # Get a vaccine record by id
     vac = db.query(Vaccination).filter(Vaccination.id == vaccination_id).first()
     if not vac:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Vaccination record not found.")
@@ -64,14 +64,14 @@ def create_vaccination(
     vac_in: VaccinationCreate,
     current_user: User
 ) -> Vaccination:
-    # ثبت واکسیناسیون توسط پزشک یا ادمین
+    # Add a vaccination (vet or admin)
     if current_user.role not in [UserRole.VETERINARIAN.value, UserRole.ADMIN.value]:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Only veterinarians or clinic admins can record vaccinations."
         )
 
-    # پیدا کردن آیدی پزشک
+    # Find the vet id
     if current_user.role == UserRole.VETERINARIAN.value:
         vet = db.query(Veterinarian).filter(Veterinarian.user_id == current_user.id).first()
         if not vet:
@@ -83,7 +83,7 @@ def create_vaccination(
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="No veterinarian registered in system.")
         vet_id = vet.id
 
-    # بررسی پت
+    # Check the pet
     pet = db.query(Pet).filter(Pet.id == vac_in.pet_id).first()
     if not pet:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Pet not found.")
@@ -114,7 +114,7 @@ def update_vaccination(
     vac_in: VaccinationUpdate,
     current_user: User
 ) -> Vaccination:
-    # ویرایش سابقه واکسن
+    # Edit a vaccine record
     vac = get_vaccination_by_id(db, vaccination_id, current_user)
 
     if current_user.role == UserRole.PET_OWNER.value:
@@ -139,7 +139,7 @@ def delete_vaccination(
     vaccination_id: int,
     current_user: User
 ) -> dict:
-    # حذف رکورد واکسن توسط کادر کلینیک
+    # Delete a vaccine record by clinic staff
     vac = get_vaccination_by_id(db, vaccination_id, current_user)
     if current_user.role == UserRole.PET_OWNER.value:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied.")

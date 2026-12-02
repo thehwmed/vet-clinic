@@ -33,7 +33,7 @@ class Settings(BaseSettings):
             return v
         raise ValueError(v)
 
-    # AI Configuration (Optional assistant module)
+    # AI Configuration 
     AI_API_KEY: str = ""
     AI_MODEL_NAME: str = "gemini-1.5-flash"
 

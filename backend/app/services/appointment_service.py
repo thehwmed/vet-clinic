@@ -23,7 +23,7 @@ def list_appointments(
     pet_id: Optional[int] = None,
     search: Optional[str] = None
 ) -> List[Appointment]:
-    # لیست نوبت‌ها همراه با فیلترهای تاریخ، دکتر و نقش کاربر
+    # List appointments with date, vet and role filters
     query = db.query(Appointment).join(Pet).join(Veterinarian)
 
     if current_user.role == UserRole.PET_OWNER.value:
@@ -37,7 +37,7 @@ def list_appointments(
             return []
         query = query.filter(Appointment.veterinarian_id == vet.id)
     else:
-        # ادمین می‌تونه نوبت‌های یک پزشک خاص رو فیلتر کنه
+        # Admin can filter by a specific vet
         if veterinarian_id is not None:
             query = query.filter(Appointment.veterinarian_id == veterinarian_id)
 
@@ -72,7 +72,7 @@ def list_appointments(
 
 
 def get_appointment_by_id(db: Session, appt_id: int, current_user: User) -> Appointment:
-    # گرفتن اطلاعات یک نوبت با بررسی سطح دسترسی
+    # Get one appointment and check access
     appt = db.query(Appointment).filter(Appointment.id == appt_id).first()
     if not appt:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Appointment not found.")
@@ -88,13 +88,13 @@ def get_appointment_by_id(db: Session, appt_id: int, current_user: User) -> Appo
 
 
 def create_appointment(db: Session, appt_in: AppointmentCreate, current_user: User) -> Appointment:
-    # رزرو نوبت جدید همراه با بررسی عدم تداخل زمانی دکتر
-    # ۱. بررسی وجود پت
+    # Book an appointment and check the vet has no clash
+    # 1. Check the pet exists
     pet = db.query(Pet).filter(Pet.id == appt_in.pet_id).first()
     if not pet:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Pet not found.")
 
-    # صاحب حیوان فقط برای پت خودش می‌تونه نوبت بگیره
+    # An owner can only book for their own pet
     if current_user.role == UserRole.PET_OWNER.value:
         if pet.owner.user_id != current_user.id:
             raise HTTPException(
@@ -102,14 +102,14 @@ def create_appointment(db: Session, appt_in: AppointmentCreate, current_user: Us
                 detail="You can only book appointments for your own pets."
             )
 
-    # ۲. بررسی فعال بودن دامپزشک
+    # 2. Check the vet is active
     vet = db.query(Veterinarian).filter(Veterinarian.id == appt_in.veterinarian_id).first()
     if not vet:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Veterinarian not found.")
     if not vet.user.is_active:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Selected veterinarian is inactive.")
 
-    # ۳. بررسی تداخل زمانی (نباید دو تا نوبت همزمان برای یک دکتر ثبت بشه)
+    # 3. Check for time clash (no two bookings for one vet at once)
     existing = db.query(Appointment).filter(
         Appointment.veterinarian_id == appt_in.veterinarian_id,
         Appointment.appointment_date == appt_in.appointment_date,
@@ -144,7 +144,7 @@ def update_appointment_status(
     status_in: AppointmentStatusUpdate,
     current_user: User
 ) -> Appointment:
-    # تغییر وضعیت نوبت (تأیید، اتمام، لغو)
+    # Change status (confirm, done, cancel)
     appt = get_appointment_by_id(db, appt_id, current_user)
 
     target_status = status_in.status.lower().strip()
@@ -155,7 +155,7 @@ def update_appointment_status(
             detail=f"Invalid status. Must be one of: {', '.join(valid_statuses)}"
         )
 
-    # صاحب حیوان فقط اجازه داره نوبتش رو لغو کنه
+    # An owner can only cancel their own appointment
     if current_user.role == UserRole.PET_OWNER.value:
         if target_status != AppointmentStatus.CANCELLED.value:
             raise HTTPException(
@@ -173,7 +173,7 @@ def update_appointment_status(
 
 
 def delete_appointment(db: Session, appt_id: int, current_user: User) -> dict:
-    # حذف نوبت
+    # Delete an appointment
     appt = get_appointment_by_id(db, appt_id, current_user)
     if current_user.role == UserRole.PET_OWNER.value and appt.status not in [AppointmentStatus.PENDING.value, AppointmentStatus.CANCELLED.value]:
         raise HTTPException(

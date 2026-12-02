@@ -8,12 +8,12 @@ from app.core.security import get_password_hash, verify_password
 
 
 def get_user_by_email(db: Session, email: str) -> Optional[User]:
-    # پیدا کردن کاربر بر اساس ایمیل یکتا
+    # Find a user by unique email
     return db.query(User).filter(User.email == email.lower().strip()).first()
 
 
 def authenticate_user(db: Session, email: str, password: str) -> Optional[User]:
-    # احراز هویت با ایمیل و پسورد
+    # Authenticate with email and password
     user = get_user_by_email(db, email)
     if not user:
         return None
@@ -28,8 +28,8 @@ def authenticate_user(db: Session, email: str, password: str) -> Optional[User]:
 
 
 def register_user(db: Session, user_in: UserRegister) -> User:
-    # ثبت نام کاربر جدید و ساخت پروفایل متناسب با نقش
-    # ۱. چک کردن تکراری نبودن ایمیل
+    # Register a new user and build a profile for the role
+    # 1. Check the email is not a duplicate
     normalized_email = user_in.email.lower().strip()
     existing_user = get_user_by_email(db, normalized_email)
     if existing_user:
@@ -38,7 +38,7 @@ def register_user(db: Session, user_in: UserRegister) -> User:
             detail="A user with this email address already exists."
         )
 
-    # ۲. استانداردسازی و اعتبارسنجی نقش
+    # 2. Normalize and validate the role
     role = user_in.role.lower().strip()
     valid_roles = [r.value for r in UserRole]
     if role not in valid_roles:
@@ -47,7 +47,7 @@ def register_user(db: Session, user_in: UserRegister) -> User:
             detail=f"Invalid role. Must be one of: {', '.join(valid_roles)}"
         )
 
-    # ۳. اعتبارسنجی فیلدهای مربوط به دامپزشک
+    # 3. Validate vet fields
     if role == UserRole.VETERINARIAN.value:
         if not user_in.specialty:
             raise HTTPException(
@@ -59,7 +59,7 @@ def register_user(db: Session, user_in: UserRegister) -> User:
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="License number is required for veterinarians."
             )
-        # چک کردن تکراری نبودن شماره نظام دامپزشکی
+        # Check the vet license number is not a duplicate
         existing_license = db.query(Veterinarian).filter(
             Veterinarian.license_number == user_in.license_number.strip()
         ).first()
@@ -69,7 +69,7 @@ def register_user(db: Session, user_in: UserRegister) -> User:
                 detail="A veterinarian with this license number already exists."
             )
 
-    # ۴. هش پسورد و ثبت در دیتابیس
+    # 4. Hash the password and save to the DB
     hashed_password = get_password_hash(user_in.password)
     user = User(
         email=normalized_email,
@@ -78,9 +78,9 @@ def register_user(db: Session, user_in: UserRegister) -> User:
         is_active=True
     )
     db.add(user)
-    db.flush()  # برای گرفتن آیدی تولید شده
+    db.flush()  # To get the new id
 
-    # ۵. ایجاد پروفایل مشخصات متناسب با نقش
+    # 5. Create a profile for the role
     if role == UserRole.PET_OWNER.value:
         pet_owner = PetOwner(
             user_id=user.id,
@@ -101,7 +101,7 @@ def register_user(db: Session, user_in: UserRegister) -> User:
         )
         db.add(vet)
     elif role == UserRole.ADMIN.value:
-        # ادمین هم اطلاعات تماسی در جدول مربوطه ذخیره میکند
+        # Admin also stores contact info in that table
         pet_owner = PetOwner(
             user_id=user.id,
             first_name=user_in.first_name.strip(),

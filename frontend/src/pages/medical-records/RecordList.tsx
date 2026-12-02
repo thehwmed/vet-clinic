@@ -14,7 +14,7 @@ export const RecordList: React.FC = () => {
   const [records, setRecords] = useState<MedicalRecord[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // متغیرهای فرم مودال
+  // Modal form fields
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isAIModalOpen, setIsAIModalOpen] = useState(false);
   const [pets, setPets] = useState<Pet[]>([]);

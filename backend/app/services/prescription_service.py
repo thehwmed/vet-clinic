@@ -17,8 +17,8 @@ def list_prescriptions(
     medical_record_id: Optional[int] = None,
     pet_id: Optional[int] = None
 ) -> List[Prescription]:
-    # لیست نسخه‌ها با بررسی سطح دسترسی کاربر
-    # صاحب پت فقط نسخه‌های حیوان خودش رو می‌بینه ولی دکتر و ادمین همه رو می‌تونن ببینن
+    # List prescriptions with access check
+    # An owner only sees their pet's prescriptions; vet and admin see all
     query = db.query(Prescription).join(MedicalRecord).join(Pet)
 
     if current_user.role == UserRole.PET_OWNER.value:
@@ -41,7 +41,7 @@ def get_prescription_by_id(
     prescription_id: int,
     current_user: User
 ) -> Prescription:
-    # دریافت اطلاعات یک نسخه و چک کردن دسترسی صاحب پت
+    # Get one prescription and check the owner's access
     presc = db.query(Prescription).filter(Prescription.id == prescription_id).first()
     if not presc:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Prescription not found.")
@@ -61,14 +61,14 @@ def create_prescription(
     presc_in: PrescriptionCreate,
     current_user: User
 ) -> Prescription:
-    # ثبت نسخه جدید برای پرونده پزشکی (فقط توسط دامپزشک یا ادمین)
+    # Create a prescription for a record (vet or admin only)
     if current_user.role not in [UserRole.VETERINARIAN.value, UserRole.ADMIN.value]:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Only veterinarians or clinic admins can issue prescriptions."
         )
 
-    # بررسی معتبر بودن پرونده پزشکی
+    # Check the medical record is valid
     record = db.query(MedicalRecord).filter(MedicalRecord.id == presc_in.medical_record_id).first()
     if not record:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Medical record not found.")
@@ -93,7 +93,7 @@ def update_prescription(
     presc_in: PrescriptionUpdate,
     current_user: User
 ) -> Prescription:
-    # ویرایش مشخصات نسخه
+    # Edit a prescription
     presc = get_prescription_by_id(db, prescription_id, current_user)
 
     if current_user.role == UserRole.PET_OWNER.value:
@@ -120,7 +120,7 @@ def delete_prescription(
     prescription_id: int,
     current_user: User
 ) -> dict:
-    # حذف نسخه توسط دامپزشک یا ادمین
+    # Delete a prescription (vet or admin)
     presc = get_prescription_by_id(db, prescription_id, current_user)
     if current_user.role == UserRole.PET_OWNER.value:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied.")

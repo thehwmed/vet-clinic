@@ -17,7 +17,7 @@ class MedicalRecord(Base):
     treatment = Column(Text, nullable=False)
     notes = Column(Text, nullable=True)
 
-    # ارتباط با سایر مدل‌ها
+    # Links to other models
     pet = relationship("Pet", back_populates="medical_records")
     veterinarian = relationship("Veterinarian", back_populates="medical_records")
     appointment = relationship("Appointment", back_populates="medical_record")

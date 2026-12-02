@@ -15,7 +15,7 @@ from app.services import prescription_service
 router = APIRouter(prefix="/prescriptions", tags=["Prescriptions Management"])
 
 
-# لیست نسخه‌ها
+# List prescriptions
 @router.get("", response_model=List[PrescriptionResponse])
 def get_prescriptions(
     skip: int = Query(0, ge=0),
@@ -35,7 +35,7 @@ def get_prescriptions(
     )
 
 
-# صدور نسخه جدید برای پرونده پزشکی توسط پزشک یا ادمین
+# Issue a new prescription for a record (vet or admin)
 @router.post("", response_model=PrescriptionResponse, status_code=status.HTTP_201_CREATED)
 def create_prescription(
     presc_in: PrescriptionCreate,
@@ -45,7 +45,7 @@ def create_prescription(
     return prescription_service.create_prescription(db, presc_in=presc_in, current_user=current_user)
 
 
-# مشاهده مشخصات یک نسخه
+# View one prescription
 @router.get("/{prescription_id}", response_model=PrescriptionResponse)
 def get_prescription(
     prescription_id: int,
@@ -59,7 +59,7 @@ def get_prescription(
     )
 
 
-# ویرایش اطلاعات نسخه
+# Edit a prescription
 @router.put("/{prescription_id}", response_model=PrescriptionResponse)
 def update_prescription(
     prescription_id: int,
@@ -75,7 +75,7 @@ def update_prescription(
     )
 
 
-# حذف نسخه توسط کادر کلینیک
+# Delete a prescription by clinic staff
 @router.delete("/{prescription_id}")
 def delete_prescription(
     prescription_id: int,

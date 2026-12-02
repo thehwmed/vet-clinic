@@ -1,1 +1,1 @@
-# ماژول‌های تنظیمات، امنیت و پیش‌نیازها
+# Settings, security and dependency modules

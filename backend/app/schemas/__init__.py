@@ -1,1 +1,1 @@
-# اسکیماهای اعتبارسنجی Pydantic
+# Pydantic validation schemas

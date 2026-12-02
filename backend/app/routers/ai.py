@@ -87,7 +87,7 @@ def test_connection(
 def get_common_symptoms(
     current_user: User = Depends(get_current_active_user),
 ):
-    # گرفتن لیست علائم شایع بیماری‌ها برای فرم
+    # Get common symptoms for the form
     return VeterinaryAIService.get_common_symptoms()
 
 
@@ -97,8 +97,8 @@ def analyze_symptoms(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
-    # تحلیل علائم حیوان با سیستم خبره بر اساس قوانین ثبت شده
-    # در صورت ارائه شناسه حیوان، اطلاعات پرونده از پایگاه داده بازیابی و اعتبارسنجی می‌شود
+    # Analyze symptoms with the rule-based expert system
+    # If a pet id is given, load and check its record from the DB
     if request.pet_id:
         pet = db.query(Pet).filter(Pet.id == request.pet_id).first()
         if not pet:
@@ -107,7 +107,7 @@ def analyze_symptoms(
                 detail="بیمار مورد نظر در سامانه یافت نشد."
             )
 
-        # اگر کاربر مالک حیوان است، تنها به حیوانات خود دسترسی دارد
+        # If the user owns the pet, they only see their own pets
         if current_user.role == UserRole.PET_OWNER:
             if not current_user.pet_owner or pet.owner_id != current_user.pet_owner.id:
                 raise HTTPException(
@@ -115,7 +115,7 @@ def analyze_symptoms(
                     detail="شما فقط مجاز به درخواست ارزیابی هوشمند برای حیوانات تحت سرپرستی خود هستید."
                 )
 
-        # تکمیل خودکار اطلاعات پرونده در صورت عدم ورود در فرم
+        # Auto-fill record data when not given in the form
         if not request.species:
             request.species = pet.species
         if not request.breed and pet.breed:
@@ -129,7 +129,7 @@ def analyze_symptoms(
             months = (today.year - pet.birth_date.year) * 12 + (today.month - pet.birth_date.month)
             request.age_months = max(0, months)
 
-    # اجرای تحلیل بالینی با موتور استنتاج (با استفاده از تنظیمات متمرکز کلینیک)
+    # Run the clinical analysis engine (using clinic settings)
     try:
         response = VeterinaryAIService.analyze_symptoms(request, db=db)
         return response

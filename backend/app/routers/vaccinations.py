@@ -15,7 +15,7 @@ from app.services import vaccination_service
 router = APIRouter(prefix="/vaccinations", tags=["Vaccinations Management"])
 
 
-# لیست واکسن‌ها
+# List vaccines
 @router.get("", response_model=List[VaccinationResponse])
 def get_vaccinations(
     skip: int = Query(0, ge=0),
@@ -35,7 +35,7 @@ def get_vaccinations(
     )
 
 
-# ثبت واکسیناسیون جدید توسط پزشک یا ادمین
+# Add a vaccination (vet or admin)
 @router.post("", response_model=VaccinationResponse, status_code=status.HTTP_201_CREATED)
 def create_vaccination(
     vac_in: VaccinationCreate,
@@ -45,7 +45,7 @@ def create_vaccination(
     return vaccination_service.create_vaccination(db, vac_in=vac_in, current_user=current_user)
 
 
-# مشاهده مشخصات یک رکورد واکسن
+# View one vaccine record
 @router.get("/{vaccination_id}", response_model=VaccinationResponse)
 def get_vaccination(
     vaccination_id: int,
@@ -55,7 +55,7 @@ def get_vaccination(
     return vaccination_service.get_vaccination_by_id(db, vaccination_id=vaccination_id, current_user=current_user)
 
 
-# ویرایش سابقه واکسن
+# Edit a vaccine record
 @router.put("/{vaccination_id}", response_model=VaccinationResponse)
 def update_vaccination(
     vaccination_id: int,
@@ -71,7 +71,7 @@ def update_vaccination(
     )
 
 
-# حذف واکسن توسط کادر کلینیک
+# Delete a vaccine by clinic staff
 @router.delete("/{vaccination_id}")
 def delete_vaccination(
     vaccination_id: int,

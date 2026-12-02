@@ -20,7 +20,7 @@ class SymptomAnalysisRequest(BaseModel):
     additional_notes: Optional[str] = Field(None, description="شرح حال تکمیلی یا روند پیشرفت علائم")
     duration_days: Optional[int] = Field(None, ge=0, description="تعداد روزهای سپری شده از شروع علائم")
     vital_signs: Optional[VitalSigns] = None
-    # تنظیمات اختیاری مدل ابری (Cloud LLM)
+    # Optional cloud model settings (Cloud LLM)
     api_key: Optional[str] = Field(None, description="کلید API اختصاصی کاربر جهت تحلیل عمیق ابری")
     provider: Optional[str] = Field("local", description="ارائه‌دهنده: local, gemini, openai_compatible")
     model_name: Optional[str] = Field(None, description="نام مدل هوش مصنوعی (مانند gemini-1.5-flash یا deepseek-chat)")

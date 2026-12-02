@@ -19,7 +19,7 @@ def list_users(
     role: Optional[str] = None,
     search: Optional[str] = None
 ) -> List[User]:
-    # لیست کردن تمام کاربران سیستم با امکان فیلتر (فقط مخصوص ادمین)
+    # List all users with filters (admin only)
     query = db.query(User)
     if role:
         query = query.filter(User.role == role.lower().strip())
@@ -30,7 +30,7 @@ def list_users(
 
 
 def get_user_by_id(db: Session, user_id: int) -> User:
-    # گرفتن اطلاعات یک کاربر بر اساس شناسه کاربری
+    # Get one user by id
     user = db.query(User).filter(User.id == user_id).first()
     if not user:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
@@ -38,7 +38,7 @@ def get_user_by_id(db: Session, user_id: int) -> User:
 
 
 def update_user_status(db: Session, user_id: int, is_active: bool) -> User:
-    # فعال یا غیرفعال کردن اکانت کاربر
+    # Enable or disable a user
     user = get_user_by_id(db, user_id)
     user.is_active = is_active
     db.commit()
@@ -46,14 +46,14 @@ def update_user_status(db: Session, user_id: int, is_active: bool) -> User:
     return user
 
 
-# متدهای مربوط به دامپزشکان
+# Vet methods
 def list_veterinarians(
     db: Session,
     skip: int = 0,
     limit: int = 100,
     search: Optional[str] = None
 ) -> List[Veterinarian]:
-    # گرفتن لیست تمام دامپزشک‌های فعال در سامانه
+    # List all active vets
     query = db.query(Veterinarian).join(User).filter(User.is_active.is_(True))
     if search:
         search_fmt = f"%{search.strip()}%"
@@ -69,7 +69,7 @@ def list_veterinarians(
 
 
 def get_veterinarian_by_id(db: Session, vet_id: int) -> Veterinarian:
-    # گرفتن مشخصات یک دامپزشک
+    # Get one vet
     vet = db.query(Veterinarian).filter(Veterinarian.id == vet_id).first()
     if not vet:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Veterinarian not found")
@@ -77,7 +77,7 @@ def get_veterinarian_by_id(db: Session, vet_id: int) -> Veterinarian:
 
 
 def create_veterinarian(db: Session, vet_in: VeterinarianCreate) -> Veterinarian:
-    # تعریف دامپزشک جدید در سامانه توسط ادمین
+    # Add a new vet (admin)
     normalized_email = vet_in.email.lower().strip()
     existing_user = db.query(User).filter(User.email == normalized_email).first()
     if existing_user:
@@ -95,7 +95,7 @@ def create_veterinarian(db: Session, vet_in: VeterinarianCreate) -> Veterinarian
             detail="A veterinarian with this license number already exists."
         )
 
-    # ایجاد رکورد کاربر در جدول اصلی
+    # Create the user row in the main table
     user = User(
         email=normalized_email,
         password_hash=get_password_hash(vet_in.password),
@@ -105,7 +105,7 @@ def create_veterinarian(db: Session, vet_in: VeterinarianCreate) -> Veterinarian
     db.add(user)
     db.flush()
 
-    # ساخت مشخصات تکمیلی دامپزشک
+    # Build the vet profile
     vet = Veterinarian(
         user_id=user.id,
         first_name=vet_in.first_name.strip(),
@@ -126,7 +126,7 @@ def update_veterinarian(
     vet_in: VeterinarianUpdate,
     current_user: User
 ) -> Veterinarian:
-    # ویرایش مشخصات دامپزشک (توسط خود پزشک یا ادمین کلینیک)
+    # Edit a vet (by the vet or the admin)
     vet = get_veterinarian_by_id(db, vet_id)
     if current_user.role != UserRole.ADMIN.value and current_user.id != vet.user_id:
         raise HTTPException(
@@ -135,7 +135,7 @@ def update_veterinarian(
         )
 
     if vet_in.license_number and vet_in.license_number.strip() != vet.license_number:
-        # چک کردن تکراری نبودن شماره نظام پزشکی جدید
+        # Check the new license number is not a duplicate
         existing_license = db.query(Veterinarian).filter(
             Veterinarian.license_number == vet_in.license_number.strip()
         ).first()
@@ -160,14 +160,14 @@ def update_veterinarian(
     return vet
 
 
-# متدهای مربوط به صاحبان حیوانات
+# Pet owner methods
 def list_pet_owners(
     db: Session,
     skip: int = 0,
     limit: int = 100,
     search: Optional[str] = None
 ) -> List[PetOwner]:
-    # لیست صاحبان پت برای ادمین و دامپزشکان
+    # List pet owners for admin and vets
     query = db.query(PetOwner)
     if search:
         search_fmt = f"%{search.strip()}%"
@@ -182,7 +182,7 @@ def list_pet_owners(
 
 
 def get_pet_owner_by_id(db: Session, owner_id: int) -> PetOwner:
-    # گرفتن اطلاعات یک صاحب پت
+    # Get one pet owner
     owner = db.query(PetOwner).filter(PetOwner.id == owner_id).first()
     if not owner:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Pet owner not found")
@@ -195,7 +195,7 @@ def update_pet_owner(
     owner_in: PetOwnerUpdate,
     current_user: User
 ) -> PetOwner:
-    # ویرایش اطلاعات صاحب پت (توسط خودش یا ادمین)
+    # Edit a pet owner (by self or admin)
     owner = get_pet_owner_by_id(db, owner_id)
     if current_user.role != UserRole.ADMIN.value and current_user.id != owner.user_id:
         raise HTTPException(

@@ -21,7 +21,7 @@ class User(Base):
     is_active = Column(Boolean, default=True, nullable=False)
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
 
-    # ارتباط یک‌به‌یک با پروفایل‌ها
+    # One-to-one link to profiles
     pet_owner = relationship("PetOwner", back_populates="user", uselist=False, cascade="all, delete-orphan")
     veterinarian = relationship("Veterinarian", back_populates="user", uselist=False, cascade="all, delete-orphan")
 

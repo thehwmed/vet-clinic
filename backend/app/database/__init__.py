@@ -1,4 +1,4 @@
-# مدیریت سشن و مدل پایه دیتابیس
+# DB session handling and base model
 
 from app.database.database import engine, SessionLocal, get_db
 from app.database.base import Base

@@ -1,4 +1,4 @@
-# اسکریپت ساخت داده‌های اولیه کلینیک دامپزشکی (داده‌های تستی و فارسی پروژه)
+# Create initial clinic data (test data for the project)
 import sys
 from datetime import date, time, timedelta, datetime, timezone
 from sqlalchemy import text
@@ -21,7 +21,7 @@ if hasattr(sys.stdout, "reconfigure"):
 
 
 def purge_database(db: Session):
-    # پاکسازی تمام جدول‌های دیتابیس و ریست کردن آیدی‌ها به ۱
+    # Clear all tables and reset ids to 1
     print("[INFO] Purging existing database tables and restarting identity sequences...")
     truncate_sql = text("""
         TRUNCATE TABLE 
@@ -60,7 +60,7 @@ def seed_database(purge: bool = True):
         db.refresh(admin)
         print("  [+] Created Admin: admin@vetclinic.com / Admin123! (مدیر ارشد سامانه)")
 
-        # 2. Veterinarians (کادر درمانی و متخصصین دامپزشکی)
+        # 2. Veterinarians
         # Vet 1: Dr. Sara Ahmadi (vet@vetclinic.com)
         vet_user1 = User(
             email="vet@vetclinic.com",
@@ -129,7 +129,7 @@ def seed_database(purge: bool = True):
         db.refresh(vet3)
         print("  [+] Created 3 Veterinarians (دکتر سارا احمدی، دکتر آرش کریمی، دکتر پریسا نادری)")
 
-        # 3. Pet Owners (سرپرستان و مالکان حیوانات)
+        # 3. Pet Owners
         # Owner 1: Ali Hosseini (owner@vetclinic.com)
         owner_user1 = User(
             email="owner@vetclinic.com",
@@ -217,7 +217,7 @@ def seed_database(purge: bool = True):
         db.refresh(owner4)
         print("  [+] Created 4 Pet Owners (علی حسینی، مریم رضایی، رضا کاظمی، الناز شریفی)")
 
-        # 4. Pets (پرونده حیوانات خانگی با مشخصات دقیق فارسی)
+        # 4. Pets
         today = date.today()
 
         # Pets for Ali Hosseini (owner1)
@@ -314,7 +314,7 @@ def seed_database(purge: bool = True):
             db.refresh(p)
         print("  [+] Created 8 Persian Pets (میلو، برفی، تدی، فندق، طلا، سیمبا، مکس، پشمک)")
 
-        # 5. Appointments (نوبت‌های درمانگاهی در وضعیت‌های گوناگون)
+        # 5. Appointments in different states
         # Appt 1: Confirmed tomorrow for Milo with Dr. Sara Ahmadi
         app1 = Appointment(
             pet_id=pet_milo.id,
@@ -376,7 +376,7 @@ def seed_database(purge: bool = True):
             db.refresh(a)
         print("  [+] Created 5 Persian Appointments (تأییدشده، در انتظار، تکمیل‌شده)")
 
-        # 6. Medical Records (پرونده‌های بالینی الکترونیک EMR)
+        # 6. Medical Records (EMR)
         # Record 1: For Max (app3)
         rec1 = MedicalRecord(
             pet_id=pet_max.id,
@@ -407,7 +407,7 @@ def seed_database(purge: bool = True):
         db.refresh(rec2)
         print("  [+] Created 2 EMR Medical Records with comprehensive Persian clinical details")
 
-        # 7. Prescriptions (نسخه‌های دارویی الکترونیک متصل به پرونده)
+        # 7. Prescriptions linked to records
         # Prescriptions for Max (rec1)
         rx1 = Prescription(
             medical_record_id=rec1.id,
@@ -440,7 +440,7 @@ def seed_database(purge: bool = True):
         db.commit()
         print("  [+] Created 3 Persian Prescriptions linked to EMR records")
 
-        # 8. Vaccinations (شناسنامه واکسیناسیون با وضعیت‌های پویا: معتبر، نزدیک موعد، منقضی‌شده)
+        # 8. Vaccinations with live states: valid, soon, expired
         # Milo (Dog - Ali Hosseini) -> Completed
         vac1 = Vaccination(
             pet_id=pet_milo.id,

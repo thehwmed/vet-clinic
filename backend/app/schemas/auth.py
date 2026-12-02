@@ -10,9 +10,9 @@ class UserRegister(BaseModel):
     first_name: str = Field(..., min_length=1, max_length=100)
     last_name: str = Field(..., min_length=1, max_length=100)
     phone: str = Field(..., min_length=5, max_length=20)
-    # فیلد مخصوص صاحب حیوان
+    # Fields for pet owner
     address: Optional[str] = None
-    # فیلدهای مخصوص دامپزشک
+    # Fields for veterinarian
     specialty: Optional[str] = None
     license_number: Optional[str] = None
 

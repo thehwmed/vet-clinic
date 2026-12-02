@@ -2,7 +2,7 @@ import re
 import html
 
 
-# الگوهای شناسایی تگ‌های خطرناک HTML و اتریبیوت‌های جاوااسکریپت
+# Patterns for risky HTML tags and JS attributes
 DANGEROUS_PATTERNS = [
     re.compile(r"<script.*?>.*?</script>", re.IGNORECASE | re.DOTALL),
     re.compile(r"<iframe.*?>.*?</iframe>", re.IGNORECASE | re.DOTALL),
@@ -16,7 +16,7 @@ DANGEROUS_PATTERNS = [
 
 
 def sanitize_text(text: str) -> str:
-    # جلوگیری ساده از XSS با حذف تگ‌های اسکریپت و کدهای خطرناک
+    # Simple XSS guard: strip script tags and risky code
     if not text:
         return text
 
@@ -24,6 +24,6 @@ def sanitize_text(text: str) -> str:
     for pattern in DANGEROUS_PATTERNS:
         sanitized = pattern.sub("", sanitized)
 
-    # تبدیل کاراکترهای کلیدی به معادل‌های امن HTML در صورت باقی ماندن تگ‌های مشکوک
+    # Escape key chars to safe HTML if odd tags remain
     sanitized = sanitized.replace("<", "&lt;").replace(">", "&gt;")
     return sanitized.strip()

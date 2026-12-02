@@ -5,15 +5,15 @@ from jose import jwt, JWTError
 from app.core.config import settings
 
 
-# توابع هش و بررسی پسورد با bcrypt
+# Hash and check passwords with bcrypt
 def get_password_hash(password: str) -> str:
-    # ساخت هش پسورد
+    # Make a password hash
     salt = bcrypt.gensalt()
     return bcrypt.hashpw(password.encode("utf-8"), salt).decode("utf-8")
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    # مقایسه پسورد وارد شده با هش ذخیره شده
+    # Check input password against the stored hash
     try:
         return bcrypt.checkpw(
             plain_password.encode("utf-8"),
@@ -23,7 +23,7 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
         return False
 
 
-# توابع ساخت و بررسی توکن jwt
+# Create and check jwt tokens
 def create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -> str:
     to_encode = data.copy()
     if expires_delta:
@@ -37,7 +37,7 @@ def create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -
 
 
 def decode_access_token(token: str) -> Optional[dict]:
-    # اعتبارسنجی توکن jwt
+    # Validate the jwt token
     try:
         payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])
         return payload

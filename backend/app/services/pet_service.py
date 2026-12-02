@@ -20,7 +20,7 @@ def list_pets(
     species: Optional[str] = None,
     search: Optional[str] = None
 ) -> List[Pet]:
-    # گرفتن لیست حیوانات بر اساس نقش (صاحب فقط مال خودشو میبینه، بقیه همه رو)
+    # List pets by role (owner sees only their own, others see all)
     query = db.query(Pet)
 
     if current_user.role == UserRole.PET_OWNER.value:
@@ -29,7 +29,7 @@ def list_pets(
             return []
         query = query.filter(Pet.owner_id == owner.id)
     else:
-        # ادمین یا دکتر می‌تونن فیلتر صاحب حیوان بگذارند
+        # Admin or vet can filter by owner
         if owner_id is not None:
             query = query.filter(Pet.owner_id == owner_id)
 
@@ -49,7 +49,7 @@ def list_pets(
 
 
 def get_pet_by_id(db: Session, pet_id: int, current_user: User) -> Pet:
-    # گرفتن اطلاعات یک پت و چک کردن دسترسی
+    # Get one pet and check access
     pet = db.query(Pet).filter(Pet.id == pet_id).first()
     if not pet:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Pet not found.")
@@ -65,7 +65,7 @@ def get_pet_by_id(db: Session, pet_id: int, current_user: User) -> Pet:
 
 
 def create_pet(db: Session, pet_in: PetCreate, current_user: User) -> Pet:
-    # ثبت حیوان جدید
+    # Register a new pet
     if current_user.role == UserRole.PET_OWNER.value:
         owner = db.query(PetOwner).filter(PetOwner.user_id == current_user.id).first()
         if not owner:
@@ -75,7 +75,7 @@ def create_pet(db: Session, pet_in: PetCreate, current_user: User) -> Pet:
             )
         target_owner_id = owner.id
     else:
-        # اگر دکتر یا ادمین ثبت میکنه باید آیدی صاحب مشخص باشه
+        # If a vet or admin registers, the owner id must be set
         if not pet_in.owner_id:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
@@ -89,7 +89,7 @@ def create_pet(db: Session, pet_in: PetCreate, current_user: User) -> Pet:
             )
         target_owner_id = owner.id
 
-    # بررسی جنسیت
+    # Check gender
     normalized_gender = pet_in.gender.lower().strip()
     if normalized_gender not in [g.value for g in PetGender]:
         normalized_gender = PetGender.MALE.value
@@ -111,7 +111,7 @@ def create_pet(db: Session, pet_in: PetCreate, current_user: User) -> Pet:
 
 
 def update_pet(db: Session, pet_id: int, pet_in: PetUpdate, current_user: User) -> Pet:
-    # ویرایش اطلاعات پت
+    # Edit a pet
     pet = get_pet_by_id(db, pet_id, current_user)
 
     if pet_in.name is not None:
@@ -137,10 +137,10 @@ def update_pet(db: Session, pet_id: int, pet_in: PetUpdate, current_user: User) 
 
 
 def delete_pet(db: Session, pet_id: int, current_user: User) -> dict:
-    # حذف پت با شرط اینکه پرونده، واکسن یا نوبت فعال نداشته باشه
+    # Delete a pet only if it has no record, vaccine or live appointment
     pet = get_pet_by_id(db, pet_id, current_user)
 
-    # نباید سابقه پزشکی داشته باشه
+    # Must have no medical record
     medical_count = db.query(MedicalRecord).filter(MedicalRecord.pet_id == pet.id).count()
     if medical_count > 0:
         raise HTTPException(
@@ -148,7 +148,7 @@ def delete_pet(db: Session, pet_id: int, current_user: User) -> dict:
             detail="Cannot delete pet with existing medical records to preserve medical history."
         )
 
-    # نباید واکسن ثبت شده داشته باشه
+    # Must have no vaccine
     vaccination_count = db.query(Vaccination).filter(Vaccination.pet_id == pet.id).count()
     if vaccination_count > 0:
         raise HTTPException(
@@ -156,7 +156,7 @@ def delete_pet(db: Session, pet_id: int, current_user: User) -> dict:
             detail="Cannot delete pet with recorded vaccinations."
         )
 
-    # نباید نوبت فعال داشته باشه
+    # Must have no live appointment
     active_appts = db.query(Appointment).filter(
         Appointment.pet_id == pet.id,
         Appointment.status.in_([AppointmentStatus.PENDING.value, AppointmentStatus.CONFIRMED.value])

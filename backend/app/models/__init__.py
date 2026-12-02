@@ -1,4 +1,4 @@
-# تعریف و ایمپورت مدل‌های دیتابیس SQLAlchemy
+# Define and import SQLAlchemy DB models
 from app.database.base import Base
 from app.models.user import User, PetOwner, Veterinarian, UserRole
 from app.models.pet import Pet, PetGender

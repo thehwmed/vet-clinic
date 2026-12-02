@@ -16,7 +16,7 @@ from app.services import appointment_service
 router = APIRouter(prefix="/appointments", tags=["Appointments Management"])
 
 
-# لیست نوبت‌ها با قابلیت سرچ و فیلترهای مختلف
+# List appointments with search and filters
 @router.get("", response_model=List[AppointmentResponse])
 def get_appointments(
     skip: int = Query(0, ge=0),
@@ -46,7 +46,7 @@ def get_appointments(
     )
 
 
-# رزرو نوبت جدید
+# Book a new appointment
 @router.post("", response_model=AppointmentResponse, status_code=status.HTTP_201_CREATED)
 def book_appointment(
     appt_in: AppointmentCreate,
@@ -56,7 +56,7 @@ def book_appointment(
     return appointment_service.create_appointment(db, appt_in=appt_in, current_user=current_user)
 
 
-# مشاهده جزئیات یک نوبت
+# View one appointment
 @router.get("/{appt_id}", response_model=AppointmentResponse)
 def get_appointment(
     appt_id: int,
@@ -66,7 +66,7 @@ def get_appointment(
     return appointment_service.get_appointment_by_id(db, appt_id=appt_id, current_user=current_user)
 
 
-# تغییر وضعیت نوبت (تایید، لغو یا ویزیت شده)
+# Change appointment status (confirm, cancel, visited)
 @router.put("/{appt_id}/status", response_model=AppointmentResponse)
 def update_appointment_status(
     appt_id: int,
@@ -82,7 +82,7 @@ def update_appointment_status(
     )
 
 
-# حذف نوبت
+# Delete an appointment
 @router.delete("/{appt_id}")
 def delete_appointment(
     appt_id: int,

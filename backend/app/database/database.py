@@ -13,7 +13,7 @@ SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 
 def get_db() -> Generator[Session, None, None]:
-    # ساخت و بستن سشن دیتابیس برای هر ریکوئست
+    # Open and close a DB session per request
     db = SessionLocal()
     try:
         yield db

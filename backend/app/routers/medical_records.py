@@ -15,7 +15,7 @@ from app.services import medical_service
 router = APIRouter(prefix="/medical-records", tags=["Medical Records Management"])
 
 
-# لیست پرونده‌های پزشکی
+# List medical records
 @router.get("", response_model=List[MedicalRecordResponse])
 def get_medical_records(
     skip: int = Query(0, ge=0),
@@ -33,7 +33,7 @@ def get_medical_records(
     )
 
 
-# ثبت پرونده پزشکی جدید توسط پزشک یا ادمین
+# Create a record by a vet or admin
 @router.post("", response_model=MedicalRecordResponse, status_code=status.HTTP_201_CREATED)
 def create_medical_record(
     record_in: MedicalRecordCreate,
@@ -43,7 +43,7 @@ def create_medical_record(
     return medical_service.create_medical_record(db, record_in=record_in, current_user=current_user)
 
 
-# مشاهده پرونده بر اساس آیدی
+# View a record by id
 @router.get("/{record_id}", response_model=MedicalRecordResponse)
 def get_medical_record(
     record_id: int,
@@ -53,7 +53,7 @@ def get_medical_record(
     return medical_service.get_medical_record_by_id(db, record_id=record_id, current_user=current_user)
 
 
-# ویرایش پرونده پزشکی
+# Edit a medical record
 @router.put("/{record_id}", response_model=MedicalRecordResponse)
 def update_medical_record(
     record_id: int,

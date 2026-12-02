@@ -27,7 +27,7 @@ export const AppointmentList: React.FC = () => {
   const [statusFilter, setStatusFilter] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
 
-  // متغیرهای فرم رزرو نوبت جدید
+  // New booking form fields
   const [isBookModalOpen, setIsBookModalOpen] = useState(false);
   const [pets, setPets] = useState<Pet[]>([]);
   const [vets, setVets] = useState<VeterinarianProfile[]>([]);

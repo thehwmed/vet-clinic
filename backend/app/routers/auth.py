@@ -15,7 +15,7 @@ from app.core.rate_limiter import rate_limit_dependency
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
 
-# ثبت نام کاربر جدید
+# Register a new user
 @router.post("/register", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
 def register(
     user_in: UserRegister,
@@ -25,7 +25,7 @@ def register(
     return user
 
 
-# لاگین با ایمیل و پسورد و بازگرداندن توکن jwt
+# Log in with email and password, return a jwt token
 @router.post("/login", response_model=Token)
 def login_json(
     credentials: UserLogin,
@@ -52,7 +52,7 @@ def login_json(
     }
 
 
-# لاگین برای swagger docs
+# Login for swagger docs
 @router.post("/token", tags=["Authentication (Swagger OAuth2)"])
 def login_oauth2_form(
     form_data: OAuth2PasswordRequestForm = Depends(),
@@ -74,7 +74,7 @@ def login_oauth2_form(
     return {"access_token": access_token, "token_type": "bearer"}
 
 
-# گرفتن اطلاعات کاربر لاگین کرده
+# Get the logged-in user info
 @router.get("/me", response_model=UserResponse)
 def get_me(
     current_user: User = Depends(get_current_active_user)
