@@ -34,14 +34,14 @@ export const OwnerList: React.FC = () => {
       {/* Search */}
       <div className="neu-flat p-4 sm:p-5 rounded-3xl flex items-center transition-colors">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-slate-500 dark:text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             placeholder="جستجو بر اساس نام یا شماره تماس مراجعه‌کننده..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && loadOwners()}
-            className="neu-input w-full pr-10 pl-4 py-2.5 rounded-xl text-xs sm:text-sm text-right text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
+            className="neu-input w-full pr-10 pl-4 py-2.5 rounded-xl text-xs sm:text-sm text-right text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-500"
           />
         </div>
       </div>
@@ -56,7 +56,7 @@ export const OwnerList: React.FC = () => {
             <Users className="w-8 h-8" />
           </div>
           <h3 className="font-bold text-slate-800 dark:text-slate-100 text-base mb-1">صاحب حیوانی یافت نشد</h3>
-          <p className="text-xs text-slate-400 dark:text-slate-500 max-w-sm mx-auto">هیچ پرونده مالکی با معیارهای جستجوی شما همخوانی ندارد.</p>
+          <p className="text-xs text-slate-500 dark:text-slate-500 max-w-sm mx-auto">هیچ پرونده مالکی با معیارهای جستجوی شما همخوانی ندارد.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
@@ -74,18 +74,18 @@ export const OwnerList: React.FC = () => {
                     <h3 className="font-bold text-slate-800 dark:text-slate-100 text-base leading-tight">
                       {o.first_name} {o.last_name}
                     </h3>
-                    <span className="text-xs text-slate-400 dark:text-slate-500">شناسه پرونده #{toPersianDigits(o.id)}</span>
+                    <span className="text-xs text-slate-500 dark:text-slate-500">شناسه پرونده #{toPersianDigits(o.id)}</span>
                   </div>
                 </div>
 
                 <div className="neu-inset p-3 sm:p-3.5 rounded-2xl space-y-2 text-xs my-3.5">
                   <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
-                    <Phone className="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0" />
+                    <Phone className="w-4 h-4 text-slate-500 dark:text-slate-500 shrink-0" />
                     <span>شماره تماس: <strong className="text-slate-800 dark:text-slate-100 dir-ltr inline-block">{toPersianDigits(o.phone)}</strong></span>
                   </div>
                   {o.address && (
                     <div className="flex items-start gap-2 text-slate-600 dark:text-slate-300">
-                      <MapPin className="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0 mt-0.5" />
+                      <MapPin className="w-4 h-4 text-slate-500 dark:text-slate-500 shrink-0 mt-0.5" />
                       <span>آدرس: {o.address}</span>
                     </div>
                   )}

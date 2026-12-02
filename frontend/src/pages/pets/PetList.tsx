@@ -164,13 +164,13 @@ export const PetList: React.FC = () => {
       {/* Filters Bar */}
       <div className="neu-flat p-4 sm:p-5 rounded-3xl flex flex-col sm:flex-row gap-3 transition-colors">
         <form onSubmit={handleSearchSubmit} className="relative flex-1">
-          <Search className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-slate-500 dark:text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             placeholder="جستجو بر اساس نام یا نژاد حیوان..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="neu-input w-full pr-10 pl-4 py-2.5 rounded-xl text-xs sm:text-sm text-right text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
+            className="neu-input w-full pr-10 pl-4 py-2.5 rounded-xl text-xs sm:text-sm text-right text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-500"
           />
         </form>
 
@@ -197,7 +197,7 @@ export const PetList: React.FC = () => {
             <PawPrint className="w-8 h-8" />
           </div>
           <h3 className="font-bold text-slate-800 dark:text-slate-100 text-base mb-1">حیوانی ثبت نشده است</h3>
-          <p className="text-xs text-slate-400 dark:text-slate-500 max-w-sm mx-auto mb-6">
+          <p className="text-xs text-slate-500 dark:text-slate-500 max-w-sm mx-auto mb-6">
             با کلیک بر روی دکمه زیر اولین پرونده بیمار یا حیوان خانگی خود را ثبت نمایید.
           </p>
           <button
@@ -249,15 +249,15 @@ export const PetList: React.FC = () => {
                 {/* Bio info */}
                 <div className="neu-inset p-3 sm:p-3.5 rounded-2xl grid grid-cols-2 gap-2 text-xs mb-3.5">
                   <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
-                    <span className="text-slate-400 dark:text-slate-500">جنسیت:</span>
+                    <span className="text-slate-500 dark:text-slate-500">جنسیت:</span>
                     <span className="font-semibold">{pet.gender === 'male' ? 'نر' : 'ماده'}</span>
                   </div>
                   <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
-                    <Weight className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
+                    <Weight className="w-3.5 h-3.5 text-slate-500 dark:text-slate-500" />
                     <span>{pet.weight ? `${toPersianDigits(pet.weight)} کیلوگرم` : 'ثبت‌نشده'}</span>
                   </div>
                   <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300 col-span-2">
-                    <Calendar className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
+                    <Calendar className="w-3.5 h-3.5 text-slate-500 dark:text-slate-500" />
                     <span>تاریخ تولد: {pet.birth_date ? formatShamsi(pet.birth_date, 'long') : 'نامشخص'}</span>
                   </div>
                 </div>
@@ -269,7 +269,7 @@ export const PetList: React.FC = () => {
                 )}
 
                 {role !== 'pet_owner' && pet.owner && (
-                  <div className="pt-2 text-[11px] text-slate-400 dark:text-slate-500 flex justify-between">
+                  <div className="pt-2 text-[11px] text-slate-500 dark:text-slate-500 flex justify-between">
                     <span>صاحب حیوان: {pet.owner.first_name} {pet.owner.last_name}</span>
                     <span className="dir-ltr text-right">{toPersianDigits(pet.owner.phone)}</span>
                   </div>
@@ -321,7 +321,7 @@ export const PetList: React.FC = () => {
               <h2 className="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">
                 {editingPet ? 'ویرایش مشخصات بیمار' : 'ثبت پرونده حیوان جدید'}
               </h2>
-              <button onClick={() => setIsModalOpen(false)} className="neu-btn p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer">
+              <button onClick={() => setIsModalOpen(false)} className="neu-btn p-1.5 rounded-xl text-slate-500 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>

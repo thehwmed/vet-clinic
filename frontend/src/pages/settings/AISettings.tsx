@@ -139,7 +139,7 @@ export const AISettings: React.FC = () => {
       <div className="neu-flat p-5 sm:p-6 rounded-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors">
         <div className="flex items-center gap-3.5">
           <div className="w-12 h-12 rounded-2xl neu-icon-box text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
-            <Sparkles className="w-6 h-6 animate-pulse" />
+            <Sparkles className="w-6 h-6" />
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
@@ -275,7 +275,7 @@ export const AISettings: React.FC = () => {
               <option value="gemini">Google Gemini (پیشنهادی - سرعت و دقت بالا، سازگار با منطقه)</option>
               <option value="openai_compatible">OpenAI-Compatible (DeepSeek, Groq, OpenRouter, OpenAI)</option>
             </select>
-            <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1.5">
+            <p className="text-[11px] text-slate-500 dark:text-slate-500 mt-1.5">
               {provider === 'gemini'
                 ? 'اتصال مستقیم با کلید اختصاصی Google AI Studio به مدل‌های خانواده Gemini.'
                 : 'پشتیبانی از هر ارائه‌دهنده‌ای که ساختار سازگار با OpenAI ChatCompletions را ارائه می‌دهد.'}
@@ -294,7 +294,7 @@ export const AISettings: React.FC = () => {
               placeholder={provider === 'gemini' ? 'gemini-1.5-flash' : 'deepseek-chat'}
               className="neu-input w-full text-xs sm:text-sm rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-100 font-mono"
             />
-            <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1.5">
+            <p className="text-[11px] text-slate-500 dark:text-slate-500 mt-1.5">
               {provider === 'gemini'
                 ? 'مدل‌های پیشنهادی: gemini-1.5-flash یا gemini-2.0-flash'
                 : 'مدل‌های پیشنهادی: deepseek-chat یا gpt-4o-mini یا llama-3.3-70b-versatile'}
@@ -317,12 +317,12 @@ export const AISettings: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowApiKeyText(!showApiKeyText)}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer p-1"
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer p-1"
               >
                 {showApiKeyText ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
             </div>
-            <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1.5">
+            <p className="text-[11px] text-slate-500 dark:text-slate-500 mt-1.5">
               این کلید منحصراً در سرور کلینیک نگهداری می‌شود و هیچ کاربری امکان مشاهده کامل آن را نخواهد داشت.
             </p>
           </div>
@@ -340,7 +340,7 @@ export const AISettings: React.FC = () => {
                 placeholder="https://api.deepseek.com/v1"
                 className="neu-input w-full text-xs sm:text-sm rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-100 font-mono"
               />
-              <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1.5">
+              <p className="text-[11px] text-slate-500 dark:text-slate-500 mt-1.5">
                 مثال: https://api.deepseek.com/v1 یا https://api.groq.com/openai/v1
               </p>
             </div>

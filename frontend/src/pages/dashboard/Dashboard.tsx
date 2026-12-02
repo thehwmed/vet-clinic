@@ -85,7 +85,7 @@ export const Dashboard: React.FC = () => {
             onClick={() => setIsAIModalOpen(true)}
             className="neu-btn-primary px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer self-start sm:self-auto shrink-0"
           >
-            <Sparkles className="w-4 h-4 animate-pulse" />
+            <Sparkles className="w-4 h-4" />
             <span>دستیار هوشمند بالینی</span>
           </button>
         </div>
@@ -97,7 +97,7 @@ export const Dashboard: React.FC = () => {
               <Users className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] sm:text-xs font-bold text-slate-400 dark:text-slate-500 truncate">کل کاربران</p>
+              <p className="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-500 truncate">کل کاربران</p>
               <h3 className="text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-100 mt-0.5">{toPersianDigits(stats.total_users)}</h3>
             </div>
           </div>
@@ -107,7 +107,7 @@ export const Dashboard: React.FC = () => {
               <Stethoscope className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] sm:text-xs font-bold text-slate-400 dark:text-slate-500 truncate">دامپزشکان</p>
+              <p className="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-500 truncate">دامپزشکان</p>
               <h3 className="text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-100 mt-0.5">{toPersianDigits(stats.total_veterinarians)}</h3>
             </div>
           </div>
@@ -117,7 +117,7 @@ export const Dashboard: React.FC = () => {
               <Users className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] sm:text-xs font-bold text-slate-400 dark:text-slate-500 truncate">صاحبان حیوانات</p>
+              <p className="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-500 truncate">صاحبان حیوانات</p>
               <h3 className="text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-100 mt-0.5">{toPersianDigits(stats.total_pet_owners)}</h3>
             </div>
           </div>
@@ -127,7 +127,7 @@ export const Dashboard: React.FC = () => {
               <PawPrint className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] sm:text-xs font-bold text-slate-400 dark:text-slate-500 truncate">حیوانات ثبت‌شده</p>
+              <p className="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-500 truncate">حیوانات ثبت‌شده</p>
               <h3 className="text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-100 mt-0.5">{toPersianDigits(stats.total_pets)}</h3>
             </div>
           </div>
@@ -137,7 +137,7 @@ export const Dashboard: React.FC = () => {
               <Calendar className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] sm:text-xs font-bold text-slate-400 dark:text-slate-500 truncate">کل نوبت‌ها</p>
+              <p className="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-500 truncate">کل نوبت‌ها</p>
               <h3 className="text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-100 mt-0.5">{toPersianDigits(stats.total_appointments)}</h3>
             </div>
           </div>
@@ -182,28 +182,28 @@ export const Dashboard: React.FC = () => {
                   className="p-3 rounded-2xl neu-flat-sm flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-emerald-600 transition-colors"
                 >
                   <span className="truncate">کاربران سامانه</span>
-                  <ChevronLeft className="w-4 h-4 shrink-0 text-slate-400" />
+                  <ChevronLeft className="w-4 h-4 shrink-0 text-slate-500" />
                 </Link>
                 <Link
                   to="/veterinarians"
                   className="p-3 rounded-2xl neu-flat-sm flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-emerald-600 transition-colors"
                 >
                   <span className="truncate">دامپزشکان</span>
-                  <ChevronLeft className="w-4 h-4 shrink-0 text-slate-400" />
+                  <ChevronLeft className="w-4 h-4 shrink-0 text-slate-500" />
                 </Link>
                 <Link
                   to="/pet-owners"
                   className="p-3 rounded-2xl neu-flat-sm flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-emerald-600 transition-colors"
                 >
                   <span className="truncate">مالکان مراجعین</span>
-                  <ChevronLeft className="w-4 h-4 shrink-0 text-slate-400" />
+                  <ChevronLeft className="w-4 h-4 shrink-0 text-slate-500" />
                 </Link>
                 <Link
                   to="/settings"
                   className="p-3 rounded-2xl neu-flat-sm flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-emerald-600 transition-colors"
                 >
                   <span className="truncate">تنظیمات هوش ابری</span>
-                  <ChevronLeft className="w-4 h-4 shrink-0 text-slate-400" />
+                  <ChevronLeft className="w-4 h-4 shrink-0 text-slate-500" />
                 </Link>
               </div>
             </div>
@@ -224,7 +224,7 @@ export const Dashboard: React.FC = () => {
 
               <div className="space-y-2.5 flex-1">
                 {stats.recent_appointments.length === 0 ? (
-                  <p className="text-xs text-slate-400 dark:text-slate-500 py-8 text-center">نوبتی اخیراً ثبت نشده است.</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-500 py-8 text-center">نوبتی اخیراً ثبت نشده است.</p>
                 ) : (
                   stats.recent_appointments.map((a) => (
                     <div key={a.id} className="p-3 sm:p-3.5 neu-flat-sm rounded-2xl flex items-center justify-between gap-3">
@@ -234,7 +234,7 @@ export const Dashboard: React.FC = () => {
                         </div>
                         <div className="min-w-0">
                           <p className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 truncate">{a.reason}</p>
-                          <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5 truncate">
+                          <p className="text-[11px] text-slate-500 dark:text-slate-500 mt-0.5 truncate">
                             {formatShamsi(a.appointment_date, 'long')}، ساعت {toPersianDigits(a.appointment_time)}
                           </p>
                         </div>
@@ -274,7 +274,7 @@ export const Dashboard: React.FC = () => {
             onClick={() => setIsAIModalOpen(true)}
             className="neu-btn-primary px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer self-start sm:self-auto shrink-0"
           >
-            <Sparkles className="w-4 h-4 animate-pulse" />
+            <Sparkles className="w-4 h-4" />
             <span>دستیار هوشمند بالینی</span>
           </button>
         </div>
@@ -283,7 +283,7 @@ export const Dashboard: React.FC = () => {
         <div className="neu-flat rounded-3xl p-4 sm:p-5 lg:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-indigo-500/20">
           <div className="flex items-center gap-3.5">
             <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl neu-icon-box text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
-              <Sparkles className="w-5 h-5 sm:w-6 sm:h-6 animate-pulse" />
+              <Sparkles className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
             <div>
               <h3 className="font-bold text-xs sm:text-sm lg:text-base text-slate-800 dark:text-slate-100">دستیار هوشمند بالینی و استنتاج تشخیصی</h3>
@@ -317,14 +317,14 @@ export const Dashboard: React.FC = () => {
               </div>
               <div className="space-y-3">
                 {stats.today_appointments.length === 0 ? (
-                  <p className="text-xs text-slate-400 dark:text-slate-500 py-6 text-center">هیچ نوبتی برای امروز ثبت نشده است.</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-500 py-6 text-center">هیچ نوبتی برای امروز ثبت نشده است.</p>
                 ) : (
                   stats.today_appointments.map((a) => (
                     <div key={a.id} className="p-3.5 neu-flat-sm rounded-2xl flex justify-between items-center gap-3">
                       <div className="min-w-0">
                         <p className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 truncate">{a.pet?.name || 'حیوان'}</p>
                         <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">{a.reason}</p>
-                        <span className="text-[11px] text-slate-400 dark:text-slate-500">ساعت: {toPersianDigits(a.appointment_time)}</span>
+                        <span className="text-[11px] text-slate-500 dark:text-slate-500">ساعت: {toPersianDigits(a.appointment_time)}</span>
                       </div>
                       <div className="shrink-0">
                         {getStatusBadge(a.status)}
@@ -348,14 +348,14 @@ export const Dashboard: React.FC = () => {
               </div>
               <div className="space-y-2.5">
                 {stats.recent_medical_records.length === 0 ? (
-                  <p className="text-xs text-slate-400 dark:text-slate-500 py-4 text-center">تشخیصی اخیراً ثبت نشده است.</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-500 py-4 text-center">تشخیصی اخیراً ثبت نشده است.</p>
                 ) : (
                   stats.recent_medical_records.map((r) => (
                     <div key={r.id} className="p-3 sm:p-3.5 neu-flat-sm rounded-2xl flex justify-between items-start gap-3">
                       <div className="min-w-0">
                         <p className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 truncate">{r.diagnosis}</p>
                         <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">طرح درمان: {r.treatment}</p>
-                        <span className="text-[11px] text-slate-400 dark:text-slate-500">تاریخ ویزیت: {formatShamsi(r.visit_date, 'long')}</span>
+                        <span className="text-[11px] text-slate-500 dark:text-slate-500">تاریخ ویزیت: {formatShamsi(r.visit_date, 'long')}</span>
                       </div>
                     </div>
                   ))
@@ -376,14 +376,14 @@ export const Dashboard: React.FC = () => {
               </div>
               <div className="space-y-3 flex-1">
                 {stats.upcoming_appointments.length === 0 ? (
-                  <p className="text-xs text-slate-400 dark:text-slate-500 py-8 text-center">نوبت آتی ثبت‌نشده است.</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-500 py-8 text-center">نوبت آتی ثبت‌نشده است.</p>
                 ) : (
                   stats.upcoming_appointments.map((a) => (
                     <div key={a.id} className="p-3.5 neu-flat-sm rounded-2xl flex justify-between items-center gap-3">
                       <div className="min-w-0">
                         <p className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 truncate">{a.pet?.name || 'حیوان'}</p>
                         <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">{a.reason}</p>
-                        <span className="text-[11px] text-slate-400 dark:text-slate-500">{formatShamsi(a.appointment_date, 'long')} - {toPersianDigits(a.appointment_time)}</span>
+                        <span className="text-[11px] text-slate-500 dark:text-slate-500">{formatShamsi(a.appointment_date, 'long')} - {toPersianDigits(a.appointment_time)}</span>
                       </div>
                       <div className="shrink-0">
                         {getStatusBadge(a.status)}
@@ -428,7 +428,7 @@ export const Dashboard: React.FC = () => {
         <div className="neu-flat rounded-3xl p-4 sm:p-5 lg:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-indigo-500/20">
           <div className="flex items-center gap-3.5">
             <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl neu-icon-box text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
-              <Sparkles className="w-5 h-5 sm:w-6 sm:h-6 animate-pulse" />
+              <Sparkles className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
             <div>
               <h3 className="font-bold text-xs sm:text-sm lg:text-base text-slate-800 dark:text-slate-100">بررسی هوشمند علائم و راهنمای تریاژ حیوان خانگی</h3>
@@ -462,7 +462,7 @@ export const Dashboard: React.FC = () => {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
             {stats.my_pets.length === 0 ? (
-              <p className="text-xs text-slate-400 dark:text-slate-500 py-4 col-span-full text-center">حیوانی ثبت نشده است.</p>
+              <p className="text-xs text-slate-500 dark:text-slate-500 py-4 col-span-full text-center">حیوانی ثبت نشده است.</p>
             ) : (
               stats.my_pets.map((p) => (
                 <div key={p.id} className="neu-flat-sm p-4 rounded-2xl flex items-center gap-3.5 transition-all hover:-translate-y-0.5">
@@ -472,7 +472,7 @@ export const Dashboard: React.FC = () => {
                   <div className="min-w-0">
                     <h3 className="font-bold text-slate-800 dark:text-slate-100 text-xs sm:text-sm truncate">{p.name}</h3>
                     <p className="text-xs text-slate-500 dark:text-slate-400 truncate">{p.species} • {p.breed || 'نژاد معمولی'}</p>
-                    <span className="text-[11px] font-semibold text-slate-400 dark:text-slate-500">
+                    <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-500">
                       جنسیت: {p.gender === 'male' ? 'نر' : 'ماده'}
                     </span>
                   </div>
@@ -539,7 +539,7 @@ export const Dashboard: React.FC = () => {
               </div>
               <div className="space-y-3 flex-1">
                 {stats.my_upcoming_appointments.length === 0 ? (
-                  <p className="text-xs text-slate-400 dark:text-slate-500 py-8 text-center">هیچ نوبت رزرو شده‌ای در پیش ندارید.</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-500 py-8 text-center">هیچ نوبت رزرو شده‌ای در پیش ندارید.</p>
                 ) : (
                   stats.my_upcoming_appointments.map((a) => (
                     <div key={a.id} className="p-3.5 neu-flat-sm rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -548,7 +548,7 @@ export const Dashboard: React.FC = () => {
                         <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">
                           بیمار: {a.pet?.name} | دامپزشک: دکتر {a.veterinarian?.first_name} {a.veterinarian?.last_name}
                         </p>
-                        <span className="text-[11px] text-slate-400 dark:text-slate-500">
+                        <span className="text-[11px] text-slate-500 dark:text-slate-500">
                           تاریخ: {formatShamsi(a.appointment_date, 'long')}، ساعت {toPersianDigits(a.appointment_time)}
                         </span>
                       </div>

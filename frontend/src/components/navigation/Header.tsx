@@ -64,7 +64,7 @@ export const Header: React.FC<HeaderProps> = ({
         {onToggleMobileMenu && (
           <button
             onClick={onToggleMobileMenu}
-            className="lg:hidden p-2 text-slate-600 dark:text-slate-300 rounded-xl neu-btn shrink-0 cursor-pointer"
+            className="lg:hidden min-w-[40px] min-h-[40px] p-2.5 text-slate-600 dark:text-slate-300 rounded-xl neu-btn shrink-0 cursor-pointer flex items-center justify-center"
             aria-label="باز کردن منو"
           >
             <Menu className="w-4 h-4" />
@@ -77,7 +77,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={onOpenCommandPalette}
-              className="p-1 text-slate-400 dark:text-slate-500 hover:text-emerald-600 dark:hover:text-emerald-400 absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer transition-colors"
+              className="p-1 text-slate-500 dark:text-slate-500 hover:text-emerald-600 dark:hover:text-emerald-400 absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer transition-colors"
               title="جستجوی پیشرفته و دستورات"
             >
               <Search className="w-3.5 h-3.5 pointer-events-none" />
@@ -87,16 +87,18 @@ export const Header: React.FC<HeaderProps> = ({
               placeholder="جستجوی سریع در سامانه..."
               value={searchTerm}
               onChange={(e) => handleSearch(e.target.value)}
-              className="w-full neu-input pr-9 pl-8 py-2 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 text-right"
+              className="w-full neu-input pr-9 pl-8 py-2 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-500 text-right"
             />
             {searchTerm && (
               <button
+                type="button"
                 onClick={() => {
                   setSearchTerm('');
                   setSearchResults(null);
                   setIsOpen(false);
                 }}
-                className="absolute left-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                aria-label="پاک کردن متن جستجو"
+                className="absolute left-2 p-1 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -107,12 +109,12 @@ export const Header: React.FC<HeaderProps> = ({
           {isOpen && searchResults && (
             <div className="absolute top-12 left-0 right-0 sm:right-auto sm:w-80 md:w-96 neu-flat rounded-2xl p-3.5 z-50 max-h-80 sm:max-h-96 overflow-y-auto text-right">
               {isSearching ? (
-                <p className="text-xs text-slate-400 dark:text-slate-500 p-2">در حال جستجو...</p>
+                <p className="text-xs text-slate-500 dark:text-slate-500 p-2">در حال جستجو...</p>
               ) : (
                 <div className="space-y-3">
                   {searchResults.pets.length > 0 && (
                     <div>
-                      <span className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider px-2">حیوانات و بیماران</span>
+                      <span className="text-[11px] font-bold text-slate-500 dark:text-slate-500 uppercase tracking-wider px-2">حیوانات و بیماران</span>
                       <div className="mt-1 space-y-1">
                         {searchResults.pets.map((p) => (
                           <div
@@ -133,7 +135,7 @@ export const Header: React.FC<HeaderProps> = ({
 
                   {searchResults.veterinarians.length > 0 && (
                     <div>
-                      <span className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider px-2">دامپزشکان</span>
+                      <span className="text-[11px] font-bold text-slate-500 dark:text-slate-500 uppercase tracking-wider px-2">دامپزشکان</span>
                       <div className="mt-1 space-y-1">
                         {searchResults.veterinarians.map((v) => (
                           <div
@@ -154,7 +156,7 @@ export const Header: React.FC<HeaderProps> = ({
 
                   {searchResults.owners.length > 0 && (
                     <div>
-                      <span className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider px-2">مالکان مراجعین</span>
+                      <span className="text-[11px] font-bold text-slate-500 dark:text-slate-500 uppercase tracking-wider px-2">مالکان مراجعین</span>
                       <div className="mt-1 space-y-1">
                         {searchResults.owners.map((o) => (
                           <div
@@ -176,7 +178,7 @@ export const Header: React.FC<HeaderProps> = ({
                   {searchResults.pets.length === 0 &&
                     searchResults.veterinarians.length === 0 &&
                     searchResults.owners.length === 0 && (
-                      <p className="text-xs text-slate-400 dark:text-slate-500 p-2 text-center">موردی برای «{searchTerm}» یافت نشد.</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-500 p-2 text-center">موردی برای «{searchTerm}» یافت نشد.</p>
                     )}
                 </div>
               )}
@@ -191,7 +193,7 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           type="button"
           onClick={toggleTheme}
-          className="neu-btn p-2 rounded-xl text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-amber-400 cursor-pointer"
+          className="neu-btn min-w-[40px] min-h-[40px] p-2.5 sm:p-2 rounded-xl text-slate-600 hover:text-slate-800 dark:text-slate-400 dark:hover:text-amber-400 cursor-pointer flex items-center justify-center"
           title={theme === 'dark' ? 'تغییر به حالت روز (روشن)' : 'تغییر به حالت شب (تاریک)'}
           aria-label="تغییر تم شب و روز"
         >
@@ -211,10 +213,10 @@ export const Header: React.FC<HeaderProps> = ({
               setIsAIModalOpen(true);
             }
           }}
-          className="neu-btn px-2.5 sm:px-3.5 py-1.5 rounded-xl text-indigo-600 dark:text-indigo-400 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+          className="neu-btn min-h-[40px] px-3 sm:px-3.5 py-2 sm:py-1.5 rounded-xl text-indigo-600 dark:text-indigo-400 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
           title="دستیار هوشمند بالینی و تریاژ"
         >
-          <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 animate-pulse shrink-0" />
+          <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
           <span className="hidden sm:inline">دستیار بالینی</span>
           <span className="sm:hidden text-[11px]">هوشمند</span>
         </button>

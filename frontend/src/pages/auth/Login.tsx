@@ -60,14 +60,14 @@ export const Login: React.FC = () => {
                 آدرس ایمیل
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Mail className="w-4 h-4 text-slate-500 dark:text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@example.com"
-                  className="w-full neu-input pr-11 pl-4 py-2.5 rounded-xl text-xs sm:text-sm text-left dir-ltr text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
+                  className="w-full neu-input pr-11 pl-4 py-2.5 rounded-xl text-xs sm:text-sm text-left dir-ltr text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-500"
                 />
               </div>
             </div>
@@ -77,14 +77,14 @@ export const Login: React.FC = () => {
                 کلمه عبور
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Lock className="w-4 h-4 text-slate-500 dark:text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full neu-input pr-11 pl-4 py-2.5 rounded-xl text-xs sm:text-sm text-left dir-ltr text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
+                  className="w-full neu-input pr-11 pl-4 py-2.5 rounded-xl text-xs sm:text-sm text-left dir-ltr text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-500"
                 />
               </div>
             </div>
@@ -107,7 +107,7 @@ export const Login: React.FC = () => {
 
           {/* Quick Demo Fill Buttons */}
           <div className="mt-6 pt-6 border-t border-slate-200/60 dark:border-slate-800">
-            <span className="block text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-2.5 text-center">
+            <span className="block text-[11px] font-bold text-slate-500 dark:text-slate-500 uppercase tracking-wider mb-2.5 text-center">
               حساب‌های آزمایشی آماده جهت ارزیابی
             </span>
             <div className="grid grid-cols-3 gap-2">

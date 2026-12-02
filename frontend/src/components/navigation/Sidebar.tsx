@@ -61,7 +61,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
           </div>
           <div>
             <h1 className="font-bold text-slate-800 dark:text-slate-100 text-sm leading-tight">کلینیک دامپزشکی</h1>
-            <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">سامانه جامع سلامت بالینی</p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-500 mt-0.5">سامانه جامع سلامت بالینی</p>
           </div>
         </div>
 
@@ -69,7 +69,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
         {onClose && (
           <button
             onClick={onClose}
-            className="lg:hidden p-1.5 text-slate-400 hover:text-slate-700 rounded-lg cursor-pointer neu-btn"
+            className="lg:hidden p-1.5 text-slate-500 hover:text-slate-700 rounded-lg cursor-pointer neu-btn"
             aria-label="بستن منو"
           >
             <X className="w-4 h-4" />
@@ -124,7 +124,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
         {role === 'admin' && (
           <>
             <div className="pt-2 pb-1 px-3">
-              <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-500 uppercase tracking-wider">
                 مدیریت سامانه
               </span>
             </div>
@@ -151,7 +151,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
                 ? `دکتر ${user.veterinarian.first_name} ${user.veterinarian.last_name}`
                 : user?.email}
             </span>
-            <span className="text-[10px] text-slate-400 dark:text-slate-500 truncate dir-ltr text-right">{user?.email}</span>
+            <span className="text-[10px] text-slate-500 dark:text-slate-500 truncate dir-ltr text-right">{user?.email}</span>
           </div>
           {getRoleBadge()}
         </div>

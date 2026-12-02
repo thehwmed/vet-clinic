@@ -259,7 +259,7 @@ export const VaccinationList: React.FC = () => {
           <div>
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">کل سوابق واکسن</span>
             <div className="text-2xl font-black text-slate-800 dark:text-slate-100 mt-1">{totalCount}</div>
-            <span className="text-[11px] text-slate-400 dark:text-slate-500">
+            <span className="text-[11px] text-slate-500 dark:text-slate-500">
               {completedCount} دوره کامل‌شده
             </span>
           </div>
@@ -273,7 +273,7 @@ export const VaccinationList: React.FC = () => {
           <div>
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">نوبت‌های نزدیک یادآور</span>
             <div className="text-2xl font-black text-sky-600 dark:text-sky-400 mt-1">{upcomingCount}</div>
-            <span className="text-[11px] text-slate-400 dark:text-slate-500">نیازمند اطلاع‌رسانی</span>
+            <span className="text-[11px] text-slate-500 dark:text-slate-500">نیازمند اطلاع‌رسانی</span>
           </div>
           <div className="w-12 h-12 rounded-2xl neu-icon-box text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
             <Clock className="w-6 h-6" />
@@ -291,7 +291,7 @@ export const VaccinationList: React.FC = () => {
               نیازمند تزریق فوری و معوق
             </span>
             <div className="text-2xl font-black text-rose-600 dark:text-rose-400 mt-1">{overdueCount}</div>
-            <span className="text-[11px] text-slate-400 dark:text-slate-500">سررسید منقضی‌شده</span>
+            <span className="text-[11px] text-slate-500 dark:text-slate-500">سررسید منقضی‌شده</span>
           </div>
           <div className="w-12 h-12 rounded-2xl neu-icon-box text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
             <AlertTriangle className="w-6 h-6" />
@@ -352,7 +352,7 @@ export const VaccinationList: React.FC = () => {
             <Syringe className="w-8 h-8" />
           </div>
           <h3 className="font-bold text-slate-800 dark:text-slate-100 text-base mb-1">واکسنی در این بخش یافت نشد</h3>
-          <p className="text-xs text-slate-400 dark:text-slate-500 max-w-sm mx-auto">
+          <p className="text-xs text-slate-500 dark:text-slate-500 max-w-sm mx-auto">
             هیچ سابقه واکسیناسیونی با فیلتر انتخابی شما در پایگاه‌داده کلینیک ثبت نشده است.
           </p>
         </div>
@@ -398,11 +398,11 @@ export const VaccinationList: React.FC = () => {
 
                 <div className="neu-inset p-3 sm:p-3.5 rounded-2xl space-y-2 text-xs my-3.5">
                   <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
-                    <span className="text-slate-400 dark:text-slate-500">تاریخ آخرین تزریق:</span>
+                    <span className="text-slate-500 dark:text-slate-500">تاریخ آخرین تزریق:</span>
                     <span className="font-semibold">{formatShamsi(vac.vaccination_date, 'long')}</span>
                   </div>
                   <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
-                    <span className="text-slate-400 dark:text-slate-500">موعد نوبت یادآور بعدی:</span>
+                    <span className="text-slate-500 dark:text-slate-500">موعد نوبت یادآور بعدی:</span>
                     <span
                       className={`font-semibold ${
                         vac.status === 'overdue' ? 'text-rose-600 dark:text-rose-400 font-bold' : ''
@@ -413,7 +413,7 @@ export const VaccinationList: React.FC = () => {
                   </div>
                   {vac.veterinarian && (
                     <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
-                      <span className="text-slate-400 dark:text-slate-500">دامپزشک تزریق‌کننده:</span>
+                      <span className="text-slate-500 dark:text-slate-500">دامپزشک تزریق‌کننده:</span>
                       <span className="font-semibold">
                         دکتر {vac.veterinarian.first_name} {vac.veterinarian.last_name}
                       </span>
@@ -464,7 +464,7 @@ export const VaccinationList: React.FC = () => {
               </div>
               <button
                 onClick={() => setAdministerModalVac(null)}
-                className="neu-btn p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                className="neu-btn p-1.5 rounded-xl text-slate-500 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -520,7 +520,7 @@ export const VaccinationList: React.FC = () => {
                   onChange={(e) => setAdministerNextDue(e.target.value)}
                   className="neu-input w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm dir-ltr text-right text-slate-800 dark:text-slate-100"
                 />
-                <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1">
+                <p className="text-[11px] text-slate-500 dark:text-slate-500 mt-1">
                   در صورتی که یادآور بعدی خالی باشد، سابقه واکسن به عنوان «تکمیل‌شده و معتبر» در پرونده درج می‌گردد.
                 </p>
               </div>
@@ -567,7 +567,7 @@ export const VaccinationList: React.FC = () => {
               <h2 className="text-base font-bold text-slate-800 dark:text-slate-100">ویرایش سابقه واکسیناسیون</h2>
               <button
                 onClick={() => setEditModalVac(null)}
-                className="neu-btn p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                className="neu-btn p-1.5 rounded-xl text-slate-500 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -651,7 +651,7 @@ export const VaccinationList: React.FC = () => {
               <h2 className="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">ثبت سابقه واکسیناسیون جدید</h2>
               <button
                 onClick={() => setIsCreateModalOpen(false)}
-                className="neu-btn p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                className="neu-btn p-1.5 rounded-xl text-slate-500 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>

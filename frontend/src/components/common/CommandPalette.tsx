@@ -163,12 +163,12 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="جستجوی سریع بیماران، دامپزشکان، بخش‌ها یا دستورات..."
-            className="flex-1 bg-transparent text-sm sm:text-base font-medium text-slate-800 dark:text-slate-100 focus:outline-none placeholder:text-slate-400 dark:placeholder:text-slate-500 text-right"
+            className="flex-1 bg-transparent text-sm sm:text-base font-medium text-slate-800 dark:text-slate-100 focus:outline-none placeholder:text-slate-500 dark:placeholder:text-slate-500 text-right"
           />
           {isSearching && (
             <div className="w-4 h-4 border-2 border-emerald-600 dark:border-emerald-400 border-t-transparent rounded-full animate-spin shrink-0" />
           )}
-          <div className="flex items-center gap-1 text-[11px] font-semibold text-slate-400 dark:text-slate-500 neu-btn px-2 py-0.5 rounded-lg shrink-0">
+          <div className="flex items-center gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-500 neu-btn px-2 py-0.5 rounded-lg shrink-0">
             <span>ESC</span>
           </div>
         </div>
@@ -180,7 +180,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             <div className="space-y-3 pb-2 border-b border-slate-100">
               {results.pets.length > 0 && (
                 <div>
-                  <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-2">
+                  <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider px-2">
                     حیوانات و بیماران
                   </span>
                   <div className="mt-1 space-y-1">
@@ -201,7 +201,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                             {p.name} ({p.species} {p.breed ? `• ${p.breed}` : ''})
                           </span>
                         </div>
-                        <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-emerald-600 transition-transform group-hover:-translate-x-1 shrink-0" />
+                        <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-emerald-600 transition-transform group-hover:-translate-x-1 shrink-0" />
                       </div>
                     ))}
                   </div>
@@ -210,7 +210,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
               {results.veterinarians.length > 0 && (
                 <div>
-                  <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-2">
+                  <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider px-2">
                     کادر دامپزشکی
                   </span>
                   <div className="mt-1 space-y-1">
@@ -231,7 +231,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                             دکتر {v.first_name} {v.last_name} ({v.specialty})
                           </span>
                         </div>
-                        <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-sky-600 transition-transform group-hover:-translate-x-1 shrink-0" />
+                        <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-sky-600 transition-transform group-hover:-translate-x-1 shrink-0" />
                       </div>
                     ))}
                   </div>
@@ -240,7 +240,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
               {results.owners.length > 0 && (
                 <div>
-                  <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-2">
+                  <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider px-2">
                     مالکان و مراجعین
                   </span>
                   <div className="mt-1 space-y-1">
@@ -261,7 +261,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                             {o.first_name} {o.last_name} ({o.phone})
                           </span>
                         </div>
-                        <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-purple-600 transition-transform group-hover:-translate-x-1 shrink-0" />
+                        <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-purple-600 transition-transform group-hover:-translate-x-1 shrink-0" />
                       </div>
                     ))}
                   </div>
@@ -271,7 +271,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               {results.pets.length === 0 &&
                 results.veterinarians.length === 0 &&
                 results.owners.length === 0 && (
-                  <p className="text-xs text-slate-400 p-3 text-center">
+                  <p className="text-xs text-slate-500 p-3 text-center">
                     موردی مطابق با «{query}» یافت نشد.
                   </p>
                 )}
@@ -280,7 +280,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
           {/* Quick Actions List */}
           <div>
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-2">
+            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider px-2">
               دسترسی سریع و دستورات بالینی
             </span>
             <div className="mt-1 space-y-1">
@@ -298,7 +298,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                       </div>
                       <div>
                         <h4 className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">{item.title}</h4>
-                        <p className="text-[11px] text-slate-400 dark:text-slate-500 leading-tight">{item.desc}</p>
+                        <p className="text-[11px] text-slate-500 dark:text-slate-500 leading-tight">{item.desc}</p>
                       </div>
                     </div>
                     <ArrowRight className="w-4 h-4 text-slate-300 dark:text-slate-600 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-transform group-hover:-translate-x-1 shrink-0" />
@@ -310,7 +310,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         </div>
 
         {/* Footer Hint */}
-        <div className="px-4 py-2.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 text-[11px] text-slate-400 dark:text-slate-500 flex items-center justify-between">
+        <div className="px-4 py-2.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 text-[11px] text-slate-500 dark:text-slate-500 flex items-center justify-between">
           <div className="flex items-center gap-1.5">
             <Command className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
             <span>پالت هوشمند دستورات و جستجوی بالینی</span>

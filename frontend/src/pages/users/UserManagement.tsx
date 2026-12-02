@@ -64,14 +64,14 @@ export const UserManagement: React.FC = () => {
       {/* Filter / Search */}
       <div className="neu-flat p-4 sm:p-5 rounded-3xl flex flex-col sm:flex-row gap-3 transition-colors">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-slate-500 dark:text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             placeholder="جستجو بر اساس آدرس ایمیل کاربر..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && loadUsers()}
-            className="neu-input w-full pr-10 pl-4 py-2.5 rounded-xl text-xs sm:text-sm text-right dir-ltr text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
+            className="neu-input w-full pr-10 pl-4 py-2.5 rounded-xl text-xs sm:text-sm text-right dir-ltr text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-500"
           />
         </div>
 
@@ -135,7 +135,7 @@ export const UserManagement: React.FC = () => {
                         </span>
                       )}
                     </td>
-                    <td className="py-4 px-6 text-xs text-slate-400 dark:text-slate-500">
+                    <td className="py-4 px-6 text-xs text-slate-500 dark:text-slate-500">
                       {formatShamsi(u.created_at, 'long')}
                     </td>
                     <td className="py-4 px-6 text-left">

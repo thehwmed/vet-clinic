@@ -87,7 +87,7 @@ export const PetPassportModal: React.FC<PetPassportModalProps> = ({
               </div>
             </div>
             <div className="text-left dir-ltr">
-              <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block">PASS-ID</span>
+              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-500 uppercase tracking-widest block">PASS-ID</span>
               <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400">IR-VET-{toPersianDigits(1000 + pet.id)}</span>
             </div>
           </div>
@@ -95,31 +95,31 @@ export const PetPassportModal: React.FC<PetPassportModalProps> = ({
           {/* Pet Profile Details */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 my-5 p-4 bg-emerald-500/5 dark:bg-emerald-500/10 border border-emerald-500/15 rounded-2xl text-xs">
             <div>
-              <span className="text-[11px] text-slate-400 dark:text-slate-500 block mb-0.5">نام حیوان:</span>
+              <span className="text-[11px] text-slate-500 dark:text-slate-500 block mb-0.5">نام حیوان:</span>
               <span className="font-bold text-slate-800 dark:text-slate-100 text-sm">{pet.name}</span>
             </div>
             <div>
-              <span className="text-[11px] text-slate-400 dark:text-slate-500 block mb-0.5">گونه و نژاد:</span>
+              <span className="text-[11px] text-slate-500 dark:text-slate-500 block mb-0.5">گونه و نژاد:</span>
               <span className="font-semibold text-slate-700 dark:text-slate-200">{pet.species} {pet.breed ? `- ${pet.breed}` : ''}</span>
             </div>
             <div>
-              <span className="text-[11px] text-slate-400 dark:text-slate-500 block mb-0.5">جنسیت:</span>
+              <span className="text-[11px] text-slate-500 dark:text-slate-500 block mb-0.5">جنسیت:</span>
               <span className="font-semibold text-slate-700 dark:text-slate-200">{pet.gender === 'male' ? 'نر' : 'ماده'}</span>
             </div>
             <div>
-              <span className="text-[11px] text-slate-400 dark:text-slate-500 block mb-0.5">تاریخ تولد:</span>
+              <span className="text-[11px] text-slate-500 dark:text-slate-500 block mb-0.5">تاریخ تولد:</span>
               <span className="font-semibold text-slate-700 dark:text-slate-200">
                 {pet.birth_date ? formatShamsi(pet.birth_date, 'short') : 'نامشخص'}
               </span>
             </div>
             <div>
-              <span className="text-[11px] text-slate-400 dark:text-slate-500 block mb-0.5">وزن ثبت‌شده:</span>
+              <span className="text-[11px] text-slate-500 dark:text-slate-500 block mb-0.5">وزن ثبت‌شده:</span>
               <span className="font-bold text-emerald-700 dark:text-emerald-400">
                 {pet.weight ? `${toPersianDigits(pet.weight)} کیلوگرم` : 'نامشخص'}
               </span>
             </div>
             <div>
-              <span className="text-[11px] text-slate-400 dark:text-slate-500 block mb-0.5">صاحب حیوان:</span>
+              <span className="text-[11px] text-slate-500 dark:text-slate-500 block mb-0.5">صاحب حیوان:</span>
               <span className="font-semibold text-slate-700 dark:text-slate-200 truncate block">
                 {pet.owner ? `${pet.owner.first_name} ${pet.owner.last_name}` : 'سرپرست رسمی'}
               </span>
@@ -136,9 +136,9 @@ export const PetPassportModal: React.FC<PetPassportModalProps> = ({
             </div>
 
             {loading ? (
-              <p className="text-xs text-slate-400 dark:text-slate-500 py-4 text-center bg-slate-500/5 rounded-xl border border-slate-500/10">در حال استعلام واکسن‌ها...</p>
+              <p className="text-xs text-slate-500 dark:text-slate-500 py-4 text-center bg-slate-500/5 rounded-xl border border-slate-500/10">در حال استعلام واکسن‌ها...</p>
             ) : vaccines.length === 0 ? (
-              <p className="text-xs text-slate-400 dark:text-slate-500 p-3.5 bg-slate-500/5 rounded-xl border border-slate-500/10 text-center">
+              <p className="text-xs text-slate-500 dark:text-slate-500 p-3.5 bg-slate-500/5 rounded-xl border border-slate-500/10 text-center">
                 هنوز واکسیناسیونی برای این حیوان در سامانه ثبت نشده است.
               </p>
             ) : (
@@ -150,7 +150,7 @@ export const PetPassportModal: React.FC<PetPassportModalProps> = ({
                   >
                     <div>
                       <span className="font-bold text-slate-800 dark:text-slate-100">{v.vaccine_name}</span>
-                      <span className="text-[11px] text-slate-400 dark:text-slate-500 mr-2">
+                      <span className="text-[11px] text-slate-500 dark:text-slate-500 mr-2">
                         تزریق: {formatShamsi(v.vaccination_date, 'short')}
                       </span>
                     </div>
@@ -172,12 +172,12 @@ export const PetPassportModal: React.FC<PetPassportModalProps> = ({
           </div>
 
           {/* Clinic Seal & Validation Footer */}
-          <div className="mt-6 pt-4 border-t border-emerald-500/20 flex items-center justify-between text-[11px] text-slate-400 dark:text-slate-500">
+          <div className="mt-6 pt-4 border-t border-emerald-500/20 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-500">
             <div className="flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               <span>تاییدیه سامانه پرونده الکترونیک سلامت دامپزشکی</span>
             </div>
-            <div className="font-mono text-[10px] text-slate-400 dark:text-slate-500">
+            <div className="font-mono text-[10px] text-slate-500 dark:text-slate-500">
               VERIFIED-HEALTH-PASS
             </div>
           </div>

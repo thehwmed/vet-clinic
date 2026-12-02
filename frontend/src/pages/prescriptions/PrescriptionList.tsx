@@ -137,7 +137,7 @@ export const PrescriptionList: React.FC = () => {
             <Pill className="w-8 h-8" />
           </div>
           <h3 className="font-bold text-slate-800 dark:text-slate-100 text-base mb-1">نسخه‌ای صادر نشده است</h3>
-          <p className="text-xs text-slate-400 dark:text-slate-500 max-w-sm mx-auto">
+          <p className="text-xs text-slate-500 dark:text-slate-500 max-w-sm mx-auto">
             داروهای تجویزشده توسط پزشکان معالج در خلال ویزیت بیماران در این بخش مستند می‌شوند.
           </p>
         </div>
@@ -185,16 +185,16 @@ export const PrescriptionList: React.FC = () => {
 
                 <div className="neu-inset p-3 sm:p-3.5 rounded-2xl space-y-2 text-xs my-3.5">
                   <div className="flex justify-between text-slate-600 dark:text-slate-300">
-                    <span className="text-slate-400 dark:text-slate-500">فواصل مصرف:</span>
+                    <span className="text-slate-500 dark:text-slate-500">فواصل مصرف:</span>
                     <span className="font-semibold">{p.frequency}</span>
                   </div>
                   <div className="flex justify-between text-slate-600 dark:text-slate-300">
-                    <span className="text-slate-400 dark:text-slate-500">طول دوره درمان:</span>
+                    <span className="text-slate-500 dark:text-slate-500">طول دوره درمان:</span>
                     <span className="font-semibold">{p.duration}</span>
                   </div>
                   {p.medical_record && (
                     <div className="flex justify-between text-slate-600 dark:text-slate-300">
-                      <span className="text-slate-400 dark:text-slate-500">تشخیص مرتبط:</span>
+                      <span className="text-slate-500 dark:text-slate-500">تشخیص مرتبط:</span>
                       <span className="font-semibold">{p.medical_record.diagnosis}</span>
                     </div>
                   )}
@@ -217,7 +217,7 @@ export const PrescriptionList: React.FC = () => {
           <div className="neu-flat rounded-3xl max-w-lg w-full p-5 sm:p-6 max-h-[92vh] overflow-y-auto animate-in zoom-in-95 duration-150 text-right transition-colors">
             <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-slate-200/50 dark:border-slate-800 mb-4">
               <h2 className="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">صدور نسخه الکترونیک جدید</h2>
-              <button onClick={() => setIsModalOpen(false)} className="neu-btn p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer">
+              <button onClick={() => setIsModalOpen(false)} className="neu-btn p-1.5 rounded-xl text-slate-500 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>

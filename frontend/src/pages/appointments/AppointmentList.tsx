@@ -176,14 +176,14 @@ export const AppointmentList: React.FC = () => {
       <div className="neu-flat p-4 sm:p-5 rounded-3xl space-y-3.5 transition-colors">
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-slate-500 dark:text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               placeholder="جستجو بر اساس علت ویزیت، نام بیمار یا دامپزشک..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && loadAppointments()}
-              className="neu-input w-full pr-10 pl-4 py-2.5 rounded-xl text-xs sm:text-sm text-right text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
+              className="neu-input w-full pr-10 pl-4 py-2.5 rounded-xl text-xs sm:text-sm text-right text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-500"
             />
           </div>
 
@@ -237,7 +237,7 @@ export const AppointmentList: React.FC = () => {
             <CalendarDays className="w-8 h-8" />
           </div>
           <h3 className="font-bold text-slate-800 dark:text-slate-100 text-base mb-1">نوبتی یافت نشد</h3>
-          <p className="text-xs text-slate-400 dark:text-slate-500 max-w-sm mx-auto mb-6">
+          <p className="text-xs text-slate-500 dark:text-slate-500 max-w-sm mx-auto mb-6">
             در حال حاضر هیچ نوبتی با فیلترهای انتخابی شما در سامانه ثبت نشده است.
           </p>
           <button
@@ -267,17 +267,17 @@ export const AppointmentList: React.FC = () => {
 
                 <div className="neu-inset p-3 sm:p-3.5 rounded-2xl grid grid-cols-2 gap-2 text-xs my-3.5">
                   <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
-                    <Clock className="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0" />
+                    <Clock className="w-4 h-4 text-slate-500 dark:text-slate-500 shrink-0" />
                     <span>{formatShamsi(appt.appointment_date, 'long')} - ساعت {toPersianDigits(appt.appointment_time)}</span>
                   </div>
                   <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
-                    <User className="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0" />
+                    <User className="w-4 h-4 text-slate-500 dark:text-slate-500 shrink-0" />
                     <span>
                       دکتر {appt.veterinarian?.first_name} {appt.veterinarian?.last_name}
                     </span>
                   </div>
                   <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300 col-span-2">
-                    <span className="text-slate-400 dark:text-slate-500">بیمار:</span>
+                    <span className="text-slate-500 dark:text-slate-500">بیمار:</span>
                     <span className="font-bold text-slate-700 dark:text-slate-200">
                       {appt.pet?.name} ({appt.pet?.species})
                     </span>
@@ -345,7 +345,7 @@ export const AppointmentList: React.FC = () => {
           <div className="neu-flat rounded-3xl max-w-lg w-full p-5 sm:p-6 max-h-[92vh] overflow-y-auto animate-in zoom-in-95 duration-150 text-right transition-colors">
             <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-slate-200/50 dark:border-slate-800 mb-4">
               <h2 className="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">رزرو نوبت ویزیت بالینی</h2>
-              <button onClick={() => setIsBookModalOpen(false)} className="neu-btn p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer">
+              <button onClick={() => setIsBookModalOpen(false)} className="neu-btn p-1.5 rounded-xl text-slate-500 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>

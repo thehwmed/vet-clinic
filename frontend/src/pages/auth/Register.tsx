@@ -104,14 +104,14 @@ export const Register: React.FC = () => {
                   نام
                 </label>
                 <div className="relative">
-                  <User className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <User className="w-4 h-4 text-slate-500 dark:text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
                     required
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
                     placeholder="مثال: علی"
-                    className="w-full neu-input pr-9 pl-3 py-2.5 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
+                    className="w-full neu-input pr-9 pl-3 py-2.5 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-500"
                   />
                 </div>
               </div>
@@ -121,14 +121,14 @@ export const Register: React.FC = () => {
                   نام خانوادگی
                 </label>
                 <div className="relative">
-                  <User className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <User className="w-4 h-4 text-slate-500 dark:text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
                     required
                     value={lastName}
                     onChange={(e) => setLastName(e.target.value)}
                     placeholder="مثال: رضایی"
-                    className="w-full neu-input pr-9 pl-3 py-2.5 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
+                    className="w-full neu-input pr-9 pl-3 py-2.5 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-500"
                   />
                 </div>
               </div>
@@ -140,14 +140,14 @@ export const Register: React.FC = () => {
                   آدرس ایمیل
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Mail className="w-4 h-4 text-slate-500 dark:text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="user@example.com"
-                    className="w-full neu-input pr-9 pl-3 py-2.5 rounded-xl text-xs sm:text-sm text-left dir-ltr text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
+                    className="w-full neu-input pr-9 pl-3 py-2.5 rounded-xl text-xs sm:text-sm text-left dir-ltr text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-500"
                   />
                 </div>
               </div>
@@ -157,14 +157,14 @@ export const Register: React.FC = () => {
                   شماره تلفن همراه
                 </label>
                 <div className="relative">
-                  <Phone className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Phone className="w-4 h-4 text-slate-500 dark:text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="tel"
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="۰۹۱۲۳۴۵۶۷۸۹"
-                    className="w-full neu-input pr-9 pl-3 py-2.5 rounded-xl text-xs sm:text-sm text-left dir-ltr text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
+                    className="w-full neu-input pr-9 pl-3 py-2.5 rounded-xl text-xs sm:text-sm text-left dir-ltr text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-500"
                   />
                 </div>
               </div>
@@ -175,7 +175,7 @@ export const Register: React.FC = () => {
                 کلمه عبور (حداقل ۶ کاراکتر)
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Lock className="w-4 h-4 text-slate-500 dark:text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="password"
                   required
@@ -183,7 +183,7 @@ export const Register: React.FC = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full neu-input pr-9 pl-3 py-2.5 rounded-xl text-xs sm:text-sm text-left dir-ltr text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
+                  className="w-full neu-input pr-9 pl-3 py-2.5 rounded-xl text-xs sm:text-sm text-left dir-ltr text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-500"
                 />
               </div>
             </div>
@@ -194,13 +194,13 @@ export const Register: React.FC = () => {
                   آدرس محل سکونت (اختیاری)
                 </label>
                 <div className="relative">
-                  <MapPin className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute right-3 top-3 pointer-events-none" />
+                  <MapPin className="w-4 h-4 text-slate-500 dark:text-slate-500 absolute right-3 top-3 pointer-events-none" />
                   <textarea
                     rows={2}
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
                     placeholder="تهران، خیابان ولیعصر..."
-                    className="w-full neu-input pr-9 pl-3 py-2.5 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
+                    className="w-full neu-input pr-9 pl-3 py-2.5 rounded-xl text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-500"
                   />
                 </div>
               </div>

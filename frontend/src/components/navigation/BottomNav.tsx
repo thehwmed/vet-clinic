@@ -17,10 +17,10 @@ export const BottomNav: React.FC<BottomNavProps> = ({ onOpenMenu }) => {
   const { role } = useAuth();
 
   const getNavLinkClass = (isActive: boolean) =>
-    `relative flex-1 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl transition-all duration-200 select-none active:scale-95 ${
+    `relative flex-1 min-h-[44px] flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl transition-all duration-200 select-none active:scale-95 ${
       isActive
         ? 'bg-white/95 dark:bg-emerald-400/[0.14] text-slate-800 dark:text-emerald-300 font-bold border border-white dark:border-emerald-400/20 shadow-xs'
-        : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 font-medium hover:bg-slate-300/30 dark:hover:bg-slate-800/40'
+        : 'text-slate-600 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 font-medium hover:bg-slate-300/30 dark:hover:bg-slate-800/40'
     }`;
 
   return (
@@ -35,8 +35,8 @@ export const BottomNav: React.FC<BottomNavProps> = ({ onOpenMenu }) => {
         >
           {({ isActive }) => (
             <>
-              <LayoutDashboard className={`w-3.5 h-3.5 transition-transform duration-200 ${isActive ? 'scale-110 text-emerald-700 dark:text-emerald-300' : ''}`} />
-              <span className="text-[10px] mt-0.5 leading-none">داشبورد</span>
+              <LayoutDashboard className={`w-4 h-4 transition-transform duration-200 ${isActive ? 'scale-110 text-emerald-700 dark:text-emerald-300' : ''}`} />
+              <span className="text-[11px] mt-0.5 leading-none">داشبورد</span>
               {isActive && (
                 <span className="w-1 h-1 rounded-full bg-emerald-600 dark:bg-emerald-400 mt-0.5 shadow-xs" />
               )}
@@ -50,8 +50,8 @@ export const BottomNav: React.FC<BottomNavProps> = ({ onOpenMenu }) => {
         >
           {({ isActive }) => (
             <>
-              <PawPrint className={`w-3.5 h-3.5 transition-transform duration-200 ${isActive ? 'scale-110 text-emerald-700 dark:text-emerald-300' : ''}`} />
-              <span className="text-[10px] mt-0.5 leading-none">{role === 'pet_owner' ? 'حیوانات' : 'بیماران'}</span>
+              <PawPrint className={`w-4 h-4 transition-transform duration-200 ${isActive ? 'scale-110 text-emerald-700 dark:text-emerald-300' : ''}`} />
+              <span className="text-[11px] mt-0.5 leading-none">{role === 'pet_owner' ? 'حیوانات' : 'بیماران'}</span>
               {isActive && (
                 <span className="w-1 h-1 rounded-full bg-emerald-600 dark:bg-emerald-400 mt-0.5 shadow-xs" />
               )}
@@ -65,8 +65,8 @@ export const BottomNav: React.FC<BottomNavProps> = ({ onOpenMenu }) => {
         >
           {({ isActive }) => (
             <>
-              <CalendarDays className={`w-3.5 h-3.5 transition-transform duration-200 ${isActive ? 'scale-110 text-emerald-700 dark:text-emerald-300' : ''}`} />
-              <span className="text-[10px] mt-0.5 leading-none">نوبت‌ها</span>
+              <CalendarDays className={`w-4 h-4 transition-transform duration-200 ${isActive ? 'scale-110 text-emerald-700 dark:text-emerald-300' : ''}`} />
+              <span className="text-[11px] mt-0.5 leading-none">نوبت‌ها</span>
               {isActive && (
                 <span className="w-1 h-1 rounded-full bg-emerald-600 dark:bg-emerald-400 mt-0.5 shadow-xs" />
               )}
@@ -80,8 +80,8 @@ export const BottomNav: React.FC<BottomNavProps> = ({ onOpenMenu }) => {
         >
           {({ isActive }) => (
             <>
-              <FileText className={`w-3.5 h-3.5 transition-transform duration-200 ${isActive ? 'scale-110 text-emerald-700 dark:text-emerald-300' : ''}`} />
-              <span className="text-[10px] mt-0.5 leading-none">پرونده‌ها</span>
+              <FileText className={`w-4 h-4 transition-transform duration-200 ${isActive ? 'scale-110 text-emerald-700 dark:text-emerald-300' : ''}`} />
+              <span className="text-[11px] mt-0.5 leading-none">پرونده‌ها</span>
               {isActive && (
                 <span className="w-1 h-1 rounded-full bg-emerald-600 dark:bg-emerald-400 mt-0.5 shadow-xs" />
               )}
@@ -92,11 +92,11 @@ export const BottomNav: React.FC<BottomNavProps> = ({ onOpenMenu }) => {
         <button
           type="button"
           onClick={onOpenMenu}
-          className="relative flex-1 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 font-medium hover:bg-slate-300/30 dark:hover:bg-slate-800/40 transition-all duration-200 select-none active:scale-95 cursor-pointer"
+          className="relative flex-1 min-h-[44px] flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-slate-600 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 font-medium hover:bg-slate-300/30 dark:hover:bg-slate-800/40 transition-all duration-200 select-none active:scale-95 cursor-pointer"
           aria-label="سایر بخش‌های منو"
         >
-          <Menu className="w-3.5 h-3.5" />
-          <span className="text-[10px] mt-0.5 leading-none">بیشتر</span>
+          <Menu className="w-4 h-4" />
+          <span className="text-[11px] mt-0.5 leading-none">بیشتر</span>
         </button>
       </nav>
     </aside>

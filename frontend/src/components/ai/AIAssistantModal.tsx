@@ -257,7 +257,7 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200/60 dark:border-slate-800/80">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 rounded-2xl neu-icon-box text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
-              <Sparkles className="w-5 h-5 animate-pulse" />
+              <Sparkles className="w-5 h-5" />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
@@ -288,8 +288,10 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="neu-btn p-2 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 rounded-xl cursor-pointer shrink-0"
+            aria-label="بستن پنجره دستیار هوشمند"
+            className="neu-btn min-w-[40px] min-h-[40px] p-2 text-slate-600 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 rounded-xl cursor-pointer shrink-0 flex items-center justify-center"
           >
             <X className="w-4 h-4" />
           </button>
@@ -418,7 +420,7 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                     value={breed}
                     onChange={(e) => setBreed(e.target.value)}
                     placeholder="مثال: ژرمن شپرد، پرشین..."
-                    className="neu-input w-full text-xs sm:text-sm rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
+                    className="neu-input w-full text-xs sm:text-sm rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-500"
                   />
                 </div>
 
@@ -430,7 +432,7 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                     value={ageMonths}
                     onChange={(e) => setAgeMonths(e.target.value)}
                     placeholder="مثال: ۴ برای توله چهار ماهه"
-                    className="neu-input w-full text-xs sm:text-sm rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
+                    className="neu-input w-full text-xs sm:text-sm rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-500"
                   />
                 </div>
 
@@ -443,7 +445,7 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                     value={weightKg}
                     onChange={(e) => setWeightKg(e.target.value)}
                     placeholder="مثال: ۵.۲"
-                    className="neu-input w-full text-xs sm:text-sm rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
+                    className="neu-input w-full text-xs sm:text-sm rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-500"
                   />
                 </div>
 
@@ -455,7 +457,7 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                     value={durationDays}
                     onChange={(e) => setDurationDays(e.target.value)}
                     placeholder="مثال: ۲"
-                    className="neu-input w-full text-xs sm:text-sm rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
+                    className="neu-input w-full text-xs sm:text-sm rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-500"
                   />
                 </div>
               </div>
@@ -467,7 +469,7 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                     <Activity className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                     انتخاب علائم بالینی مشاهده‌شده
                   </label>
-                  <span className="text-xs text-slate-400 dark:text-slate-500 font-semibold">
+                  <span className="text-xs text-slate-500 dark:text-slate-500 font-semibold">
                     {selectedSymptoms.length} علامت انتخاب شده
                   </span>
                 </div>
@@ -534,7 +536,7 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                     onChange={(e) => setCustomSymptomInput(e.target.value)}
                     onKeyDown={handleAddCustomSymptom}
                     placeholder="افزودن علامت بالینی دیگر و فشردن دکمه ثبت..."
-                    className="flex-1 neu-input text-xs sm:text-sm rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
+                    className="flex-1 neu-input text-xs sm:text-sm rounded-xl px-3.5 py-2.5 text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-500"
                   />
                   <button
                     type="button"
@@ -556,7 +558,7 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                   value={additionalNotes}
                   onChange={(e) => setAdditionalNotes(e.target.value)}
                   placeholder="سیر بیماری، تغییر رفتار، داروی مصرفی یا وضعیت اشتها را در صورت نیاز یادداشت فرمایید..."
-                  className="w-full neu-input p-3.5 rounded-2xl text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
+                  className="w-full neu-input p-3.5 rounded-2xl text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-500"
                 />
               </div>
 
@@ -766,7 +768,7 @@ ${result.recommended_diagnostic_tests.join(' | ')}`;
                             </span>
                             <span className="text-sm font-bold text-slate-800 dark:text-slate-100">{diag.condition_fa}</span>
                             {diag.condition_en && (
-                              <span className="text-xs text-slate-400 dark:text-slate-500 font-mono">- {diag.condition_en}</span>
+                              <span className="text-xs text-slate-500 dark:text-slate-500 font-mono">- {diag.condition_en}</span>
                             )}
                           </div>
                           <span className={`text-xs px-2.5 py-0.5 rounded-full font-bold bg-white/80 dark:bg-slate-900/80 border ${likelihoodColor}`}>

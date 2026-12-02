@@ -143,7 +143,7 @@ export const RecordList: React.FC = () => {
                 onClick={() => setIsAIModalOpen(true)}
                 className="neu-btn px-4 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 cursor-pointer text-indigo-700 dark:text-indigo-300"
               >
-                <Sparkles className="w-4 h-4 animate-pulse text-indigo-600 dark:text-indigo-400" />
+                <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                 <span>دستیار هوشمند بالینی</span>
               </button>
               <button
@@ -169,7 +169,7 @@ export const RecordList: React.FC = () => {
             <FileText className="w-8 h-8" />
           </div>
           <h3 className="font-bold text-slate-800 dark:text-slate-100 text-base mb-1">پرونده‌ای ثبت نشده است</h3>
-          <p className="text-xs text-slate-400 dark:text-slate-500 max-w-sm mx-auto">
+          <p className="text-xs text-slate-500 dark:text-slate-500 max-w-sm mx-auto">
             پس از هر ویزیت درمانی، تشخیص‌های بالینی و اقدامات درمانی دامپزشک در این بخش ثبت و نگهداری می‌شوند.
           </p>
         </div>
@@ -200,7 +200,7 @@ export const RecordList: React.FC = () => {
 
                 <div className="flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
                   <div className="flex items-center gap-1.5">
-                    <Calendar className="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0" />
+                    <Calendar className="w-4 h-4 text-slate-500 dark:text-slate-500 shrink-0" />
                     <span>تاریخ ویزیت: {formatShamsi(rec.visit_date, 'long')}</span>
                   </div>
                   <div className="flex items-center gap-1.5 font-medium text-slate-700 dark:text-slate-300">
@@ -278,7 +278,7 @@ export const RecordList: React.FC = () => {
           <div className="neu-flat rounded-3xl max-w-lg w-full p-5 sm:p-6 max-h-[92vh] overflow-y-auto animate-in zoom-in-95 duration-150 text-right transition-colors">
             <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-slate-200/50 dark:border-slate-800 mb-4">
               <h2 className="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">ثبت پرونده پزشکی و بالینی</h2>
-              <button onClick={() => setIsModalOpen(false)} className="neu-btn p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer">
+              <button onClick={() => setIsModalOpen(false)} className="neu-btn p-1.5 rounded-xl text-slate-500 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
