@@ -58,7 +58,7 @@ export const Header: React.FC<HeaderProps> = ({
   const todayShamsi = getTodayShamsiString();
 
   return (
-    <header className="h-16 bg-[#f5f7fa]/85 dark:bg-[#0f172a]/90 backdrop-blur-md px-3 sm:px-6 lg:px-8 flex items-center justify-between sticky top-0 z-30 gap-2 sm:gap-4 transition-colors duration-200 border-b border-white/80 dark:border-white/5">
+    <header className="h-16 bg-[#f1efe9]/85 dark:bg-[#0f172a]/90 backdrop-blur-md px-3 sm:px-6 lg:px-8 flex items-center justify-between sticky top-0 z-30 gap-2 sm:gap-4 transition-colors duration-200 border-b border-white/80 dark:border-white/5">
       {/* Left side: Hamburger button (mobile) + Search bar */}
       <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
         {onToggleMobileMenu && (

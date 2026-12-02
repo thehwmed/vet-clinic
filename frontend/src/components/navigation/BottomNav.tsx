@@ -27,7 +27,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ onOpenMenu }) => {
     <aside className="lg:hidden fixed bottom-2.5 inset-x-3 sm:bottom-3 max-w-sm mx-auto z-40 pointer-events-none">
       <nav
         aria-label="ناوبری اصلی همراه"
-        className="pointer-events-auto bg-[#e6ebf2]/90 dark:bg-slate-900/85 backdrop-blur-xl rounded-2xl p-1 flex items-center justify-between border border-slate-300/60 dark:border-white/10 shadow-[0_8px_24px_-4px_rgba(15,23,42,0.08)] ring-1 ring-slate-900/[0.03] dark:ring-white/[0.05] transition-all duration-200"
+        className="pointer-events-auto bg-[#e5e2da]/90 dark:bg-slate-900/85 backdrop-blur-xl rounded-2xl p-1 flex items-center justify-between border border-stone-300/60 dark:border-white/10 shadow-[0_8px_24px_-4px_rgba(28,25,23,0.08)] ring-1 ring-stone-900/[0.03] dark:ring-white/[0.05] transition-all duration-200"
       >
         <NavLink
           to="/dashboard"

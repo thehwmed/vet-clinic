@@ -52,7 +52,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
   };
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-[#f5f7fa] dark:bg-[#0f172a] transition-colors duration-200 p-3.5">
+    <div className="flex flex-col h-full bg-[#f1efe9] dark:bg-[#0f172a] transition-colors duration-200 p-3.5">
       {/* Clinic Logo & Mobile Close Button */}
       <div className="neu-flat rounded-2xl p-3.5 mb-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
